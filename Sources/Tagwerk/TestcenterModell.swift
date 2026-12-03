@@ -18,9 +18,9 @@ final class TestcenterModell {
     }
     /// Die gewählte Zeile der Ergebnisse (für die Antworten darunter).
     var gewaehlt: String?
+    /// Feintuning 22: die programmierte Seite im Blatt.
+    var vorschau: Programmvorschau?
     @ObservationIgnored private var lauf: Task<Void, Never>?
-    /// So lange darf eine Antwort dauern.
-    static let hoechstens: Duration = .seconds(90)
 
     func ergebnis(_ id: String) -> Testergebnis? { ergebnisse.first { $0.modellID == id } }
 
@@ -77,7 +77,7 @@ final class TestcenterModell {
         ergebnisse.sort { ($0.bestanden, $1.name) > ($1.bestanden, $0.name) }
     }
 
-    /// Eine Aufgabe: die Antwort ganz abwarten (höchstens 90 Sekunden), dann bewerten.
+    /// Eine Aufgabe: die Antwort ganz abwarten (höchstens 90 Sekunden, Programmieren 5 Minuten), dann bewerten.
     private static func pruefen(_ aufgabe: Pruefaufgabe, modell: Modelleintrag,
                                 anbieter: (Modelleintrag) throws -> KIAnbieter) async -> Einzelergebnis {
         let anfang = ContinuousClock.now
@@ -102,14 +102,17 @@ final class TestcenterModell {
             return letzte
         }
         let wecker = Task {
-            try? await Task.sleep(for: hoechstens)
+            try? await Task.sleep(for: .seconds(aufgabe.hoechstens))
             leser.cancel()
         }
         let antwort = await withTaskCancellationHandler { await leser.value } onCancel: { leser.cancel() }
         wecker.cancel()
         guard let antwort else {
             return Einzelergebnis(bestanden: false, sekunden: sekunden(), antwort: "",
-                                  fehler: sekunden() >= 89 ? String(localized: "Keine Antwort nach 90 Sekunden.") : String(localized: "Keine Antwort."))
+                                  fehler: sekunden() >= Double(aufgabe.hoechstens - 1)
+                                      ? (aufgabe.hoechstens >= 120 ? String(localized: "Keine Antwort nach \(aufgabe.hoechstens / 60) Minuten.")
+                                                                    : String(localized: "Keine Antwort nach \(aufgabe.hoechstens) Sekunden."))
+                                      : String(localized: "Keine Antwort."))
         }
         return Einzelergebnis(bestanden: aufgabe.bestanden(antwort), sekunden: sekunden(), antwort: antwort)
     }

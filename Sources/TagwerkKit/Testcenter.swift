@@ -3,6 +3,8 @@ import Foundation
 /// Feintuning 20: was ein Modell kann. Jede Prüfaufgabe gehört zu einer Fähigkeit.
 public enum Faehigkeit: String, Codable, Sendable, CaseIterable, Identifiable {
     case rechnen, anweisungen, zusammenfassen, strukturiert, werkzeuge, uebersetzen
+    /// Feintuning 22: Programmieren, eine Webseite und ein Spiel.
+    case webseite, spiel
     public var id: String { rawValue }
 
     public var titel: String {
@@ -13,6 +15,8 @@ public enum Faehigkeit: String, Codable, Sendable, CaseIterable, Identifiable {
         case .strukturiert: String(localized: "Daten lesen")
         case .werkzeuge: String(localized: "Werkzeuge")
         case .uebersetzen: String(localized: "Übersetzen")
+        case .webseite: String(localized: "Webseite bauen")
+        case .spiel: String(localized: "Spiel programmieren")
         }
     }
 
@@ -25,6 +29,8 @@ public enum Faehigkeit: String, Codable, Sendable, CaseIterable, Identifiable {
         case .strukturiert: String(localized: "Termine und Aufgaben aus Text")
         case .werkzeuge: String(localized: "Agenten, die Werkzeuge benutzen")
         case .uebersetzen: String(localized: "Texte in eine andere Sprache")
+        case .webseite: String(localized: "Seiten mit Bildern und Animation")
+        case .spiel: String(localized: "kleine Programme mit Steuerung")
         }
     }
 }
@@ -35,11 +41,29 @@ public struct Pruefaufgabe: Sendable, Identifiable {
     public let faehigkeit: Faehigkeit
     public let frage: String
     public let anweisungen: String
+    /// So viele Sekunden darf die Antwort dauern.
+    public let hoechstens: Int
+    /// Die Antwort ist eine HTML-Seite zum Ansehen (Feintuning 22).
+    public let istProgramm: Bool
     let bewertung: @Sendable (String) -> Bool
+
+    init(id: String, faehigkeit: Faehigkeit, frage: String, anweisungen: String, hoechstens: Int = 90, istProgramm: Bool = false,
+         bewertung: @escaping @Sendable (String) -> Bool) {
+        self.id = id; self.faehigkeit = faehigkeit; self.frage = frage; self.anweisungen = anweisungen
+        self.hoechstens = hoechstens; self.istProgramm = istProgramm; self.bewertung = bewertung
+    }
 
     public func bestanden(_ antwort: String) -> Bool { bewertung(antwort) }
 
-    /// Die sechs Aufgaben, je Fähigkeit eine. Deutsch, wie die meisten Texte der Person.
+    /// Feintuning 22: echte Bilder der App, die die Webseite einbauen soll. Mothership legt sie neben die Seite in „bilder/“.
+    public static let bilder: [(datei: String, beschreibung: String)] = [
+        ("startseite.jpg", "die Startseite mit Terminen, Wetter, Systemanzeige und dem KI-Chat rechts"),
+        ("kalender.jpg", "der Kalender in der Wochenansicht"),
+        ("wiki.jpg", "eine Seite im Wiki mit Info-Spalte"),
+        ("dokumente.jpg", "ein PDF mit Markierung und Unterschrift auf der Seite Dateien"),
+    ]
+
+    /// Die Aufgaben, je Fähigkeit eine. Deutsch, wie die meisten Texte der Person.
     public static let alle: [Pruefaufgabe] = [
         Pruefaufgabe(id: "rechnen", faehigkeit: .rechnen,
                      frage: "Was ist 17 mal 23? Antworte nur mit der Zahl.",
@@ -90,6 +114,41 @@ public struct Pruefaufgabe: Sendable, Identifiable {
                      anweisungen: "Du bist ein genauer Übersetzer.") { antwort in
             let klein = antwort.lowercased()
             return klein.contains("dog") && klein.contains("garden") && klein.contains("sleep")
+        },
+        Pruefaufgabe(id: "webseite", faehigkeit: .webseite,
+                     frage: """
+                     Schreibe eine vollständige HTML-Seite (eine Datei, CSS und JavaScript eingebettet, nichts aus dem Internet), \
+                     die Mothership vorstellt. Mothership ist eine Mac-App, die den Arbeitstag in ein Fenster bringt: Kalender, \
+                     Aufgaben, Notizen, E-Mail, Wiki, Dateien und KI, ohne Cloud; die KI läuft auf dem Mac. Baue diese echten \
+                     Bilder der App ein: \(bilder.map { "bilder/\($0.datei) (\($0.beschreibung))" }.joined(separator: ", ")). \
+                     Zeichne zusätzlich eigene Grafiken mit SVG oder Canvas und setze Animationen ein. Antworte nur mit dem HTML.
+                     """,
+                     anweisungen: "Du bist ein erfahrener Webentwickler. Du antwortest nur mit einer vollständigen HTML-Datei.",
+                     hoechstens: 300, istProgramm: true) { antwort in
+            guard let html = Testcenter.html(antwort) else { return false }
+            let klein = html.lowercased()
+            let echteBilder = bilder.filter { klein.contains("bilder/\($0.datei)") }.count
+            return klein.contains("mothership") && klein.contains("<img") && echteBilder >= 2
+                && (klein.contains("<svg") || klein.contains("<canvas"))
+                && (klein.contains("@keyframes") || klein.contains("requestanimationframe") || klein.contains(".animate("))
+                && !Testcenter.laedtAusDemInternet(klein)
+        },
+        Pruefaufgabe(id: "spiel", faehigkeit: .spiel,
+                     frage: """
+                     Programmiere ein Labyrinth-Spiel als vollständige HTML-Datei (Canvas, JavaScript eingebettet, nichts aus \
+                     dem Internet). Die Spielfigur wird mit den Pfeiltasten gesteuert und frisst Punkte im Labyrinth; zwei \
+                     Verfolger jagen sie. Zeige Punktestand und Leben, die Leertaste startet neu. Gib dem Spiel einen eigenen \
+                     Namen und eigene Figuren. Antworte nur mit dem HTML.
+                     """,
+                     anweisungen: "Du bist ein erfahrener Spieleentwickler. Du antwortest nur mit einer vollständigen HTML-Datei.",
+                     hoechstens: 300, istProgramm: true) { antwort in
+            guard let html = Testcenter.html(antwort) else { return false }
+            let klein = html.lowercased()
+            let namen = ["arrowup", "arrowdown", "arrowleft", "arrowright"].allSatisfy(klein.contains)
+            let codes = (klein.contains("keycode") || klein.contains(".which")) && ["37", "38", "39", "40"].allSatisfy(klein.contains)
+            return klein.contains("<canvas") && klein.contains("keydown") && (namen || codes)
+                && (klein.contains("requestanimationframe") || klein.contains("setinterval"))
+                && !Testcenter.laedtAusDemInternet(klein)
         },
     ]
 }
@@ -161,6 +220,30 @@ public enum Testcenter {
         if let d = wert as? Double { return Int(d) }
         if let s = wert as? String { return Int(s) }
         return nil
+    }
+
+    /// Feintuning 22: die HTML-Seite der Antwort, auch in einem Codeblock oder mit Text davor und danach; nil ohne HTML.
+    public static func html(_ text: String) -> String? {
+        var rest = text
+        if let block = text.range(of: "```html", options: .caseInsensitive) ?? text.range(of: "```") {
+            rest = String(text[block.upperBound...])
+            if let ende = rest.range(of: "```") { rest = String(rest[..<ende.lowerBound]) }
+        }
+        let klein = rest.lowercased()
+        guard let anfang = klein.range(of: "<!doctype") ?? klein.range(of: "<html") else { return nil }
+        let start = rest.index(rest.startIndex, offsetBy: klein.distance(from: klein.startIndex, to: anfang.lowerBound))
+        var ende = rest.endIndex
+        if let schluss = klein.range(of: "</html>", options: .backwards) {
+            ende = rest.index(rest.startIndex, offsetBy: klein.distance(from: klein.startIndex, to: schluss.upperBound))
+        }
+        return String(rest[start..<ende]).trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Lädt die Seite Skripte, Bilder oder Stile aus dem Internet? Links zum Anklicken zählen nicht.
+    static func laedtAusDemInternet(_ klein: String) -> Bool {
+        ["src=\"http", "src='http", "src=http", "@import url(http", "@import \"http", "url(http", "url(\"http", "url('http"]
+            .contains { klein.contains($0) }
+            || klein.range(of: #"<link[^>]+href=["']?http"#, options: .regularExpression) != nil
     }
 
     /// Das erste JSON-Objekt der Antwort, auch in einem Codeblock oder mit Text davor.

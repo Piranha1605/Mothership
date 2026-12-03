@@ -6756,6 +6756,16 @@
         }
       }
     },
+    "Die Seite neu laden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload the page"
+          }
+        }
+      }
+    },
     "Die Seite umbenennen: Kleinbuchstaben, Wörter mit Bindestrich." : {
       "localizations" : {
         "en" : {
@@ -9809,6 +9819,16 @@
         }
       }
     },
+    "HTML, %lld Zeichen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HTML, %lld characters"
+          }
+        }
+      }
+    },
     "Hast du ein KI-Programm wie Ollama oder LM Studio auf diesem Mac, kann Mothership seine Modelle nutzen: Knopf drücken, dann „Verbindung prüfen“. Die Adresse ist der Weg zum Programm; „localhost“ heißt „dieser Mac“. Mothership spricht nur mit Programmen auf diesem Mac, nichts geht ins Internet." : {
       "localizations" : {
         "en" : {
@@ -10471,6 +10491,16 @@
         }
       }
     },
+    "In einer Vorschau ohne Internet öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open in a preview without internet"
+          }
+        }
+      }
+    },
     "In macOS ist „Transparenz reduzieren“ eingeschaltet (Bedienungshilfen). Mothership zeigt darum flach." : {
       "localizations" : {
         "en" : {
@@ -10611,7 +10641,18 @@
         }
       }
     },
+    "Jedes gewählte Modell bekommt dieselben acht Aufgaben: Rechnen, eine Anweisung befolgen, zusammenfassen, einen Termin als Daten lesen, ein Werkzeug wählen, übersetzen, eine Webseite über Mothership bauen und ein Labyrinth-Spiel programmieren. Mothership bewertet die Antworten selbst, ohne KI. Weitere Modelle bindest du unter Einstellungen > KI an." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each selected model gets the same eight tasks: arithmetic, following an instruction, summarizing, reading an event as data, choosing a tool, translating, building a web page about Mothership and programming a maze game. Mothership grades the answers itself, without AI. Connect more models in Settings > AI."
+          }
+        }
+      }
+    },
     "Jedes gewählte Modell bekommt dieselben sechs Aufgaben: Rechnen, eine Anweisung befolgen, zusammenfassen, einen Termin als Daten lesen, ein Werkzeug wählen, übersetzen. Mothership bewertet die Antworten selbst, ohne KI. Weitere Modelle bindest du unter Einstellungen > KI an." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11131,7 +11172,28 @@
         }
       }
     },
+    "Keine Antwort nach %lld Minuten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No answer after %lld minutes."
+          }
+        }
+      }
+    },
+    "Keine Antwort nach %lld Sekunden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No answer after %lld seconds."
+          }
+        }
+      }
+    },
     "Keine Antwort nach 90 Sekunden." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -13281,6 +13343,16 @@
         }
       }
     },
+    "Neu starten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart"
+          }
+        }
+      }
+    },
     "Neu:" : {
       "localizations" : {
         "en" : {
@@ -14397,6 +14469,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No Date"
+          }
+        }
+      }
+    },
+    "Ohne Internet, mit den Bildern aus Mothership." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without internet, with the images from Mothership."
+          }
+        }
+      }
+    },
+    "Ohne Internet. Ins Spiel klicken, dann mit den Pfeiltasten steuern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without internet. Click into the game, then steer with the arrow keys."
           }
         }
       }
@@ -15838,6 +15930,16 @@
         }
       }
     },
+    "Seiten mit Bildern und Animation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pages with images and animation"
+          }
+        }
+      }
+    },
     "Seiten mit dem Tag „%@“ zeigen" : {
       "localizations" : {
         "en" : {
@@ -16105,6 +16207,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Memory Limit"
+          }
+        }
+      }
+    },
+    "Spiel programmieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programming a Game"
+          }
+        }
+      }
+    },
+    "Spielen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play"
           }
         }
       }
@@ -18498,6 +18620,16 @@
         }
       }
     },
+    "Webseite bauen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Building a Web Page"
+          }
+        }
+      }
+    },
     "Weg" : {
       "localizations" : {
         "en" : {
@@ -20352,6 +20484,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "no connection"
+          }
+        }
+      }
+    },
+    "kleine Programme mit Steuerung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "small programs with controls"
           }
         }
       }

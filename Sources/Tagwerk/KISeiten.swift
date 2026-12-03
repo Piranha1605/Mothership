@@ -138,7 +138,7 @@ struct TestcenterSeite: View {
                 } header: {
                     Text("Modelle")
                 } footer: {
-                    Text("Jedes gewählte Modell bekommt dieselben sechs Aufgaben: Rechnen, eine Anweisung befolgen, zusammenfassen, einen Termin als Daten lesen, ein Werkzeug wählen, übersetzen. Mothership bewertet die Antworten selbst, ohne KI. Weitere Modelle bindest du unter Einstellungen > KI an.")
+                    Text("Jedes gewählte Modell bekommt dieselben acht Aufgaben: Rechnen, eine Anweisung befolgen, zusammenfassen, einen Termin als Daten lesen, ein Werkzeug wählen, übersetzen, eine Webseite über Mothership bauen und ein Labyrinth-Spiel programmieren. Mothership bewertet die Antworten selbst, ohne KI. Weitere Modelle bindest du unter Einstellungen > KI an.")
                 }
                 Section {
                     HStack(spacing: Space.md) {
@@ -185,6 +185,9 @@ struct TestcenterSeite: View {
             .formStyle(.grouped)
             .frame(maxWidth: 720)
             .frame(maxWidth: .infinity)
+            .sheet(item: Binding(get: { tc.vorschau }, set: { tc.vorschau = $0 })) { vorschau in
+                ProgrammvorschauBlatt(vorschau: vorschau)
+            }
             .onAppear {
                 // Beim ersten Mal die Modelle auf diesem Mac vorwählen (Claude nur, wenn die Person es wählt).
                 if tc.auswahl.isEmpty { tc.auswahl = Set(modelle.filter { $0.herkunft != .claude }.map(\.id)) }
@@ -229,11 +232,25 @@ struct TestergebnisZeile: View {
                                 .foregroundStyle(.secondary)
                                 .monospacedDigit()
                         }
-                        Text(einzel.fehler ?? einzel.antwort)
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(3)
-                            .textSelection(.enabled)
+                        if aufgabe.istProgramm, einzel.fehler == nil, Testcenter.html(einzel.antwort) != nil {
+                            // Feintuning 22: die Seite oder das Spiel ansehen, statt HTML zu lesen.
+                            HStack {
+                                Text("HTML, \(einzel.antwort.count) Zeichen")
+                                    .font(.callout)
+                                    .foregroundStyle(.secondary)
+                                Spacer()
+                                Button(aufgabe.faehigkeit == .spiel ? String(localized: "Spielen") : String(localized: "Ansehen")) {
+                                    model.testcenter.ansehen(ergebnis.modellID, aufgabe: aufgabe)
+                                }
+                                .help("In einer Vorschau ohne Internet öffnen")
+                            }
+                        } else {
+                            Text(einzel.fehler ?? einzel.antwort)
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(3)
+                                .textSelection(.enabled)
+                        }
                     }
                 }
             }

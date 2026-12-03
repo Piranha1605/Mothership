@@ -67,6 +67,11 @@ for sprache in de en; do
     fi
   done
 done
+# Feintuning 22: echte Bilder der App für die Aufgabe „Webseite bauen“ im Testcenter.
+if [[ -d "$here/Testbilder" ]]; then
+  mkdir -p "$app/Contents/Resources/Testbilder"
+  cp -X "$here/Testbilder/"*.jpg "$app/Contents/Resources/Testbilder/"
+fi
 # The icon: Icon/AppIcon.icon -> Resources/Assets.car + AppIcon.icns, rebuilt when it changed.
 if [[ -d "$here/Icon/AppIcon.icon" ]]; then
   car="$here/Resources/Assets.car"

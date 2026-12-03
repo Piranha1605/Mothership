@@ -125,7 +125,7 @@ Text und Markdown bearbeiten, mit Vorschau. Als PDF oder HTML exportieren. PDFs 
 <td width="50%" valign="top">
 
 ### 🧪 KI-Übersicht und Testcenter
-Die ganze KI an einer Stelle: welches Modell was übernimmt, was angebunden ist, Agenten und Modelle. Das Testcenter stellt deinen Modellen sechs kleine Aufgaben und zeigt, welches wofür gut ist. Bewertet wird ohne KI.
+Die ganze KI an einer Stelle: welches Modell was übernimmt, was angebunden ist, Agenten und Modelle. Das Testcenter stellt deinen Modellen acht Aufgaben, vom Rechnen bis zu einer eigenen Webseite und einem Labyrinth-Spiel, und zeigt, welches wofür gut ist. Bewertet wird ohne KI, Webseite und Spiel probierst du gleich in einer Vorschau aus.
 
 </td>
 </tr>

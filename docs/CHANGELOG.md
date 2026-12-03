@@ -1,5 +1,11 @@
 # Was ist neu in Mothership (bis 1.5: Tagwerk)
 
+## 1.18, 3. Dezember 2026
+
+**Feintuning**
+- Das Testcenter prüft jetzt auch Programmieren. „Webseite bauen“: Das Modell schreibt eine Seite über Mothership mit echten Bildern der App, eigenen Grafiken und Animationen. „Spiel programmieren“: ein Labyrinth-Spiel, gesteuert mit den Pfeiltasten. Mothership bewertet beides ohne KI. Programmieren darf bis zu 5 Minuten dauern.
+- In den Ergebnissen öffnen „Ansehen“ und „Spielen“ das Ergebnis in einer Vorschau. JavaScript läuft, das Internet bleibt gesperrt.
+
 ## 1.17.1, 3. Dezember 2026
 
 **Behoben**

@@ -3,7 +3,7 @@
 #
 #   tools/github.sh "Nachricht"      Quelltext, README, Lizenz und Bilder aus github/ hochladen, Wiki abgleichen
 #
-# Ins Repo kommen nur: Sources, Tests, Icon, Localization, tools, Package.swift, build.sh, Info.plist.in,
+# Ins Repo kommen nur: Sources, Tests, Icon, Localization, Testbilder, tools, Package.swift, build.sh, Info.plist.in,
 # ARCHITECTURE.md und docs/CHANGELOG.md, dazu github/README.md, github/LICENSE und github/bilder (als docs/bilder).
 # Interne Planungsnotizen (docs/ sonst, CLAUDE.md) bleiben auf dem Mac. Die öffentliche Geschichte ist eine eigene,
 # ohne die lokalen Commits.
@@ -17,7 +17,7 @@ repo=Piranha1605/Mothership
 ablage=$HOME/Library/Developer/Tagwerk/github
 sperrliste=$ablage/sperrliste.txt
 
-if [[ -n "$(git status --porcelain -- github Sources Tests Icon Localization tools Package.swift build.sh Info.plist.in ARCHITECTURE.md docs/CHANGELOG.md)" ]]; then
+if [[ -n "$(git status --porcelain -- github Sources Tests Icon Localization Testbilder tools Package.swift build.sh Info.plist.in ARCHITECTURE.md docs/CHANGELOG.md)" ]]; then
   echo "STOP: nicht committete Änderungen; erst committen, veröffentlicht wird nur der committete Stand" >&2; exit 2
 fi
 
@@ -51,7 +51,7 @@ hochladen() { # $1 Ordner
 # 1. Repo
 code=$ablage/repo
 abgleichen "$code" "https://github.com/$repo.git"
-git archive HEAD Sources Tests Icon Localization tools Package.swift build.sh Info.plist.in ARCHITECTURE.md \
+git archive HEAD Sources Tests Icon Localization Testbilder tools Package.swift build.sh Info.plist.in ARCHITECTURE.md \
   docs/CHANGELOG.md | tar -x -C "$code"
 rm -rf "$ablage/github" "$ablage/quelle.tmp"
 git archive HEAD github | tar -x -C "$ablage" && mv "$ablage/github" "$ablage/quelle.tmp"

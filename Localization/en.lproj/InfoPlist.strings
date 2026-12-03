@@ -1,0 +1,10 @@
+/* S-095: die Fragen von macOS für die Seite Dateien, auf Englisch */
+"NSDesktopFolderUsageDescription" = "Mothership shows what is on your desktop on the Files page.";
+"NSDocumentsFolderUsageDescription" = "Mothership shows what is in your Documents folder on the Files page.";
+"NSDownloadsFolderUsageDescription" = "Mothership shows what is in your Downloads folder on the Files page.";
+"NSNetworkVolumesUsageDescription" = "Mothership shows what is on your network volumes on the Files page.";
+"NSRemovableVolumesUsageDescription" = "Mothership shows what is on your removable volumes on the Files page.";
+"NSCalendarsFullAccessUsageDescription" = "Mothership shows your events and lets you move them.";
+"NSRemindersFullAccessUsageDescription" = "Mothership shows your tasks from Reminders and lets you check them off.";
+"NSMicrophoneUsageDescription" = "Mothership only listens after you click the microphone, until you click Done, and writes down what you say. Everything stays on this Mac.";
+"NSSpeechRecognitionUsageDescription" = "Mothership writes down what you say with Apple's speech recognition on this Mac, without the internet.";

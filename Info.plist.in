@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>de</string>
+	<key>CFBundleDisplayName</key>
+	<string>Mothership</string>
+	<key>CFBundleExecutable</key>
+	<string>Mothership</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.mothership.mac</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>de</string>
+		<string>en</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>Mothership</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.15</string>
+	<key>CFBundleVersion</key>
+	<string>__BUILD__</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.mothership.mac.eingang</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>mothership</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>An Mothership-Eingang senden</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>inEingangLegen</string>
+			<key>NSPortName</key>
+			<string>Mothership</string>
+			<key>NSSendTypes</key>
+			<array>
+				<string>public.url</string>
+				<string>public.utf8-plain-text</string>
+			</array>
+			<key>NSRequiredContext</key>
+			<dict/>
+		</dict>
+	</array>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Mothership zeigt deine Termine und lässt dich sie verschieben.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Mothership zeigt auf der Seite Dateien, was auf deinem Schreibtisch liegt.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Mothership zeigt auf der Seite Dateien, was in deinem Ordner Dokumente liegt.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Mothership zeigt auf der Seite Dateien, was in deinem Ordner Downloads liegt.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>Mothership zeigt auf der Seite Dateien, was auf deinen Netzlaufwerken liegt.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Mothership zeigt auf der Seite Dateien, was auf deinen Wechsellaufwerken liegt.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Mothership hört nur zu, nachdem du auf das Mikrofon geklickt hast, bis du auf „Fertig“ klickst, und schreibt mit, was du sagst. Alles bleibt auf diesem Mac.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Mothership zeigt deine Aufgaben aus den Erinnerungen und lässt dich sie abhaken.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Mothership schreibt mit, was du sagst, mit Apples Spracherkennung auf diesem Mac, ohne Internet.</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Mothership-Widget</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.tagwerk.mac.widget</string>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>com.apple.package</string>
+				<string>public.composite-content</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Mothership-Notizen-Sicherung</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.tagwerk.mac.notizsicherung</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>tagwerknotizen</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

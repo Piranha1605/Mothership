@@ -26,9 +26,9 @@ login=$(gh api user -q .login); kennung=$(gh api user -q .id)
 autor=(-c "user.name=$login" -c "user.email=$kennung+$login@users.noreply.github.com")
 
 abgleichen() { # $1 Ziel-Ordner (Klon), $2 Adresse
-  if [[ -d "$1/.git" ]]; then git -C "$1" pull -q --ff-only 2>/dev/null || true
-  else git clone -q "$2" "$1" 2>/dev/null || { mkdir -p "$1"; git -C "$1" init -q -b main; git -C "$1" remote add origin "$2"; }
-  fi
+  # Immer frisch klonen: so baut jeder Lauf auf dem Stand von GitHub auf.
+  rm -rf "$1"
+  git clone -q "$2" "$1" 2>/dev/null || { mkdir -p "$1"; git -C "$1" init -q -b main; git -C "$1" remote add origin "$2"; }
   find "$1" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 }
 
@@ -41,10 +41,11 @@ pruefen() { # $1 Ordner
 
 hochladen() { # $1 Ordner
   git -C "$1" add -A
-  if git -C "$1" diff --cached --quiet; then echo "unverändert: $1"; return; fi
-  git "${autor[@]}" -C "$1" commit -q -m "$nachricht" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-  git -C "$1" push -q -u origin main
-  echo "hochgeladen: $1"
+  if ! git -C "$1" diff --cached --quiet; then
+    git "${autor[@]}" -C "$1" commit -q -m "$nachricht" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  fi
+  git -C "$1" push -q -u origin HEAD || return 1
+  echo "auf GitHub: $1"
 }
 
 # 1. Repo

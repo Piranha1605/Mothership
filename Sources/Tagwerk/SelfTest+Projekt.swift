@@ -58,8 +58,23 @@ extension SelfTest {
         model.schnellauswahl.remove(at: 0)
         check("Feintuning 12 Fragen lassen sich ändern und löschen", model.schnellauswahl == ["Zweite"])
         model.schnellauswahl = vorher
-        check("Feintuning 12 Ablage > „Neues Projekt …“ mit ⌥⇧⌘N und Darstellung > „Schnellauswahl des Chats bearbeiten …“",
-              MenuBarProbe.item(titled: "Neues Projekt …").map { $0.keyEquivalent == "n" && $0.keyEquivalentModifierMask.contains([.option, .shift]) } == true
+        check("Feintuning 12 Ablage > „Neues Projekt …“ mit ⌃⌥⌘P und Darstellung > „Schnellauswahl des Chats bearbeiten …“",
+              MenuBarProbe.item(titled: "Neues Projekt …").map {
+                  $0.keyEquivalent == "p" && $0.keyEquivalentModifierMask.intersection(.deviceIndependentFlagsMask) == [.command, .option, .control]
+              } == true
                   && MenuBarProbe.item(titled: "Schnellauswahl des Chats bearbeiten …") != nil)
+        // Feintuning 21: kein Kürzel gehört zwei Befehlen zugleich (sonst reagiert nur einer).
+        var vergeben: [String: [String]] = [:]
+        // Zählt nur, was gerade geht: „Seite sichern“ und „Als Entwurf sichern“ teilen sich ⌘S, gelten aber nie zugleich.
+        for item in MenuBarProbe.allItems where !item.keyEquivalent.isEmpty && !item.isHidden && !item.isAlternate
+            && MenuBarProbe.isEnabled(item) == true {
+            var taste = item.keyEquivalent
+            var mit = item.keyEquivalentModifierMask.intersection([.command, .option, .control, .shift])
+            if taste.count == 1, taste.lowercased() != taste { mit.insert(.shift); taste = taste.lowercased() }
+            vergeben["\(mit.rawValue)-\(taste)", default: []].append(item.title)
+        }
+        let doppelt = vergeben.values.filter { $0.count > 1 }
+        check("Feintuning 21 kein Kürzel der Menüleiste ist doppelt vergeben", doppelt.isEmpty,
+              doppelt.map { $0.joined(separator: " / ") }.joined(separator: "; "))
     }
 }

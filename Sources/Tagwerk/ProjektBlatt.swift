@@ -68,7 +68,7 @@ struct ChatAnlegenLeiste: View {
         HStack(spacing: Space.sm) {
             feld("Neue Notiz", symbol: "note.text.badge.plus", hilfe: "Eine leere Notiz anlegen und öffnen (⌥⌘N)") { model.neueNotiz() }
             feld("Neue Aufgabe", symbol: "checklist", hilfe: "Eine Aufgabe in den Erinnerungen anlegen (⇧⌘N)") { model.neueAufgabe() }
-            feld("Neues Projekt", symbol: "folder.badge.plus", hilfe: "Ein Projekt mit Ordner und Wiki-Seite anlegen (⌥⇧⌘N)") {
+            feld("Neues Projekt", symbol: "folder.badge.plus", hilfe: "Ein Projekt mit Ordner und Wiki-Seite anlegen (⌃⌥⌘P)") {
                 model.neuesProjekt()
             }
         }

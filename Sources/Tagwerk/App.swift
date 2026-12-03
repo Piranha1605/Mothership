@@ -448,8 +448,9 @@ struct TagwerkApp: App {
                 Button("Neuer Agent") { model.neuerAgent() }
                     .keyboardShortcut("n", modifiers: [.command, .control])
                 // Feintuning 12: ein Projekt mit Ordner und Wiki-Seite; danach Claude Code im Ordner.
+                // Feintuning 21: ⌥⇧⌘N gehört „Neue E-Mail“.
                 Button("Neues Projekt …") { model.neuesProjekt() }
-                    .keyboardShortcut("n", modifiers: [.command, .option, .shift])
+                    .keyboardShortcut("p", modifiers: [.command, .option, .control])
                 Button("Projekt in Claude Code öffnen") { model.projektInClaudeCode() }
                     .disabled(!menu.wikiProjekt)
                 Divider()

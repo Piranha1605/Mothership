@@ -77,7 +77,7 @@ struct KIUebersicht: View {
                 HStack {
                     Spacer()
                     Button("Testcenter öffnen") { model.sidebar = .testcenter }
-                        .help("Modelle prüfen: was kann welches Modell? (⌃⌘2)")
+                        .help("Modelle prüfen: was kann welches Modell? (⌃⌘9)")
                 }
             }
         }

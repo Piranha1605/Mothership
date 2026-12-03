@@ -1,5 +1,12 @@
 # Was ist neu in Mothership (bis 1.5: Tagwerk)
 
+## 1.17.1, 3. Dezember 2026
+
+**Behoben**
+- ⌃⌘1 und ⌃⌘2 öffneten die KI-Seiten nicht, weil sie schon „Titel“ und „Überschrift“ im Menü Format gehören. Die KI-Übersicht hat jetzt ⌃⌘8, das Testcenter ⌃⌘9.
+- ⌥⇧⌘N gehörte zugleich „Neue E-Mail“ und „Neues Projekt …“. „Neues Projekt …“ hat jetzt ⌃⌥⌘P. Jedes Kürzel lässt sich in macOS ändern: Systemeinstellungen > Tastatur > Tastaturkurzbefehle > App-Kurzbefehle.
+- Nach einer Rückfrage auf der Seite Dateien blieben deren Menükürzel manchmal aus, wenn Mothership im Hintergrund lief.
+
 ## 1.17, 3. Dezember 2026
 
 **Feintuning**

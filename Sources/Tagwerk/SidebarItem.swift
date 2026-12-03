@@ -42,7 +42,7 @@ enum SidebarItem: String, CaseIterable, Identifiable {
     }
 
     /// Das Kürzel im Menü Darstellung: ⌥⌘1 bis ⌥⌘5; Wiki ⌥⌘9 (6 bis 8 sind Modelle, Laden, E-Mail), Dateien ⌥⌘0;
-    /// die Seiten der KI ⌃⌘1 und ⌃⌘2 (Feintuning 20, die Ziffern mit ⌥⌘ sind alle vergeben).
+    /// die Seiten der KI ⌃⌘8 und ⌃⌘9 (Feintuning 20, die Ziffern mit ⌥⌘ sind alle vergeben, ⌃⌘0 bis ⌃⌘3 gehören den Absatzstilen).
     var taste: KeyEquivalent {
         switch self {
         case .startseite: "1"
@@ -52,8 +52,8 @@ enum SidebarItem: String, CaseIterable, Identifiable {
         case .wiki: "9"
         case .dateien: "0"
         case .agenten: "5"
-        case .ki: "1"
-        case .testcenter: "2"
+        case .ki: "8"
+        case .testcenter: "9"
         }
     }
 

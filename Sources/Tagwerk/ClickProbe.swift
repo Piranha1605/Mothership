@@ -267,7 +267,7 @@ enum ClickProbe {
             }
 
             // S-011: Startseite, Kalender und Aufgaben über das Menü Darstellung (⌥⌘1, ⌥⌘2, ⌥⌘3).
-            // Feintuning 20: die Seiten der KI mit ⌃⌘1 und ⌃⌘2.
+            // Feintuning 20: die Seiten der KI mit ⌃⌘8 und ⌃⌘9.
             for seite in SidebarItem.allCases.reversed() {
                 let zeichen = seite.tasten.contains(.control) ? "⌃⌘" : "⌥⌘"
                 if await performMenu(key: String(seite.taste.character), modifiers: seite.tasten.contains(.control) ? [.command, .control] : [.command, .option]) {

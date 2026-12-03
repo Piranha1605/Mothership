@@ -181,7 +181,7 @@ open ~/Library/Developer/Tagwerk/app/Mothership.app
 | ⌥⌘4 | Notizen | ⌥⌘9 | Wiki |
 | ⌥⌘0 | Dateien | ⌥⌘G | Graph des Wikis |
 | ⇧⌘O | Wiki-Seite schnell öffnen | ⌘, | Einstellungen |
-| ⌃⌘1 | KI-Übersicht | ⌃⌘2 | Testcenter |
+| ⌃⌘8 | KI-Übersicht | ⌃⌘9 | Testcenter |
 | ⌃⌘L | Testlauf starten | ⌥⇧⌘E | Als PDF exportieren |
 
 Alle Kürzel stehen im Wiki unter [Tastenkürzel](https://github.com/Piranha1605/Mothership/wiki/Tastenkürzel).

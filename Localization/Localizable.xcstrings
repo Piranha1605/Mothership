@@ -7980,7 +7980,18 @@
         }
       }
     },
+    "Ein Projekt mit Ordner und Wiki-Seite anlegen (⌃⌥⌘P)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a project with a folder and a wiki page (⌃⌥⌘P)"
+          }
+        }
+      }
+    },
     "Ein Projekt mit Ordner und Wiki-Seite anlegen (⌥⇧⌘N)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -12437,12 +12448,12 @@
         }
       }
     },
-    "Modelle prüfen: was kann welches Modell? (⌃⌘2)" : {
+    "Modelle prüfen: was kann welches Modell? (⌃⌘9)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Test models: what can each model do? (⌃⌘2)"
+            "value" : "Test models: what can each model do? (⌃⌘9)"
           }
         }
       }

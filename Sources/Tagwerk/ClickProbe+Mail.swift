@@ -25,7 +25,7 @@ extension ClickProbe {
         let post = model.post
         // Ohne Postfach: „Alle Eingänge“ erklärt den ersten Schritt.
         let waehlbarVorher = (0..<sidebar.numberOfRows).filter { selectable(row: $0, in: sidebar) }
-        await click(row: waehlbarVorher[SidebarItem.allCases.count], in: sidebar)
+        await click(row: waehlbarVorher[SidebarItem.hauptseiten.count + model.notizen.seitenleiste.count], in: sidebar)
         check("S-055 „Alle Eingänge“ öffnet die Seite E-Mail, auch ohne Postfach", post.ort == .alleEingaenge && model.sidebar == nil)
         guard ScheinPost.einrichten(model) else {
             return print("SKIP S-055 bis S-058 Klickprobe: keine Schein-Postfächer")
@@ -37,7 +37,7 @@ extension ClickProbe {
         let orte = mailZeilen(model)
         let waehlbar = (0..<sidebar.numberOfRows).filter { selectable(row: $0, in: sidebar) }
         let gliederung = sidebar as? NSOutlineView
-        let zeilen = Array(waehlbar.dropFirst(SidebarItem.allCases.count)
+        let zeilen = Array(waehlbar.dropFirst(SidebarItem.hauptseiten.count + model.notizen.seitenleiste.count)
             .filter { r in !(gliederung.map { $0.isExpandable($0.item(atRow: r)) } ?? false) }.prefix(orte.count))
         var erreicht = 0
         for (zeile, ort) in zip(zeilen, orte).reversed() {

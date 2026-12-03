@@ -22,6 +22,8 @@ extension WikiModell {
         var quelle: String?
         /// Das Inhaltsverzeichnis, einmal beim Öffnen gelesen (nicht bei jedem Tastendruck).
         var index = ""
+        /// Feintuning 12: die Überblicksseite eines neuen Projekts (der Satz ist dann das Ziel).
+        var projekt = false
     }
 
 
@@ -47,6 +49,9 @@ extension WikiModell {
     var neueSeitePlan: Wikineu.Plan? {
         guard let neu = neueSeite, let thema = neu.thema, let wiki,
               !neu.titel.trimmingCharacters(in: .whitespaces).isEmpty else { return nil }
+        if neu.projekt {
+            return Projekt.plan(name: neu.titel, ziel: neu.satz, datum: Wikibearbeitung.heute(), wiki: wiki, index: neu.index)?.seite
+        }
         return Wikineu.plan(titel: neu.titel, thema: thema, art: neu.art, satz: neu.satz, datum: Wikibearbeitung.heute(),
                             name: neu.name, quelle: neu.quelle, wiki: wiki, index: neu.index)
     }
@@ -65,6 +70,7 @@ extension WikiModell {
         // Das Inhaltsverzeichnis jetzt neu lesen: hat es jemand inzwischen geändert, kommt die Zeile in dessen Stand.
         let jetzt = indexText()
         let thema = neueSeite?.thema?.titel ?? ""
+        let projekt = neueSeite?.projekt == true
         let index = Inhaltsverzeichnis.einfuegen(zeile, abschnitt: thema, in: jetzt, reihenfolge: wiki?.themen.map(\.titel) ?? [])
         do {
             try FileManager.default.createDirectory(at: datei.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -90,7 +96,8 @@ extension WikiModell {
         Task {
             await laden()
             gewaehlt = pfad
-            bearbeitenBeginnen()
+            // Ein Projekt zeigt seinen Überblick; eine leere Seite will gleich geschrieben werden.
+            if !projekt { bearbeitenBeginnen() }
         }
         return true
     }

@@ -85,8 +85,9 @@ public enum Wikineu {
 
     /// `name` legt den Dateinamen fest (etwa der Name aus einem toten Link); sonst kommt er aus dem Titel.
     /// `quelle` (S-085): die Rohdatei aus dem Eingang, die diese Seite übernimmt; sie steht in `sources` und im Text.
+    /// `rumpf`: der Text unter der Überschrift (Feintuning 12, die Überblicksseite eines Projekts); sonst leer.
     public static func plan(titel: String, thema: WikiThema, art: WikiArt, satz: String, datum: String, name: String? = nil,
-                            quelle: String? = nil, wiki: Wiki, index: String) -> Plan {
+                            quelle: String? = nil, rumpf: String? = nil, wiki: Wiki, index: String) -> Plan {
         let titel = titel.components(separatedBy: .newlines).joined(separator: " ").trimmingCharacters(in: .whitespaces)
         var name = name ?? Wikiname.aus(titel)
         // Namen sind im ganzen Wiki eindeutig (Regel 2): auch eine gleichnamige Datei im Eingang belegt ihn.
@@ -102,7 +103,7 @@ public enum Wikineu {
         }
         let pfad = "wiki/\(thema.ordner)/\(name).md"
         var text = Wikiseite.neu(titel: titel, art: art, ordner: thema.ordner, datum: datum,
-                                 text: "# \(titel)\n\n" + (quelle.map(Wikieingang.quellenText) ?? ""))
+                                 text: "# \(titel)\n\n" + (rumpf ?? quelle.map(Wikieingang.quellenText) ?? ""))
         if let quelle { text = Kopfzeile.setzen("sources", "[\(Wikieingang.quellenEintrag(quelle))]", in: text) }
         let rein = satz.components(separatedBy: .newlines).joined(separator: " ").trimmingCharacters(in: .whitespaces)
         let zeile = Inhaltsverzeichnis.zeile(name: name, satz: rein.isEmpty ? titel : rein)

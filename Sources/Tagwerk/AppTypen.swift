@@ -34,6 +34,8 @@ final class MenuState: ObservableObject {
     @Published var wikiDarfPflegen = false
     /// S-085: die gewählte Datei ist eine neue Quelle im Eingang (Ablage > Quellseite anlegen …).
     @Published var wikiNeueQuelle = false
+    /// Feintuning 12: die gewählte Wiki-Seite ist der Überblick eines Projekts (Ablage > In Claude Code öffnen).
+    @Published var wikiProjekt = false
     /// S-088: rechts steht ein Vorschlag (Übernehmen und Verwerfen im Menü).
     @Published var wikiVorschlagOffen = false
     /// S-082: in den Suchtreffern ist eine Datei gewählt (Ablage > Übersicht).
@@ -54,8 +56,21 @@ final class MenuState: ObservableObject {
     @Published var dateienBenennt = false
     /// S-106: eine CSV-Datei ist als Tabelle offen (⌘S, Zeile hinzufügen, Zeilen löschen).
     @Published var dateienTabelle = false
-    /// S-106: ⌘S sichert die Tabelle (nicht die Wiki-Seite, nicht den Entwurf): Seite Dateien vorn, Tabelle offen.
-    var tabelleSichertMitS: Bool { aufDateiseite && dateienTabelle && !schreibfensterVorne }
+    /// Feintuning 20: ein Testlauf im Testcenter läuft (Testlauf abbrechen ⌃⌘.).
+    @Published var testlaufLaeuft = false
+    /// Feintuning 13: eine Text- oder Markdown-Datei ist im Editor offen (⌘S, Exportieren).
+    @Published var dateienText = false
+    /// Feintuning 13: die offene Datei ist Markdown (Darstellung > Markdown-Vorschau ⌃⌘P).
+    @Published var dateienMarkdown = false
+    @Published var dateienVorschau = false
+    /// Feintuning 13: eine PDF ist mit den PDF-Werkzeugen offen.
+    @Published var dateienPDF = false
+    /// Feintuning 13: das offene Dokument oder die gewählte Datei lässt sich als PDF oder HTML exportieren.
+    @Published var dateienAlsPDF = false
+    @Published var dateienAlsHTML = false
+    /// S-106: ⌘S sichert das offene Dokument (nicht die Wiki-Seite, nicht den Entwurf): Seite Dateien vorn, Tabelle,
+    /// Text oder PDF offen (Feintuning 13).
+    var tabelleSichertMitS: Bool { aufDateiseite && (dateienTabelle || dateienText || dateienPDF) && !schreibfensterVorne }
     /// S-097: ⌘Y gehört der Übersicht, wenn in den Suchtreffern oder auf der Seite Dateien eine Datei gewählt ist.
     var uebersichtGeht: Bool { dateiGewaehlt || (aufDateiseite && dateienGewaehlt) }
     /// S-096: Darstellung > Als Symbole / Als Liste.
@@ -111,6 +126,7 @@ enum Preferences {
         /// S-055: die zuletzt gelesenen Ordner je Postfach, damit die Seitenleiste sie gleich beim Start zeigt.
         case mailOrdner = "mail.ordner"
         case mailZugeklappt = "mail.zugeklappt"
+        case wikiZugeklappt = "wiki.zugeklappt"
         case mailstand = "mail.stand"
         case modelleInfoGezeigt = "modelle.infoGezeigt"
         /// S-066: der Wiki-Ordner (Pfad).
@@ -126,6 +142,10 @@ enum Preferences {
         /// Feintuning 3: Stil (Standard, Flach) und Erscheinungsbild (Wie System, Hell, Dunkel).
         case stil = "darstellung.stil"
         case erscheinung = "darstellung.erscheinung"
+        case farben = "darstellung.farben"
+        case systemleiste = "darstellung.systemleiste"
+        case schnellauswahl = "chat.schnellauswahl"
+        case testcenter = "ki.testcenter"
     }
 
     static func string(_ key: Key) -> String? {

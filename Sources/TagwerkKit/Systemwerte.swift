@@ -105,7 +105,7 @@ public enum Systemanzeige {
         return eb == eg ? String(localized: "\(b) von \(g) \(eg)") : String(localized: "\(b) \(eb) von \(g) \(eg)")
     }
 
-    private static func zahlUndEinheit(_ bytes: Int64, _ basis: Basis) -> (String, String) {
+    static func zahlUndEinheit(_ bytes: Int64, _ basis: Basis) -> (String, String) {
         let schritt: Double = basis == .dezimal ? 1000 : 1024
         var zahl = Double(bytes) / (schritt * schritt * schritt)
         var einheit = "GB"

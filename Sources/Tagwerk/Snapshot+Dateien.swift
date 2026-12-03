@@ -9,10 +9,13 @@ import TagwerkKit
 /// `dateien-spalten` (S-102: Dokumente > Fotos mit Vorschau), `dateien-galerie` (S-103: Fotos, das zweite Bild groß),
 /// `dateien-suche` (S-104: Treffer für „Rechnung“ mit Suchort), `dateien-tags` (S-105: ein Tag in den Orten, Info mit Tags),
 /// `dateien-csv` (S-106: eine CSV als Tabelle, nach Betrag sortiert, eine Zelle geändert),
-/// `dateien-ki-fragen` (S-107: eine Datei gewählt, im Chat die Frage dazu und „Gelesen“). `APP_SNAPSHOT_PAGES=dateien` macht alle.
+/// `dateien-ki-fragen` (S-107: eine Datei gewählt, im Chat die Frage dazu und „Gelesen“),
+/// `dateien-text` und `dateien-markdown-vorschau` (Feintuning 13: Markdown im Editor und als Vorschau),
+/// `dateien-pdf` (eine PDF mit Markierung, Notiz und Unterschrift, Miniaturen offen), `dateien-unterschrift` (Unterschrift hinzufügen).
+/// `APP_SNAPSHOT_PAGES=dateien` macht alle.
 extension Snapshot {
     static func dateienBilder(model: AppModel, dir: String, mode: String, only: Set<String>?) async {
-        let namen = ["dateien-liste", "dateien-ohne-zugriff", "dateien-symbole", "dateien-info", "dateien-oeffnen-mit", "dateien-umbenennen", "dateien-endung-frage", "dateien-ersetzen-frage", "dateien-fortschritt", "dateien-schmal", "dateien-spalten", "dateien-galerie", "dateien-suche", "dateien-tags", "dateien-csv", "dateien-ki-fragen"]
+        let namen = ["dateien-liste", "dateien-ohne-zugriff", "dateien-symbole", "dateien-info", "dateien-oeffnen-mit", "dateien-umbenennen", "dateien-endung-frage", "dateien-ersetzen-frage", "dateien-fortschritt", "dateien-schmal", "dateien-spalten", "dateien-galerie", "dateien-suche", "dateien-tags", "dateien-csv", "dateien-ki-fragen", "dateien-text", "dateien-markdown-vorschau", "dateien-pdf", "dateien-unterschrift"]
         func gewollt(_ name: String) -> Bool { only == nil || only?.contains("dateien") == true || only?.contains(name) == true }
         guard namen.contains(where: gewollt) else { return }
         let dateien = model.dateien
@@ -162,6 +165,57 @@ extension Snapshot {
             capture(to: "\(dir)/dateien-ki-fragen-\(mode).png")
             model.chat.neuerChat()
             model.rechteSpalte = .info
+        }
+        // Feintuning 13: Markdown im Editor und als Vorschau.
+        if gewollt("dateien-text") || gewollt("dateien-markdown-vorschau") {
+            let ordner = dateien.heim.appending(path: "Documents/\(TestDaten.e("Projekte", "Projects"))")
+            let datei = ordner.appending(path: "\(TestDaten.e("Garten", "Garden")).md")
+            let vorher = try? Data(contentsOf: datei)
+            let text = TestDaten.e(
+                "# Garten\n\nIm Frühjahr kommt das **Hochbeet** dazu. Die Erde liefert der Gartenmarkt.\n\n## Nächste Schritte\n\n- [x] Platz ausmessen\n- [ ] Holz bestellen\n- [ ] Erde und Kompost\n\n| Pflanze | Reihe | Abstand |\n| --- | --- | ---: |\n| Tomaten | 1 | 60 cm |\n| Salat | 2 | 25 cm |\n\n> Wässern am besten morgens.\n",
+                "# Garden\n\nIn spring the **raised bed** joins in. The garden centre delivers the soil.\n\n## Next steps\n\n- [x] Measure the spot\n- [ ] Order wood\n- [ ] Soil and compost\n\n| Plant | Row | Spacing |\n| --- | --- | ---: |\n| Tomatoes | 1 | 60 cm |\n| Lettuce | 2 | 25 cm |\n\n> Best watered in the morning.\n")
+            try? Data(text.utf8).write(to: datei)
+            await dateien.oeffnen(ordner)
+            dateien.auswahl = Set(dateien.eintraege.filter { $0.name == datei.lastPathComponent }.map(\.url))
+            await dateien.oeffnenGewaehlte()
+            try? await Task.sleep(for: .seconds(1))
+            if gewollt("dateien-text") { capture(to: "\(dir)/dateien-text-\(mode).png") }
+            dateien.textDokument?.vorschau = true
+            try? await Task.sleep(for: .seconds(0.8))
+            if gewollt("dateien-markdown-vorschau") { capture(to: "\(dir)/dateien-markdown-vorschau-\(mode).png") }
+            dateien.textDokument = nil
+            try? vorher?.write(to: datei)
+        }
+        // Feintuning 13: eine PDF mit Werkzeugen.
+        if gewollt("dateien-pdf") || gewollt("dateien-unterschrift") {
+            let ordner = dateien.heim.appending(path: "Documents")
+            let datei = ordner.appending(path: TestDaten.e("Mietvertrag Gartenhaus.pdf", "Garden shed lease.pdf"))
+            SelfTest.pdfMitText(TestDaten.e("Mietvertrag über das Gartenhaus im Hof", "Lease for the garden shed in the yard"), nach: datei)
+            await dateien.oeffnen(ordner)
+            dateien.auswahl = Set(dateien.eintraege.filter { $0.name == datei.lastPathComponent }.map(\.url))
+            await dateien.oeffnenGewaehlte()
+            if let pdf = dateien.pdfDokument, let seite = pdf.pdf.page(at: 0) {
+                pdf.miniaturen = true
+                pdf.markieren(pdf.pdf.findString(TestDaten.e("Gartenhaus", "garden shed"), withOptions: []).first, .markieren, undo: nil)
+                pdf.textSetzen(.init(werkzeug: .text, text: TestDaten.e("Bis 15. Januar zurück", "Return by 15 January")), auf: seite, bei: CGPoint(x: 72, y: 720), undo: nil)
+                let unterschrift = Unterschrift(name: "Test", striche: [
+                    [CGPoint(x: 0, y: 40), CGPoint(x: 12, y: 5), CGPoint(x: 22, y: 38), CGPoint(x: 34, y: 8), CGPoint(x: 46, y: 36)],
+                    [CGPoint(x: 52, y: 30), CGPoint(x: 70, y: 18), CGPoint(x: 90, y: 30), CGPoint(x: 110, y: 22), CGPoint(x: 140, y: 28)],
+                ])
+                pdf.unterschreiben(unterschrift, auf: seite, bei: CGPoint(x: 160, y: 600), undo: nil)
+            }
+            try? await Task.sleep(for: .seconds(1.2))
+            if gewollt("dateien-pdf") { capture(to: "\(dir)/dateien-pdf-\(mode).png") }
+            if gewollt("dateien-unterschrift") {
+                Unterschriften.shared.neuOffen = true
+                try? await Task.sleep(for: .seconds(1))
+                if let blatt = Hauptfenster.fenster?.attachedSheet { zeichnen(blatt, nach: "\(dir)/dateien-unterschrift-\(mode).png") }
+                Unterschriften.shared.neuOffen = false
+                try? await Task.sleep(for: .seconds(0.5))
+            }
+            // Ohne Sichern schließen: die Datei wird gleich gelöscht.
+            dateien.pdfDokument = nil
+            try? FileManager.default.removeItem(at: datei)
         }
         // S-101: das kleinste Fenster mit rechter Spalte, Symbole und Info zu einem Bild.
         if gewollt("dateien-schmal"), let fenster = Hauptfenster.fenster {

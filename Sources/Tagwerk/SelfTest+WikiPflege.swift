@@ -299,6 +299,32 @@ extension SelfTest {
         }
         check("S-078 neben den Punkten trifft ein Klick nichts",
               abbildung.knoten(bei: CGPoint(x: -500, y: -500), in: zustand.graph) == nil)
+        // Feintuning 17: Mausrad zum Zeiger, Punkt ziehen, zurücksetzen.
+        let groesse = CGSize(width: 800, height: 600)
+        if let k = zustand.graph.knoten.first, zustand.positionen[k.pfad] != nil {
+            zustand.ganzZeigen()
+            let vor = Abbildung(positionen: zustand.positionen, ausdehnung: zustand.ausdehnung, groesse: groesse,
+                                zoom: zustand.zoom, versatz: zustand.versatz)
+            let ort = vor.punkt(k.pfad)!
+            zustand.zoomen(1.5, um: ort, groesse: groesse)
+            let nach = Abbildung(positionen: zustand.positionen, ausdehnung: zustand.ausdehnung, groesse: groesse,
+                                 zoom: zustand.zoom, versatz: zustand.versatz)
+            let jetzt = nach.punkt(k.pfad)!
+            check("Feintuning 17 Mausrad zoomt zum Zeiger: der Punkt darunter bleibt stehen",
+                  zustand.zoom == 1.5 && abs(jetzt.x - ort.x) < 0.01 && abs(jetzt.y - ort.y) < 0.01, "\(ort) → \(jetzt)")
+            let ausdehnung = zustand.ausdehnung
+            let alt = zustand.positionen[k.pfad]!
+            zustand.verschieben(k.pfad, nach: Kraftlayout.Punkt(x: alt.x + 5000, y: alt.y))
+            check("Feintuning 17 einen Punkt ziehen verschiebt nur ihn, die Ansicht bleibt",
+                  zustand.positionen[k.pfad]?.x == alt.x + 5000 && zustand.ausdehnung == ausdehnung && !zustand.rechnet)
+            zustand.ganzZeigen()
+            check("Feintuning 17 zurücksetzen zeigt den ganzen Graphen", zustand.zoom == 1 && zustand.versatz == .zero)
+            zustand.zoomen(100, um: ort, groesse: groesse)
+            check("Feintuning 17 Zoom bleibt in seinen Grenzen", zustand.zoom == WikiGraphZustand.zoomBereich.upperBound)
+            zustand.ganzZeigen()
+        } else {
+            check("Feintuning 17 der Graph hat Punkte", false)
+        }
         zustand.umgebung = false
         wiki.graphUmschalten()
         wiki.bearbeitenBeginnen()
@@ -307,6 +333,29 @@ extension SelfTest {
         check("S-078 während des Bearbeitens bleibt die Seite stehen", !zustand.offen)
         wiki.bearbeitenBeenden()
         await graphWieNext(model: model)
+        listeZuklappen(model: model)
+        await projektUndSchnellauswahl(model: model)
+    }
+
+    /// Feintuning 15: Abschnitte der Liste auf- und zuklappen; beim Filtern alles offen; eine gewählte Seite klappt ihr Thema auf.
+    static func listeZuklappen(model: AppModel) {
+        let wiki = model.wiki
+        let vorher = (wiki.gewaehlt, wiki.zugeklappt, wiki.filter)
+        defer { wiki.filter = vorher.2; wiki.zugeklappt = vorher.1; wiki.gewaehlt = vorher.0 }
+        guard let gruppe = wiki.gruppen.first(where: { $0.eintraege.count > 0 }), let seite = gruppe.eintraege.first else {
+            return check("Feintuning 15 das Wiki hat ein Thema mit Seiten", false)
+        }
+        wiki.gewaehlt = nil
+        wiki.zugeklappt.insert(gruppe.id)
+        wiki.zugeklappt.insert("#eingang")
+        check("Feintuning 15 ein zugeklapptes Thema ist zu, die anderen offen",
+              !wiki.istOffen(gruppe.id) && !wiki.istOffen("#eingang") && wiki.gruppen.filter { $0.id != gruppe.id }.allSatisfy { wiki.istOffen($0.id) })
+        wiki.filter = String(seite.titel.prefix(3))
+        check("Feintuning 15 beim Filtern ist alles offen", wiki.istOffen(gruppe.id) && wiki.istOffen("#eingang"))
+        wiki.filter = ""
+        wiki.gewaehlt = seite.pfad
+        check("Feintuning 15 eine Seite wählen klappt ihr Thema auf, der Rest bleibt",
+              wiki.istOffen(gruppe.id) && !wiki.istOffen("#eingang"))
     }
 
     /// Feintuning 2: der Graph wie in neXt: Schalter, Brücken, Farben nach Bereich, Inseln anbinden und ausblenden.

@@ -14,8 +14,8 @@ extension ClickProbe {
 
         // Die Zeilen nach den Seiten oben: „Alle Modelle“, „Laden“ (S-048, eigener Abschnitt in ClickProbe+Laden), dann jedes Programm.
         let waehlbar = (0..<sidebar.numberOfRows).filter { selectable(row: $0, in: sidebar) }
-        // S-055: davor steht der Abschnitt E-Mail (ClickProbe+Mail.swift), danach „Zuletzt geöffnet“: von hinten zählen.
-        let vorModellen = waehlbar.count - (modelle.seiten.count + 1) - model.notizen.seitenleiste.count
+        // S-055: davor stehen „Zuletzt geöffnet“ und der Abschnitt E-Mail (ClickProbe+Mail.swift): von hinten zählen.
+        let vorModellen = waehlbar.count - (modelle.seiten.count + 1)
         var zeilen = Array(waehlbar.dropFirst(vorModellen).prefix(modelle.seiten.count + 1))
         if zeilen.count > 1 { zeilen.remove(at: 1) }
         var erreicht = 0

@@ -47,6 +47,49 @@ extension SelfTest {
         check("Feintuning 6 leere Suche zeigt alles, Unsinn nichts",
               treffer("  ").count == SettingsTab.allCases.count && treffer("xyzqq").isEmpty)
 
+        // Feintuning 19: Farben Clear aus neXt.
+        check("Feintuning 19 im Prüflauf gelten die Systemfarben", darstellung.farben == .standard)
+        check("Feintuning 19 Darstellung > „Farben“ bietet „Systemfarben“ und „Clear“",
+              MenuBarProbe.item(titled: "Clear") != nil && MenuBarProbe.item(titled: "Systemfarben") != nil)
+        func hex(_ c: Color) -> String {
+            let r = c.resolve(in: EnvironmentValues())
+            return String(format: "%02X%02X%02X", Int((r.red * 255).rounded()), Int((r.green * 255).rounded()), Int((r.blue * 255).rounded()))
+        }
+        check("Feintuning 19 Clear hell ist Eis, dunkel Schiefer, Akzent Petrol (Werte aus neXt)",
+              hex(ClearFarbe.farbe(.grund, dunkel: false)) == "E9EFF4" && hex(ClearFarbe.farbe(.grund, dunkel: true)) == "0F1318"
+                  && hex(ClearFarbe.petrol) == "0B5F80",
+              "\(hex(ClearFarbe.farbe(.grund, dunkel: false))) \(hex(ClearFarbe.farbe(.grund, dunkel: true))) \(hex(ClearFarbe.petrol))")
+        check("Feintuning 19 bei „Kontrast erhöhen“ wird der Zweittext kräftiger",
+              hex(ClearFarbe.farbe(.text2, dunkel: false, mehrKontrast: true)) == "3A4452")
+        darstellung.farben = .clear
+        try? await Task.sleep(for: .milliseconds(200))
+        check("Feintuning 19 Clear lässt sich wählen und gilt im Hauptfenster", darstellung.farben == .clear && Hauptfenster.fenster != nil)
+        darstellung.farben = .standard
+
+        // Feintuning 10: Einstellungen im Hauptfenster, die Seitenleiste wird ihr Menübaum.
+        let seiteVorher = model.sidebar
+        check("Feintuning 10 es gibt kein eigenes Einstellungsfenster mehr",
+              !NSApp.windows.contains { $0.isVisible && $0.identifier?.rawValue.contains("Settings") == true })
+        check("Feintuning 10 Mothership > „Einstellungen …“ mit ⌘, ist in der Menüleiste",
+              MenuBarProbe.item(titled: "Einstellungen …").map { $0.keyEquivalent == "," } == true)
+        model.einstellungenZeigen(.mail)
+        check("Feintuning 10 „Postfach hinzufügen…“ und Co. öffnen die Einstellungen bei ihrem Bereich",
+              model.einstellungenOffen && model.settingsTab == .mail)
+        model.einstellungsSuche = "Passwort"
+        model.einstellungenUmschalten()
+        check("Feintuning 10 ⌘, schließt sie wieder, die Suche ist leer", !model.einstellungenOffen && model.einstellungsSuche.isEmpty)
+        model.einstellungenUmschalten()
+        check("Feintuning 10 ⌘, öffnet beim zuletzt gewählten Bereich", model.einstellungenOffen && model.settingsTab == .mail)
+        model.sidebar = seiteVorher ?? .startseite
+        check("Feintuning 10 eine Seite öffnen (auch dieselbe, etwa mit ⌥⌘9) verlässt die Einstellungen", !model.einstellungenOffen)
+        model.einstellungenZeigen()
+        model.modelle.seite = .laden
+        try? await Task.sleep(for: .milliseconds(300))
+        check("Feintuning 10 auch eine Seite unter Modelle (⌥⌘7) verlässt die Einstellungen", !model.einstellungenOffen)
+        model.modelle.seite = nil
+        model.einstellungenOffen = false
+        model.sidebar = seiteVorher
+
         darstellung.stil = vorher.0
         darstellung.erscheinung = vorher.1
         NSApp.appearance = vorher.2

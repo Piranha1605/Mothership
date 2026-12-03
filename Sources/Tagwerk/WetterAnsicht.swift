@@ -104,7 +104,6 @@ extension Wetterlage {
 /// Das Widget „Wetter“.
 struct WetterWidget: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.openSettings) private var openSettings
     let wetterModell: WetterModell
 
     var body: some View {
@@ -190,8 +189,7 @@ struct WetterWidget: View {
     }
 
     private func ortWaehlen() {
-        model.settingsTab = .wetter
-        openSettings()
+        model.einstellungenZeigen(.wetter)
     }
 
     private func erlauben() { model.internet.protokollOffen = true }

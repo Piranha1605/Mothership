@@ -22,7 +22,7 @@ enum Snapshot {
     static var active: Bool { ProcessInfo.processInfo.environment["APP_SNAPSHOT_ACTIVE"] == "1" }
     static var inBackground: Bool { requested && !active }
 
-    static func runIfRequested(model: AppModel, openSettings: OpenSettingsAction) {
+    static func runIfRequested(model: AppModel) {
         let env = ProcessInfo.processInfo.environment
         guard let dir = env["APP_SNAPSHOT"], !dir.isEmpty else { return }
         // Snapshots never run against the real database.
@@ -57,6 +57,8 @@ enum Snapshot {
                     capture(to: "\(dir)/wiki-flach-\(mode).png")
                     model.darstellung.stil = .standard
                 }
+                // Feintuning 20: das Testcenter mitten im Lauf und mit Ergebnissen.
+                if only == nil || only?.contains("testcenter-ergebnisse") == true { await testcenterBilder(model: model, dir: dir, mode: mode) }
                 // S-004: Woche und Heute.
                 for (ansicht, name) in [(KalenderAnsicht.woche, "calendar-week"), (.heute, "calendar-today")]
                 where only == nil || only?.contains(name) == true {
@@ -573,15 +575,16 @@ enum Snapshot {
                 }
             }
             if only == nil || only?.contains("settings") == true {
+                // Feintuning 10: die Einstellungen stehen im Hauptfenster.
                 let main = NSApp.windows.first { $0.canBecomeMain && !$0.isSheet }
-                openSettings()
+                model.einstellungenZeigen()
                 try? await Task.sleep(for: .seconds(1))
                 for mode in ["light", "dark"] {
                     NSApp.appearance = NSAppearance(named: mode == "light" ? .aqua : .darkAqua)
                     for tab in SettingsTab.allCases {
                         model.settingsTab = tab
                         try? await Task.sleep(for: .seconds(0.8))
-                        let settings = NSApp.windows.first { $0.isVisible && $0 !== main && !$0.isSheet }
+                        let settings = main
                         capture(to: "\(dir)/settings-\(tab.rawValue)-\(mode).png", window: settings)
                     }
                     // S-023: die KI ausgeschaltet.
@@ -589,23 +592,23 @@ enum Snapshot {
                     model.ki.einstellungen.an = false
                     try? await Task.sleep(for: .seconds(0.8))
                     capture(to: "\(dir)/settings-ki-off-\(mode).png",
-                            window: NSApp.windows.first { $0.isVisible && $0 !== main && !$0.isSheet })
+                            window: main)
                     model.ki.einstellungen.an = true
                     // S-023: Apple Intelligence aus, mit dem Knopf in die Systemeinstellungen.
                     model.ki.standVorgeben(.appleIntelligenceAus)
                     try? await Task.sleep(for: .seconds(0.8))
                     capture(to: "\(dir)/settings-ki-aus-\(mode).png",
-                            window: NSApp.windows.first { $0.isVisible && $0 !== main && !$0.isSheet })
+                            window: main)
                     model.ki.standVorgeben(.verfuegbar)
                     // S-028: ein eigenes KI-Programm mit zwei Modellen, eins hat den Chat, eins ist zu groß.
                     await model.ki.verbindungPruefen("localhost:11434")
                     model.ki.zuordnen(.chat, "programm:llama3.2:latest")
                     model.ki.zuordnen(.recherche, "programm:qwen2.5:32b")
                     try? await Task.sleep(for: .seconds(0.8))
-                    let fenster = NSApp.windows.first { $0.isVisible && $0 !== main && !$0.isSheet }
+                    let fenster = main
                     capture(to: "\(dir)/settings-ki-models-\(mode).png", window: fenster)
                     // Weiter unten: die Modelle und das Programm.
-                    if let rollen = fenster?.contentView.flatMap(Self.ersteRollansicht) {
+                    if let rollen = fenster?.contentView.flatMap(Self.rechteRollansicht) {
                         rollen.documentView?.scroll(NSPoint(x: 0, y: rollen.documentView?.bounds.height ?? 0))
                         try? await Task.sleep(for: .seconds(0.5))
                         capture(to: "\(dir)/settings-ki-program-\(mode).png", window: fenster)
@@ -614,9 +617,9 @@ enum Snapshot {
                     model.ki.zuordnen(.chat, Modelleintrag.appleKI.id)
                     model.ki.modellHinweis = nil
                     // S-087: Claude über das Abo: nicht installiert, das Fenster vor dem Einschalten, bereit, eingeschaltet.
-                    let kiFenster = NSApp.windows.first { $0.isVisible && $0 !== main && !$0.isSheet }
+                    let kiFenster = main
                     let nachUnten = {
-                        if let rollen = kiFenster?.contentView.flatMap(Self.ersteRollansicht) {
+                        if let rollen = kiFenster?.contentView.flatMap(Self.rechteRollansicht) {
                             rollen.documentView?.scroll(NSPoint(x: 0, y: rollen.documentView?.bounds.height ?? 0))
                         }
                     }
@@ -668,11 +671,11 @@ enum Snapshot {
         }
     }
 
-    /// Die erste Rollansicht in einem Fenster (die Form der Einstellungen).
-    static func ersteRollansicht(_ view: NSView) -> NSScrollView? {
-        if let r = view as? NSScrollView { return r }
-        for unter in view.subviews { if let r = ersteRollansicht(unter) { return r } }
-        return nil
+    /// Feintuning 10: die Form der Einstellungen im Hauptfenster, die Rollansicht am weitesten rechts (links die Seitenleiste).
+    static func rechteRollansicht(_ view: NSView) -> NSScrollView? {
+        func alle(_ v: NSView) -> [NSScrollView] { (v as? NSScrollView).map { [$0] } ?? v.subviews.flatMap(alle) }
+        return alle(view).filter { !$0.isHiddenOrHasHiddenAncestor && $0.frame.width > 200 }
+            .max { $0.convert($0.bounds, to: nil).minX < $1.convert($1.bounds, to: nil).minX }
     }
 
     /// Zeichnet ein Fenster aus seinen Ansichten (für Blätter, die screencapture im Hintergrund nicht zeigt).

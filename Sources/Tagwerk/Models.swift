@@ -13,6 +13,8 @@ final class AppModel {
         didSet {
             if sidebar != nil, modelle.seite != nil { modelle.seite = nil }
             if sidebar != nil, post.ort != nil { post.ort = nil }
+            // Feintuning 10: eine Seite öffnen (auch dieselbe, etwa mit ⌥⌘9) verlässt die Einstellungen.
+            if einstellungenOffen { einstellungenOffen = false }
         }
     }
     /// S-044 bis S-047: die Seite Modelle aus KIFinder (ohne Laden).
@@ -43,6 +45,24 @@ final class AppModel {
         didSet { Preferences.save(settingsTab.rawValue, for: .settingsTab) }
     }
 
+    /// Feintuning 10: die Einstellungen stehen im Hauptfenster; die Seitenleiste zeigt dann ihre Bereiche.
+    var einstellungenOffen = false {
+        didSet { if !einstellungenOffen { einstellungsSuche = "" } }
+    }
+    /// Was im Suchfeld steht, solange die Einstellungen offen sind: filtert ihre Bereiche.
+    var einstellungsSuche = ""
+
+    /// Öffnet die Einstellungen im Hauptfenster, auf Wunsch gleich bei einem Bereich (⌘, und die Knöpfe „…-Einstellungen“).
+    func einstellungenZeigen(_ tab: SettingsTab? = nil) {
+        if let tab { settingsTab = tab }
+        einstellungenOffen = true
+    }
+
+    /// ⌘, öffnet und schließt sie wieder, wie ein Schalter.
+    func einstellungenUmschalten() {
+        if einstellungenOffen { einstellungenOffen = false } else { einstellungenZeigen() }
+    }
+
     init() {
         // S-037: zuerst die Sprache, denn alles danach schreibt Texte und Daten in ihr.
         Textsprache.locale = Textsprache.ausDemSystem(uebersetzung: Bundle.main.preferredLocalizations.first)
@@ -69,6 +89,11 @@ final class AppModel {
         sprechen.liefern = { [weak self] ziel, text in self?.gesprochen(text, nach: ziel) }
         agenten.fertig = { [weak self] agent, ergebnis in self?.agentFertig(agent, ergebnis) }
         startseite.system.kiQuelle = { [weak self] in await self?.kiAnteil() ?? .aus }
+        systemleiste.kiQuelle = { [weak self] in await self?.kiAnteil() ?? .aus }
+        systemleiste.taetigkeitQuelle = { [weak self] in
+            guard let self else { return Systemleiste.kiTaetigkeit(chatDenkt: false, agenten: 0, artikel: false) }
+            return Systemleiste.kiTaetigkeit(chatDenkt: chat.denkt, agenten: agenten.laeuft.count, artikel: artikel.laeuft)
+        }
         morgenueberblickAnlegen()
         agenten.ausfuehren = { [weak self] agent in
             guard let self else { throw AgentenFehler.kiAus }
@@ -78,6 +103,8 @@ final class AppModel {
         notizen.steuerung.ohneEditor = { [weak self] in self?.hinweis = String(localized: "Öffne eine Notiz, um sie zu formatieren.") }
         if Store.isOverridden {
             startseite.system.quelle = { (TestDaten.systemwerte, nil) }
+            systemleiste.quelle = { (TestDaten.systemwerte, nil) }
+            systemleiste.netzQuelle = TestDaten.netzzaehler
             notizen.beispielAnlegen(TestDaten.notizen())
         }
         // S-038: das kleine Fenster legt über dieselben Wege an wie Chat und Formulare.
@@ -171,10 +198,22 @@ final class AppModel {
     let dateien = DateienModell()
     /// S-086: Artikel aus dem Browser in den Eingang des Wikis.
     let artikel = ArtikelEingang()
+    /// Feintuning 14: die Systemleiste unten im Hauptfenster.
+    let systemleiste = SystemleisteModell()
+    /// Feintuning 12: das Fenster „Neues Projekt“.
+    var projektEntwurf: ProjektEntwurf?
+    /// Feintuning 12: die Vorschläge im leeren Chat, von der Person zu ändern; gemerkt.
+    var schnellauswahl: [String] = Preferences.json(.schnellauswahl) ?? ChatAnsicht.beispiele {
+        didSet { Preferences.saveJSON(schnellauswahl, for: .schnellauswahl) }
+    }
+    /// Das Fenster „Schnellauswahl bearbeiten“.
+    var schnellauswahlBearbeiten = false
     /// S-087: Claude über das Abo (Claude Code auf diesem Mac).
     let claude = ClaudeModell()
     /// Im Prüfmodus die KI der Agenten (getrennt vom Chat, wie in echt).
     @ObservationIgnored let agentenTestKI = TestKI()
+    /// Feintuning 20: das Testcenter im Abschnitt KI.
+    let testcenter = TestcenterModell()
     var aufgaben: [Aufgabe] = []
 
     /// Liest den Zugriff neu, etwa wenn die Person aus den Systemeinstellungen zurückkommt.

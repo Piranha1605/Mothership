@@ -26,30 +26,61 @@ struct WikiGraphSchalter: View {
 struct WikiGraphFusszeile: View {
     @Environment(AppModel.self) private var model
 
+    /// Feintuning 17: nichts wird abgekürzt. Passt nicht alles in eine Zeile, fällt zuerst die Farblegende weg,
+    /// dann wandern die Schalter in ein Menü „Anzeigen“; die Zahl der Punkte steht immer ganz da.
     var body: some View {
         let zustand = model.wiki.graph
-        HStack(spacing: Space.lg) {
-            if !(model.showsRightColumn && model.rechteSpalte == .info) {
-                WikiGraphSchalter(zustand: model.wiki.graph)
-                Spacer(minLength: Space.md)
-                ForEach(WikiGraphLegende.bereiche(zustand), id: \.self) { bereich in
-                    Label { Text(WikiGraphZustand.titel(bereich)) } icon: {
-                        Image(systemName: "circle.fill").foregroundStyle(WikiGraphZustand.farbe(bereich))
-                    }
-                    .font(.caption)
+        let mitSchaltern = !(model.showsRightColumn && model.rechteSpalte == .info)
+        Group {
+            if mitSchaltern {
+                ViewThatFits(in: .horizontal) {
+                    zeile { WikiGraphSchalter(zustand: zustand) } legende: { legende(zustand) }
+                    zeile { WikiGraphSchalter(zustand: zustand) } legende: { EmptyView() }
+                    zeile { menue(zustand) } legende: { legende(zustand) }
+                    zeile { menue(zustand) } legende: { EmptyView() }
                 }
             } else {
-                Spacer()
+                HStack { Spacer(minLength: 0); zahl(zustand) }
             }
-            Text("\(zustand.graph.knoten.count) Punkte, \(zustand.graph.kanten.count) Linien")
-                .foregroundStyle(.secondary)
-                .monospacedDigit()
         }
         .toggleStyle(.checkbox)
         .font(.callout)
-        .lineLimit(1)
         .padding(.horizontal, Space.lg)
         .padding(.vertical, Space.sm)
+    }
+
+    private func zeile(@ViewBuilder schalter: () -> some View, @ViewBuilder legende: () -> some View) -> some View {
+        HStack(spacing: Space.lg) {
+            schalter()
+            Spacer(minLength: Space.md)
+            legende()
+            zahl(model.wiki.graph)
+        }
+        .lineLimit(1)
+    }
+
+    private func legende(_ zustand: WikiGraphZustand) -> some View {
+        ForEach(WikiGraphLegende.bereiche(zustand), id: \.self) { bereich in
+            Label { Text(WikiGraphZustand.titel(bereich)) } icon: {
+                Image(systemName: "circle.fill").foregroundStyle(WikiGraphZustand.farbe(bereich))
+            }
+            .font(.caption)
+        }
+    }
+
+    private func menue(_ zustand: WikiGraphZustand) -> some View {
+        Menu("Anzeigen") { WikiGraphSchalter(zustand: zustand) }
+            .menuStyle(.button)
+            .buttonStyle(.borderless)
+            .fixedSize()
+            .help("Was der Graph zeigt: Nur Wiki, Anhänge, Seiten ohne Links, Links ohne Ziel, Namen, Brücken")
+    }
+
+    private func zahl(_ zustand: WikiGraphZustand) -> some View {
+        Text("\(zustand.graph.knoten.count) Punkte, \(zustand.graph.kanten.count) Linien")
+            .foregroundStyle(.secondary)
+            .monospacedDigit()
+            .fixedSize()
     }
 }
 

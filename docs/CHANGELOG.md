@@ -1,5 +1,33 @@
 # Was ist neu in Mothership (bis 1.5: Tagwerk)
 
+## 1.17, 3. Dezember 2026
+
+**Feintuning**
+- Dokumente auf der Seite Dateien: Text- und Markdown-Dateien öffnen in Mothership im Editor, mit Suchen (⌘F), Widerrufen (⌘Z) und Sichern (⌘S). Markdown hat eine Vorschau wie das Wiki (⌃⌘P).
+- Ablage > „Als PDF exportieren …“ (⌥⇧⌘E) und „Als HTML exportieren …“ (⌥⇧⌘H) für Text, Markdown, Word, RTF, OpenDocument und HTML, Bilder als PDF. Auch im Rechtsklick.
+- PDFs öffnen mit Werkzeugen: Markieren, Unterstreichen, Durchstreichen, Notiz und Textfeld (Bearbeiten > PDF-Werkzeuge). Formulare direkt ausfüllen, eine Unterschrift zeichnen und setzen, gescannte Seiten mit Texterkennung durchsuchbar machen, alles auf dem Mac.
+- Neuer Abschnitt „KI“ in der Seitenleiste. Die „KI-Übersicht“ (⌃⌘1) zeigt an einer Stelle, welches Modell was übernimmt, was angebunden ist, die Agenten und die Modelle auf diesem Mac.
+- Das „Testcenter“ (⌃⌘2) stellt gewählten Modellen sechs kleine Aufgaben: Rechnen, Anweisungen, Zusammenfassen, Daten lesen, Werkzeuge, Übersetzen. Mothership bewertet die Antworten selbst und zeigt, welches Modell wofür gut ist. „Testlauf starten“ mit ⌃⌘L, abbrechen mit ⌃⌘.
+
+## 1.16, 3. Dezember 2026
+
+**Feintuning**
+- Die Einstellungen öffnen jetzt im Hauptfenster statt in einem eigenen Fenster. ⌘, oder „Einstellungen“ unten in der Seitenleiste macht die Seitenleiste zum Menübaum der Einstellungen. Zurück geht es mit „Zurück zu Mothership“, ⌘, oder Escape.
+- Neues Symbol „Mutterschiff“.
+- Neue Farben „Clear“ wie in neXt, unter Einstellungen > Darstellung oder im Menü Darstellung: hell Eis, dunkel Schiefer, dazu Petrol und Seitenleisten aus Glas. „Systemfarben“ bleibt die Grundeinstellung.
+- Unten im Fenster zeigt eine Systemleiste Prozessor, Arbeitsspeicher, Festplatte, Netzwerk und was die KI gerade tut. Jeder Wert hat einen Tooltip mit Einzelheiten. Ein- und ausblenden mit Darstellung > „Systemleiste zeigen“ (⌥⌘B).
+- Oben im Chat stehen drei Kacheln: „Neue Notiz“, „Neue Aufgabe“, „Neues Projekt“.
+- „Neues Projekt …“ (⌥⇧⌘N) fragt nach Name und Ziel. Es legt einen Ordner unter files/projekte und eine Wiki-Seite mit Ziel, nächsten Schritten und Notizen an. Auf der Seite startet „In Claude Code öffnen“ Claude Code in diesem Ordner.
+- Die Fragen der Schnellauswahl im Chat lassen sich ändern, ergänzen, löschen und umsortieren: „Bearbeiten …“ unter den Fragen oder Rechtsklick auf eine Frage.
+- In der Liste des Wikis klappen Vorschläge, Eingang, Lesezeichen, jedes Thema und Tags einzeln auf und zu. Das bleibt so nach einem Neustart.
+- Im Graphen des Wikis zoomen Mausrad und zwei Finger zum Zeiger. Ziehen verschiebt die Ansicht oder einen Punkt, ein Doppelklick zeigt wieder alles. Wird die Fußzeile zu schmal, kommen die Schalter in ein Menü „Anzeigen“.
+- „Zuletzt geöffnet“ steht ganz oben in der Seitenleiste.
+
+**Behoben**
+- In „Schnell öffnen“ (⇧⌘O) war das Suchfeld oben abgeschnitten.
+- Klappte man in der Seitenleiste die E-Mail auf, legte sie sich über „Zuletzt geöffnet“.
+- Zwischendateien beim Sichern (etwa von Syncthing) erschienen kurz als fremde Änderung im Wiki.
+
 ## 1.15, 3. Dezember 2026
 
 **Feintuning**

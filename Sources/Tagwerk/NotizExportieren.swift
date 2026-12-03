@@ -65,7 +65,7 @@ extension NotizenModell {
 
     /// Setzt den Text auf A4-Seiten mit Rand und druckt ihn in eine PDF-Datei, ohne Druckfenster. Erst in Motherships
     /// Zwischenordner, dann ans Ziel: geht der Druck schief, bleibt eine alte Datei am Ziel unverändert.
-    private static func pdf(_ text: NSMutableAttributedString, nach url: URL) throws {
+    static func pdf(_ text: NSMutableAttributedString, nach url: URL) throws {
         let neu = FileManager.default.temporaryDirectory.appendingPathComponent("Mothership-\(UUID().uuidString).pdf")
         defer { try? FileManager.default.removeItem(at: neu) }
         try drucken(text, nach: neu)

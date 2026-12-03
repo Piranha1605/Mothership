@@ -407,7 +407,6 @@ extension AppModel {
 /// Die rechte Spalte: der KI-Chat.
 struct ChatAnsicht: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.openSettings) private var openSettings
     @FocusState private var eingabeFokus: Bool
     /// In der rechten Spalte steht der Kopf mit dem Umschalter darüber (S-041).
     var mitKopf = true
@@ -429,6 +428,9 @@ struct ChatAnsicht: View {
                 .padding(Space.lg)
                 Divider()
             }
+            // Feintuning 12: Neue Notiz, Neue Aufgabe, Neues Projekt, immer oben.
+            ChatAnlegenLeiste()
+            Divider()
             if nurRecherche && !chat.rechercheModus && !chat.wikiModus && chat.nachrichten.isEmpty {
                 ContentUnavailableView {
                     Label("KI nicht bereit", systemImage: "sparkles")
@@ -436,8 +438,7 @@ struct ChatAnsicht: View {
                     Text(KIPruefung.satz(model.ki.zustand))
                 } actions: {
                     Button("KI-Einstellungen…") {
-                        model.settingsTab = .ki
-                        openSettings()
+                        model.einstellungenZeigen(.ki)
                     }
                     Button("Ohne KI in der Wikipedia nachschlagen") { model.rechercheBeginnen() }
                     Button("Ohne KI im Wiki nachschlagen") { model.wikiFragenBeginnen() }
@@ -469,12 +470,21 @@ struct ChatAnsicht: View {
                 if chat.nachrichten.isEmpty {
                     VStack(alignment: .leading, spacing: Space.sm) {
                         Text("Frag mich nach deinen Terminen und Aufgaben.").foregroundStyle(.secondary)
-                        ForEach(Self.beispiele, id: \.self) { beispiel in
+                        // Feintuning 12: die Schnellauswahl lässt sich ändern (Rechtsklick oder „Bearbeiten …“).
+                        ForEach(Array(model.schnellauswahl.enumerated()), id: \.offset) { index, beispiel in
                             Button(beispiel) {
                                 model.chatSenden(beispiel)
                             }
-                                .buttonStyle(.bordered)
+                            .buttonStyle(.bordered)
+                            .contextMenu {
+                                Button("Schnellauswahl bearbeiten …") { model.schnellauswahlBearbeiten = true }
+                                Button("Löschen", role: .destructive) { model.schnellauswahl.remove(at: index) }
+                            }
                         }
+                        Button("Bearbeiten …", systemImage: "pencil") { model.schnellauswahlBearbeiten = true }
+                            .buttonStyle(.borderless)
+                            .font(.callout)
+                            .help("Die Fragen der Schnellauswahl ändern, hinzufügen oder löschen")
                     }
                 }
                 ForEach(chat.nachrichten) { nachricht in

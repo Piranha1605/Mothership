@@ -25,7 +25,8 @@ enum SelfTest {
         Task {
             try? await Task.sleep(for: .seconds(0.5))
             check("S-001 S-011 S-017 S-030 S-066 die Seitenleiste hat Startseite, Kalender, Aufgaben, Notizen, Wiki und Agenten",
-                  SidebarItem.allCases.map(\.title) == ["Startseite", "Kalender", "Aufgaben", "Notizen", "Wiki", "Dateien", "Agenten"])
+                  SidebarItem.hauptseiten.map(\.title) == ["Startseite", "Kalender", "Aufgaben", "Notizen", "Wiki", "Dateien", "Agenten"])
+            check("Feintuning 20 der Abschnitt KI hat KI-Übersicht und Testcenter", SidebarItem.kiSeiten.map(\.title) == ["KI-Übersicht", "Testcenter"])
             check("S-011 Mothership öffnet mit der Startseite", model.sidebar == .startseite)
             check("S-001 die rechte Spalte ist zu Beginn zu sehen", model.showsRightColumn)
             model.toggleRightColumn()
@@ -372,7 +373,8 @@ enum SelfTest {
             if dran("version7") { await version7(model: model) }
             if dran("version7b") { await version7b(model: model) }
             if dran("version8") { await version8(model: model) }
-            if dran("dateien") { await dateimanager(model: model) }
+            if dran("dateien") { await dateimanager(model: model); await dokumente(model: model) }
+            if dran("testcenter") { await testcenter(model: model) }
             if dran("claude") { await claudeAbo(model: model) }
             if dran("fenster") { await schmalesFenster(model: model) }
             if dran("darstellung") { await darstellung(model: model) }

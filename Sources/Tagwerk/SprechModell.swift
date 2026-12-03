@@ -335,7 +335,7 @@ extension AppModel {
 
 extension View {
     /// Die Erklärung, wenn Sprechen nicht geht, mit dem nächsten Schritt.
-    func sprechenFrage(_ model: AppModel, einstellungen: @escaping () -> Void) -> some View {
+    func sprechenFrage(_ model: AppModel) -> some View {
         let s = model.sprechen
         return alert("Sprechen geht gerade nicht", isPresented: Binding(get: { s.frage != nil }, set: { if !$0 { s.frage = nil } }),
                      presenting: s.frage) { z in
@@ -351,7 +351,7 @@ extension View {
                 }
                 Button("OK", role: .cancel) {}
             case .keinModell:
-                Button("KI-Einstellungen…") { model.settingsTab = .ki; einstellungen() }
+                Button("KI-Einstellungen…") { model.einstellungenZeigen(.ki) }
                 Button("OK", role: .cancel) {}
             default:
                 Button("OK", role: .cancel) {}

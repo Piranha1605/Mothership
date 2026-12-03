@@ -144,6 +144,7 @@ extension SelfTest {
         await agenten(model: model)
         await recherche(model: model)
         await kiInSystemanzeige(model: model)
+        await systemleiste(model: model)
         await dateienAgent(model: model)
     }
 

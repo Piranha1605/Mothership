@@ -2,38 +2,15 @@ import AppKit
 import SwiftUI
 import TagwerkKit
 
-/// Das Einstellungsfenster (⌘,). Feintuning 6, wie in neXt und den Einstellungen von iOS: links die Bereiche mit farbigen
+/// Die Einstellungen (⌘,). Feintuning 6, wie in neXt und den Einstellungen von iOS: links die Bereiche mit farbigen
 /// Kacheln, in Gruppen und durchsuchbar, oben die Karte von Mothership; rechts eine Kopfzeile und das Formular des Bereichs.
+/// Feintuning 10: kein eigenes Fenster mehr, sondern im Hauptfenster: die Seitenleiste zeigt dann `EinstellungsLeiste`,
+/// das Arbeitsfenster diese Ansicht. Escape oder ⌘, führen zurück.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
-    @State private var suche = ""
 
     var body: some View {
-        @Bindable var model = model
-        NavigationSplitView {
-            EinstellungsLeiste(auswahl: Binding(get: { model.settingsTab }, set: { if let neu = $0 { model.settingsTab = neu } }),
-                               suche: suche)
-                // Ohne Mindestbreite macht SwiftUI die Leiste im Einstellungsfenster zu schmal (Namen abgeschnitten).
-                .frame(minWidth: 220)
-                .navigationSplitViewColumnWidth(min: 220, ideal: 240, max: 280)
-                .toolbar(removing: .sidebarToggle)
-                .searchable(text: $suche, placement: .sidebar, prompt: Text("Suchen"))
-        } detail: {
-            page(model.settingsTab)
-                .navigationTitle(model.settingsTab.title)
-        }
-        .toolbar(removing: .sidebarToggle)
-        // S-046: die Tabelle der Suchordner braucht rechts Platz für Programm, Pfad und Zustand nebeneinander.
-        .frame(minWidth: 900, idealWidth: 960, minHeight: 560, idealHeight: 660)
-        .noInitialFocus()
-        .internetFrage(model.internet, in: .einstellungen)
-        .onDisappear { model.internet.einstellungenGeschlossen() }
-        // Escape schließt die Einstellungen wie ⌘W.
-        .onExitCommand { NSApp.keyWindow?.performClose(nil) }
-    }
-
-    @ViewBuilder
-    private func page(_ tab: SettingsTab) -> some View {
+        let tab = model.settingsTab
         Form {
             EinstellungsKopf(tab: tab)
             switch tab {
@@ -49,6 +26,13 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .clearRollgrund()
+        // Ein neuer Bereich beginnt oben, nicht an der Stelle, an der der vorige gerollt war.
+        .id(tab)
+        .navigationTitle(tab.title)
+        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+        .hinweisUnten()
+        .onExitCommand { model.einstellungenOffen = false }
     }
 }
 
@@ -106,7 +90,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     var beschreibung: String {
         switch self {
         case .general: String(localized: "Was Mothership beim Start zeigt und wie du von überall schnell etwas anlegst.")
-        case .darstellung: String(localized: "Stil und Erscheinungsbild von Mothership, für alle Fenster.")
+        case .darstellung: String(localized: "Stil, Farben und Erscheinungsbild von Mothership, für alle Fenster.")
         case .wetter: String(localized: "Der Ort für das Wetter auf der Startseite.")
         case .internet: String(localized: "Wofür Mothership ins Internet darf. Ohne dein Ja geht nichts hinaus.")
         case .ki: String(localized: "Welche KI Mothership nutzt, auf dem Mac oder Claude über dein Abo, und was sie lesen darf.")
@@ -121,7 +105,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     var begriffe: [String] {
         let liste = switch self {
         case .general: String(localized: "Start, Beim Öffnen, Anmelden, Schnell anlegen, Tastenkürzel, Umzug")
-        case .darstellung: String(localized: "Stil, Standard, Flach, Hell, Dunkel, Erscheinungsbild, Transparenz, Theme")
+        case .darstellung: String(localized: "Stil, Standard, Flach, Hell, Dunkel, Erscheinungsbild, Transparenz, Theme, Farben, Clear")
         case .wetter: String(localized: "Ort, Stadt, Temperatur, Vorhersage")
         case .internet: String(localized: "Netz, Erlaubnis, Protokoll, Datenschutz")
         case .ki: String(localized: "Ollama, LM Studio, Apple Intelligence, Claude, Abo, Modell, Dateien, privat, Datenschutz")
@@ -144,13 +128,14 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     static let gruppen: [[SettingsTab]] = [[.general, .darstellung], [.mail, .wiki, .wetter, .internet], [.ki, .claudeCode, .modelle]]
 }
 
-/// Die Seitenleiste der Einstellungen: oben die Karte von Mothership, darunter die Gruppen.
+/// Die Seitenleiste der Einstellungen: oben die Karte von Mothership, darunter die Gruppen. Feintuning 10: im
+/// Hauptfenster an Stelle der Seiten; das Suchfeld der Symbolleiste filtert die Bereiche.
 struct EinstellungsLeiste: View {
-    @Binding var auswahl: SettingsTab?
-    let suche: String
+    @Environment(AppModel.self) private var model
 
     var body: some View {
-        List(selection: $auswahl) {
+        let suche = model.einstellungsSuche
+        List(selection: Binding<SettingsTab?>(get: { model.settingsTab }, set: { if let neu = $0 { model.settingsTab = neu } })) {
             if suche.isEmpty {
                 MothershipKarte()
             }

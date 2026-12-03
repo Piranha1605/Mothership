@@ -201,6 +201,15 @@ final class WikiModell {
     var filter = "" {
         didSet { gruppenNeu() }
     }
+    /// Feintuning 15: zugeklappte Abschnitte der Liste: der Ordner eines Themas oder „#vorschlaege“, „#eingang“,
+    /// „#lesezeichen“, „#tags“. Bleibt nach einem Neustart; beim Filtern ist alles offen.
+    var zugeklappt: Set<String> = Set((Preferences.json(.wikiZugeklappt) as [String]?) ?? []) {
+        didSet { Preferences.saveJSON(zugeklappt.sorted(), for: .wikiZugeklappt) }
+    }
+    /// Ob ein Abschnitt der Liste offen ist: beim Filtern immer, sonst wenn er nicht zugeklappt ist.
+    func istOffen(_ abschnitt: String) -> Bool {
+        !filter.isEmpty || tagFilter != nil || !zugeklappt.contains(abschnitt)
+    }
     /// Die gewählte Seite (Pfad relativ zum Wiki-Ordner). Jeder Wechsel kommt in den Verlauf für Zurück und Vor (S-067).
     var gewaehlt: String? {
         willSet {
@@ -222,6 +231,11 @@ final class WikiModell {
                 zuletztGeoeffnet = Array(([gewaehlt] + zuletztGeoeffnet.filter { $0 != gewaehlt }).prefix(10))
             }
             if gewaehlt != oldValue { seiteNeu() }
+            // Feintuning 15: eine Seite in einem zugeklappten Thema (Schnell öffnen, Link, Suche) klappt es auf.
+            if let gewaehlt, let gruppe = gruppen.first(where: { $0.eintraege.contains { $0.pfad == gewaehlt } }),
+               zugeklappt.contains(gruppe.id) {
+                zugeklappt.remove(gruppe.id)
+            }
             menueSpiegeln()
         }
     }
@@ -420,6 +434,7 @@ final class WikiModell {
         MenuState.shared.wikiKannVersionen = darfVersionen
         MenuState.shared.wikiDarfPflegen = darfPflegen
         MenuState.shared.wikiNeueQuelle = gewaehlteIstNeueQuelle && !bearbeitet
+        MenuState.shared.wikiProjekt = projektOrdner != nil
         MenuState.shared.wikiVorschlagOffen = gezeigterVorschlag != nil && !bearbeitet
     }
 

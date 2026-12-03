@@ -110,6 +110,17 @@ struct WikiInfoAnsicht: View {
                     }
                     .task(id: "\(wiki.gewaehlt ?? "")|\(wiki.aehnlichStand)") { await wiki.aehnlicheRechnen() }
                 }
+                // Feintuning 12: der Überblick eines Projekts: sein Ordner und Claude Code darin.
+                if let ordner = wiki.projektOrdner {
+                    Section {
+                        LabeledContent("Ordner") { Text(ordner).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle) }
+                        Button("In Claude Code öffnen", systemImage: "terminal") { model.projektInClaudeCode() }
+                            .help("Terminal im Ordner des Projekts öffnen und dort Claude Code starten")
+                        Button("Ordner im Finder zeigen", systemImage: "folder") { wiki.dateiImFinderZeigen(ordner) }
+                    } header: {
+                        Text("Projekt").accessibilityAddTraits(.isHeader)
+                    }
+                }
                 Section {
                     Button("Im Finder zeigen", systemImage: "folder") { wiki.imFinderZeigen() }
                 }

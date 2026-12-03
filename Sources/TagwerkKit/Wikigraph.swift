@@ -239,6 +239,11 @@ public struct Kraftlayout: Sendable {
     public struct Punkt: Equatable, Sendable {
         public var x: Double
         public var y: Double
+
+        public init(x: Double, y: Double) {
+            self.x = x
+            self.y = y
+        }
     }
 
     public private(set) var positionen: [String: Punkt] = [:]

@@ -3,8 +3,15 @@ import SwiftUI
 /// Die Seiten der Seitenleiste. Der Bildermodus geht durch jeden Fall.
 enum SidebarItem: String, CaseIterable, Identifiable {
     case startseite, kalender, aufgaben, notizen, wiki, dateien, agenten
+    /// Feintuning 20: der Abschnitt „KI“ der Seitenleiste.
+    case ki, testcenter
 
     var id: String { rawValue }
+
+    /// Die Seiten oben in der Seitenleiste (ohne Überschrift).
+    static let hauptseiten: [SidebarItem] = [.startseite, .kalender, .aufgaben, .notizen, .wiki, .dateien, .agenten]
+    /// Feintuning 20: die Seiten im Abschnitt „KI“, zwischen E-Mail und Modellen.
+    static let kiSeiten: [SidebarItem] = [.ki, .testcenter]
 
     var title: String {
         switch self {
@@ -15,6 +22,8 @@ enum SidebarItem: String, CaseIterable, Identifiable {
         case .wiki: String(localized: "Wiki")
         case .dateien: String(localized: "Dateien")
         case .agenten: String(localized: "Agenten")
+        case .ki: String(localized: "KI-Übersicht")
+        case .testcenter: String(localized: "Testcenter")
         }
     }
 
@@ -27,10 +36,13 @@ enum SidebarItem: String, CaseIterable, Identifiable {
         case .wiki: "books.vertical"
         case .dateien: "folder"
         case .agenten: "person.2.wave.2"
+        case .ki: "sparkles"
+        case .testcenter: "testtube.2"
         }
     }
 
-    /// Das Kürzel im Menü Darstellung: ⌥⌘1 bis ⌥⌘5; Wiki ⌥⌘9 (6 bis 8 sind Modelle, Laden, E-Mail), Dateien ⌥⌘0.
+    /// Das Kürzel im Menü Darstellung: ⌥⌘1 bis ⌥⌘5; Wiki ⌥⌘9 (6 bis 8 sind Modelle, Laden, E-Mail), Dateien ⌥⌘0;
+    /// die Seiten der KI ⌃⌘1 und ⌃⌘2 (Feintuning 20, die Ziffern mit ⌥⌘ sind alle vergeben).
     var taste: KeyEquivalent {
         switch self {
         case .startseite: "1"
@@ -40,6 +52,12 @@ enum SidebarItem: String, CaseIterable, Identifiable {
         case .wiki: "9"
         case .dateien: "0"
         case .agenten: "5"
+        case .ki: "1"
+        case .testcenter: "2"
         }
+    }
+
+    var tasten: EventModifiers {
+        SidebarItem.kiSeiten.contains(self) ? [.command, .control] : [.command, .option]
     }
 }

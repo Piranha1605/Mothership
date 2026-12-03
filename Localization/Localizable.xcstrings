@@ -162,6 +162,22 @@
         }
       }
     },
+    "%@ (⌃⌘%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (⌃⌘%2$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (⌃⌘%@)"
+          }
+        }
+      }
+    },
     "%@ (⌘⇞)" : {
       "localizations" : {
         "en" : {
@@ -284,6 +300,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search %@"
+          }
+        }
+      }
+    },
+    "%@ frei" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ free"
           }
         }
       }
@@ -446,6 +472,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %lld Zeilen · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld Zeilen · %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld lines · %3$@"
           }
         }
       }
@@ -790,6 +832,16 @@
         }
       }
     },
+    "%@: Text markieren, schon geschieht es" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: select text and it happens"
+          }
+        }
+      }
+    },
     "%@: ein Vorschlag wartet oben unter „Vorschläge“" : {
       "localizations" : {
         "en" : {
@@ -826,6 +878,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld agents"
+          }
+        }
+      }
+    },
+    "%lld Agenten laufen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld agents running"
           }
         }
       }
@@ -1058,6 +1120,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld MB"
+          }
+        }
+      }
+    },
+    "%lld Modelle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld models"
+          }
+        }
+      }
+    },
+    "%lld Modelle gewählt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld models selected"
           }
         }
       }
@@ -1416,6 +1498,22 @@
         }
       }
     },
+    "%lld, davon %lld eingeschaltet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld, davon %2$lld eingeschaltet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld, %lld of them on"
+          }
+        }
+      }
+    },
     "%lld." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1423,6 +1521,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld."
+          }
+        }
+      }
+    },
+    "%lld/%lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/%lld"
           }
         }
       }
@@ -1483,6 +1597,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "---------- Forwarded message ----------"
+          }
+        }
+      }
+    },
+    "1 Agent läuft" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 agent running"
           }
         }
       }
@@ -1873,6 +1997,26 @@
         }
       }
     },
+    "Agenten zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Agents"
+          }
+        }
+      }
+    },
+    "Agenten, die Werkzeuge benutzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "agents that use tools"
+          }
+        }
+      }
+    },
     "Aktionen" : {
       "localizations" : {
         "en" : {
@@ -1973,6 +2117,16 @@
         }
       }
     },
+    "Alle Modelle auf diesem Mac zeigen (⌥⌘6)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show all models on this Mac (⌥⌘6)"
+          }
+        }
+      }
+    },
     "Alle Nachrichten" : {
       "localizations" : {
         "en" : {
@@ -2009,6 +2163,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "All items tagged “%@”"
+          }
+        }
+      }
+    },
+    "Alle Seiten haben schon Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All pages already have text"
+          }
+        }
+      }
+    },
+    "Alle Seiten haben schon Text." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All pages already have text."
           }
         }
       }
@@ -2249,6 +2423,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Export as PDF…"
+          }
+        }
+      }
+    },
+    "Als PDF oder HTML exportieren (⌥⇧⌘E, ⌥⇧⌘H)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export as PDF or HTML (⌥⇧⌘E, ⌥⇧⌘H)"
           }
         }
       }
@@ -2530,6 +2714,16 @@
         }
       }
     },
+    "Angebunden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connected"
+          }
+        }
+      }
+    },
     "Angelegt" : {
       "localizations" : {
         "en" : {
@@ -2670,6 +2864,16 @@
         }
       }
     },
+    "Anmerkung löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Annotation"
+          }
+        }
+      }
+    },
     "Ans Wiki anbinden" : {
       "localizations" : {
         "en" : {
@@ -2781,6 +2985,36 @@
         }
       }
     },
+    "Antwortet nicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not responding"
+          }
+        }
+      }
+    },
+    "Anweisungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instructions"
+          }
+        }
+      }
+    },
+    "Anzeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show"
+          }
+        }
+      }
+    },
     "App-Passwort" : {
       "localizations" : {
         "en" : {
@@ -2811,6 +3045,16 @@
         }
       }
     },
+    "Apple Intelligence ist aus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence is off"
+          }
+        }
+      }
+    },
     "Apple-KI" : {
       "localizations" : {
         "en" : {
@@ -2837,6 +3081,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Memory"
+          }
+        }
+      }
+    },
+    "Arbeitsspeicher: %@ belegt (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Arbeitsspeicher: %1$@ belegt (%2$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memory: %1$@ used (%2$@)"
           }
         }
       }
@@ -3031,12 +3291,42 @@
         }
       }
     },
+    "Auf den Seiten ohne Text wurde nichts erkannt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No text was recognized on the pages without text."
+          }
+        }
+      }
+    },
+    "Auf diesem Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On this Mac"
+          }
+        }
+      }
+    },
     "Auf diesem Mac ist der Zugriff gesperrt, zum Beispiel durch eine Verwaltung. Frag die Person, die den Mac betreut." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Access is blocked on this Mac, for example by device management. Ask the person who looks after this Mac."
+          }
+        }
+      }
+    },
+    "Auf diesem Mac nicht möglich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not available on this Mac"
           }
         }
       }
@@ -3351,6 +3641,16 @@
         }
       }
     },
+    "Aus deinem KI-Programm auf diesem Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From your AI app on this Mac"
+          }
+        }
+      }
+    },
     "Aus dem Wiki" : {
       "localizations" : {
         "en" : {
@@ -3593,6 +3893,16 @@
         }
       }
     },
+    "Bearbeiten …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit …"
+          }
+        }
+      }
+    },
     "Bearbeitet" : {
       "localizations" : {
         "en" : {
@@ -3773,6 +4083,16 @@
         }
       }
     },
+    "Bereit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready"
+          }
+        }
+      }
+    },
     "Bereit auf diesem Mac (Anschluss %@)" : {
       "localizations" : {
         "en" : {
@@ -3789,6 +4109,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preparing …"
+          }
+        }
+      }
+    },
+    "Bestand alles" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passed everything"
+          }
+        }
+      }
+    },
+    "Bestand nichts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passed nothing"
+          }
+        }
+      }
+    },
+    "Bestanden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passed"
           }
         }
       }
@@ -3979,6 +4329,16 @@
         }
       }
     },
+    "Chat antwortet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat is answering"
+          }
+        }
+      }
+    },
     "Chat zeigen" : {
       "localizations" : {
         "en" : {
@@ -4055,6 +4415,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude Code isn't installed on this Mac. Install it from claude.com/code and sign in with your subscription. Everything else works without Claude."
+          }
+        }
+      }
+    },
+    "Claude Code ist auf diesem Mac nicht installiert. Mehr dazu unter Einstellungen > KI." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code isn’t installed on this Mac. Learn more in Settings > AI."
           }
         }
       }
@@ -4270,6 +4640,16 @@
         }
       }
     },
+    "Danach klickst du auf die Stelle in der PDF." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Then click the spot in the PDF."
+          }
+        }
+      }
+    },
     "Daraus ist nichts zu tun." : {
       "localizations" : {
         "en" : {
@@ -4406,6 +4786,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The end is before the start."
+          }
+        }
+      }
+    },
+    "Das Ergebnis dieses Modells löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this model's result"
           }
         }
       }
@@ -4556,6 +4946,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The tag goes on the selected items; the Finder shows it too."
+          }
+        }
+      }
+    },
+    "Das Testcenter prüft Modelle mit kleinen Aufgaben. Dafür muss die KI an sein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Test Center checks models with small tasks. AI must be on for that."
           }
         }
       }
@@ -4867,6 +5267,16 @@
         }
       }
     },
+    "Daten lesen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading data"
+          }
+        }
+      }
+    },
     "Daten werden gesendet" : {
       "localizations" : {
         "en" : {
@@ -5064,6 +5474,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Create the Morning Overview again now"
+          }
+        }
+      }
+    },
+    "Den Testlauf abbrechen (⌃⌘.)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel the test run (⌃⌘.)"
           }
         }
       }
@@ -5324,6 +5744,16 @@
         }
       }
     },
+    "Der Ordner des Projekts ließ sich nicht anlegen: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t create the project folder: %@"
+          }
+        }
+      }
+    },
     "Der Ordner für Notizen ist nicht erreichbar." : {
       "localizations" : {
         "en" : {
@@ -5340,6 +5770,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The folder changed on the server; Mothership is reloading the list. Try again afterwards."
+          }
+        }
+      }
+    },
+    "Der Ordner liegt in deinem Wiki-Ordner, die Seite hält Ziel, nächste Schritte und Notizen. Claude Code kannst du danach im Ordner starten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The folder lives in your wiki folder; the page holds the goal, next steps and notes. Afterwards you can start Claude Code in the folder."
           }
         }
       }
@@ -5764,6 +6204,26 @@
         }
       }
     },
+    "Die Fläche leeren und neu unterschreiben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear the area and sign again"
+          }
+        }
+      }
+    },
+    "Die Fragen der Schnellauswahl ändern, hinzufügen oder löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change, add or delete the quick prompts"
+          }
+        }
+      }
+    },
     "Die KI arbeitet die Quelle ins Wiki ein; das Ergebnis kommt als Vorschlag" : {
       "localizations" : {
         "en" : {
@@ -5824,6 +6284,16 @@
         }
       }
     },
+    "Die KI ist ausgeschaltet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI is off"
+          }
+        }
+      }
+    },
     "Die KI ist ausgeschaltet oder nicht bereit. Agenten brauchen die KI." : {
       "localizations" : {
         "en" : {
@@ -5840,6 +6310,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The AI is turned off. Everything else in Mothership works as usual."
+          }
+        }
+      }
+    },
+    "Die KI ist ausgeschaltet. Schalte sie in der KI-Übersicht ein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI is off. Turn it on in AI Overview."
           }
         }
       }
@@ -6226,6 +6706,16 @@
         }
       }
     },
+    "Die Seite Agenten öffnen (⌥⌘5)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the Agents page (⌥⌘5)"
+          }
+        }
+      }
+    },
     "Die Seite des Modells im Browser öffnen (⌃⌥⌘O)" : {
       "localizations" : {
         "en" : {
@@ -6436,6 +6926,36 @@
         }
       }
     },
+    "Die drei Fragen, mit denen Mothership kommt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The three questions Mothership comes with"
+          }
+        }
+      }
+    },
+    "Die gewählte Frage löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the selected question"
+          }
+        }
+      }
+    },
+    "Die gewählten Modelle prüfen (⌃⌘L)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test the selected models (⌃⌘L)"
+          }
+        }
+      }
+    },
     "Die gewählten Änderungen ins Wiki schreiben (⌘↩); ⌘Z nimmt sie zurück" : {
       "localizations" : {
         "en" : {
@@ -6532,6 +7052,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This email has no text."
+          }
+        }
+      }
+    },
+    "Diese Fragen stehen im leeren Chat zum Anklicken. Ziehen ändert die Reihenfolge." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These questions appear in the empty chat, ready to click. Drag to change the order."
           }
         }
       }
@@ -6826,6 +7356,16 @@
         }
       }
     },
+    "Dieses Modell antwortet gerade nicht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This model isn't responding right now."
+          }
+        }
+      }
+    },
     "Dieses Modell braucht eine Anmeldung bei Hugging Face" : {
       "localizations" : {
         "en" : {
@@ -6962,6 +7502,16 @@
         }
       }
     },
+    "Dokument sichern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Document"
+          }
+        }
+      }
+    },
     "Dokumente" : {
       "localizations" : {
         "en" : {
@@ -7088,6 +7638,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duplicate"
+          }
+        }
+      }
+    },
+    "Durchstreichen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strikethrough"
           }
         }
       }
@@ -7349,6 +7909,16 @@
         }
       }
     },
+    "Ein Modell gewählt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One model selected"
+          }
+        }
+      }
+    },
     "Ein Modell ist das „Wissen“, mit dem die KI antwortet: größere antworten oft besser, brauchen aber mehr Arbeitsspeicher. Jede Aufgabe hat höchstens ein Modell. Chat gilt auch für Vorschläge, Aufgaben aus Notizen und Diagramme; Recherche für das Suchen im Internet." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7400,12 +7970,52 @@
         }
       }
     },
+    "Ein Projekt liegt in deinem Wiki. Wähle zuerst den Ordner deines Wikis." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A project lives in your wiki. Choose your wiki folder first."
+          }
+        }
+      }
+    },
+    "Ein Projekt mit Ordner und Wiki-Seite anlegen (⌥⇧⌘N)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a project with a folder and a wiki page (⌥⇧⌘N)"
+          }
+        }
+      }
+    },
+    "Ein Projekt oder eine Seite mit diesem Namen gibt es schon." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A project or page with this name already exists."
+          }
+        }
+      }
+    },
     "Ein Satz, worum es geht" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "One sentence on what it’s about"
+          }
+        }
+      }
+    },
+    "Ein Textfeld auf die Seite setzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put a text box on the page"
           }
         }
       }
@@ -7450,6 +8060,46 @@
         }
       }
     },
+    "Eine Aufgabe in den Erinnerungen anlegen (⇧⌘N)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a task in Reminders (⇧⌘N)"
+          }
+        }
+      }
+    },
+    "Eine Frage an die KI" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A question for the AI"
+          }
+        }
+      }
+    },
+    "Eine Frage hinzufügen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a question"
+          }
+        }
+      }
+    },
+    "Eine Notiz an eine Stelle heften" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin a note to a spot"
+          }
+        }
+      }
+    },
     "Eine Seite mit diesem Namen gibt es schon." : {
       "localizations" : {
         "en" : {
@@ -7460,12 +8110,32 @@
         }
       }
     },
+    "Eine Unterschrift setzen: wählen, dann auf die Stelle klicken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a signature: choose it, then click the spot"
+          }
+        }
+      }
+    },
     "Eine Zeile, die es jetzt nicht mehr gibt." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A line that no longer exists."
+          }
+        }
+      }
+    },
+    "Eine leere Notiz anlegen und öffnen (⌥⌘N)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create and open an empty note (⌥⌘N)"
           }
         }
       }
@@ -7570,6 +8240,16 @@
         }
       }
     },
+    "Eingeschaltet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        }
+      }
+    },
     "Einrichten" : {
       "localizations" : {
         "en" : {
@@ -7600,12 +8280,52 @@
         }
       }
     },
+    "Einstellungen > KI öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings > AI"
+          }
+        }
+      }
+    },
+    "Einstellungen durchsuchen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Settings"
+          }
+        }
+      }
+    },
+    "Einstellungen schließen (⌘, oder Escape)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close Settings (⌘, or Escape)"
+          }
+        }
+      }
+    },
     "Einstellungen öffnen (⌘,)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open Settings (⌘,)"
+          }
+        }
+      }
+    },
+    "Einstellungen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings…"
           }
         }
       }
@@ -7776,6 +8496,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "It needs no name of its own."
+          }
+        }
+      }
+    },
+    "Ergebnis löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Result"
+          }
+        }
+      }
+    },
+    "Ergebnisse" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results"
           }
         }
       }
@@ -8141,6 +8881,22 @@
         }
       }
     },
+    "Festplatte: %@ frei, %@ belegt (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Festplatte: %1$@ frei, %2$@ belegt (%3$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disk: %1$@ free, %2$@ used (%3$@)"
+          }
+        }
+      }
+    },
     "Festplattenvollzugriff in den Systemeinstellungen öffnen" : {
       "localizations" : {
         "en" : {
@@ -8191,6 +8947,16 @@
         }
       }
     },
+    "Fläche zum Unterschreiben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signing area"
+          }
+        }
+      }
+    },
     "Format" : {
       "localizations" : {
         "en" : {
@@ -8207,6 +8973,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "For now, Mothership shows formulas as text."
+          }
+        }
+      }
+    },
+    "Formular" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Form"
           }
         }
       }
@@ -8237,6 +9013,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ask me about your events and tasks."
+          }
+        }
+      }
+    },
+    "Frage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question"
           }
         }
       }
@@ -8452,6 +9238,16 @@
         }
       }
     },
+    "Gefunden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found"
+          }
+        }
+      }
+    },
     "Gefunden bei „Ganzen Mac durchsuchen“" : {
       "localizations" : {
         "en" : {
@@ -8498,6 +9294,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Read: %@"
+          }
+        }
+      }
+    },
+    "Geprüft %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tested %@"
+          }
+        }
+      }
+    },
+    "Gerade: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now: %@"
+          }
+        }
+      }
+    },
+    "Gescannte Seiten durchsuchbar machen (Texterkennung auf diesem Mac)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make scanned pages searchable (text recognition on this Mac)"
           }
         }
       }
@@ -8952,6 +9778,16 @@
         }
       }
     },
+    "Gut für %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good for %@"
+          }
+        }
+      }
+    },
     "Guten Morgen! Heute ist %@." : {
       "localizations" : {
         "en" : {
@@ -9384,12 +10220,32 @@
         }
       }
     },
+    "Im selben Zeichensatz sichern (⌘S)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save in the same encoding (⌘S)"
+          }
+        }
+      }
+    },
     "Immer, nur KI auf dem Mac" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Always, on-device AI only"
+          }
+        }
+      }
+    },
+    "In Claude Code öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open in Claude Code"
           }
         }
       }
@@ -9450,6 +10306,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add to Inbox"
+          }
+        }
+      }
+    },
+    "In den Einstellungen ändern …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change in Settings…"
           }
         }
       }
@@ -9734,6 +10600,16 @@
         }
       }
     },
+    "Jedes gewählte Modell bekommt dieselben sechs Aufgaben: Rechnen, eine Anweisung befolgen, zusammenfassen, einen Termin als Daten lesen, ein Werkzeug wählen, übersetzen. Mothership bewertet die Antworten selbst, ohne KI. Weitere Modelle bindest du unter Einstellungen > KI an." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each selected model gets the same six tasks: arithmetic, following an instruction, summarizing, reading an event as data, choosing a tool, translating. Mothership grades the answers itself, without AI. Connect more models in Settings > AI."
+          }
+        }
+      }
+    },
     "Jetzt" : {
       "localizations" : {
         "en" : {
@@ -9824,6 +10700,16 @@
         }
       }
     },
+    "KI einschalten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn On AI"
+          }
+        }
+      }
+    },
     "KI fragen" : {
       "localizations" : {
         "en" : {
@@ -9890,6 +10776,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AI Settings…"
+          }
+        }
+      }
+    },
+    "KI-Übersicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI Overview"
           }
         }
       }
@@ -10220,6 +11116,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No Agents"
+          }
+        }
+      }
+    },
+    "Keine Antwort nach 90 Sekunden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No answer after 90 seconds."
+          }
+        }
+      }
+    },
+    "Keine Antwort." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No answer."
           }
         }
       }
@@ -10575,12 +11491,42 @@
         }
       }
     },
+    "Keins bestand" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None passed"
+          }
+        }
+      }
+    },
     "Klar" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clear"
+          }
+        }
+      }
+    },
+    "Klicke auf die Stelle für den Text. Escape beendet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click the spot for the text. Escape ends."
+          }
+        }
+      }
+    },
+    "Klicke auf die Stelle für die Unterschrift. Escape beendet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click the spot for the signature. Escape ends."
           }
         }
       }
@@ -11141,6 +12087,36 @@
         }
       }
     },
+    "Markdown" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown"
+          }
+        }
+      }
+    },
+    "Markdown-Vorschau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown Preview"
+          }
+        }
+      }
+    },
+    "Markiere Text, um ihn zu %@. Escape beendet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select text to apply “%@”. Escape ends."
+          }
+        }
+      }
+    },
     "Markieren" : {
       "localizations" : {
         "en" : {
@@ -11231,12 +12207,42 @@
         }
       }
     },
+    "Miniaturen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thumbnails"
+          }
+        }
+      }
+    },
+    "Miniaturen der Seiten zeigen oder ausblenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show or hide page thumbnails"
+          }
+        }
+      }
+    },
     "Mit Anhang" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "With attachment"
+          }
+        }
+      }
+    },
+    "Mit Anmerkungen und Formularwerten sichern (⌘S)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save with annotations and form values (⌘S)"
           }
         }
       }
@@ -11391,6 +12397,16 @@
         }
       }
     },
+    "Modelle auf diesem Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Models on This Mac"
+          }
+        }
+      }
+    },
     "Modelle laden" : {
       "localizations" : {
         "en" : {
@@ -11417,6 +12433,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search Models Again"
+          }
+        }
+      }
+    },
+    "Modelle prüfen: was kann welches Modell? (⌃⌘2)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test models: what can each model do? (⌃⌘2)"
           }
         }
       }
@@ -11487,6 +12513,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Morning Overview"
+          }
+        }
+      }
+    },
+    "Morgenüberblick, Mails, Wiki-Seiten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "morning overview, mail, wiki pages"
           }
         }
       }
@@ -12168,6 +13204,42 @@
         }
       }
     },
+    "Netzwerk" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network"
+          }
+        }
+      }
+    },
+    "Netzwerk, noch kein Wert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network, no value yet"
+          }
+        }
+      }
+    },
+    "Netzwerk: %@ empfangen, %@ gesendet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Netzwerk: %1$@ empfangen, %2$@ gesendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network: %1$@ received, %2$@ sent"
+          }
+        }
+      }
+    },
     "Neu" : {
       "localizations" : {
         "en" : {
@@ -12264,6 +13336,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fetch new emails (read only)"
+          }
+        }
+      }
+    },
+    "Neue Modelle für Ollama und LM Studio laden (⌥⌘7)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download new models for Ollama and LM Studio (⌥⌘7)"
           }
         }
       }
@@ -12449,6 +13531,26 @@
         }
       }
     },
+    "Neues Projekt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Project"
+          }
+        }
+      }
+    },
+    "Neues Projekt …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Project …"
+          }
+        }
+      }
+    },
     "Neues Tag" : {
       "localizations" : {
         "en" : {
@@ -12479,6 +13581,16 @@
         }
       }
     },
+    "Nicht bestanden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed"
+          }
+        }
+      }
+    },
     "Nicht erlauben" : {
       "localizations" : {
         "en" : {
@@ -12495,6 +13607,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not allowed: %@"
+          }
+        }
+      }
+    },
+    "Nicht geprüft" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not tested"
           }
         }
       }
@@ -12575,6 +13697,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Don’t Process"
+          }
+        }
+      }
+    },
+    "Nicht verfügbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not available"
           }
         }
       }
@@ -12746,6 +13878,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No mailbox yet. Mothership reads Gmail, IONOS and other mailboxes with IMAP."
+          }
+        }
+      }
+    },
+    "Noch kein Testlauf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No test run yet."
           }
         }
       }
@@ -12924,6 +14066,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rename Note…"
+          }
+        }
+      }
+    },
+    "Notiz …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note …"
           }
         }
       }
@@ -13158,6 +14310,16 @@
         }
       }
     },
+    "Nächste Schritte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Steps"
+          }
+        }
+      }
+    },
     "Nächste Woche" : {
       "localizations" : {
         "en" : {
@@ -13224,6 +14386,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No Date"
+          }
+        }
+      }
+    },
+    "Ohne KI geht alles andere in Mothership wie immer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without AI, everything else in Mothership works as usual."
           }
         }
       }
@@ -13459,6 +14631,16 @@
         }
       }
     },
+    "Ordner im Finder zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Folder in Finder"
+          }
+        }
+      }
+    },
     "Ordner nicht geladen" : {
       "localizations" : {
         "en" : {
@@ -13596,12 +14778,32 @@
         }
       }
     },
+    "PDF %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF %@"
+          }
+        }
+      }
+    },
     "PDF-Dokumente" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "PDF Documents"
+          }
+        }
+      }
+    },
+    "PDF-Werkzeuge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF Tools"
           }
         }
       }
@@ -13842,6 +15044,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mothership never opens apps or scripts."
+          }
+        }
+      }
+    },
+    "Projekt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project"
+          }
+        }
+      }
+    },
+    "Projekt %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project %@"
+          }
+        }
+      }
+    },
+    "Projekt in Claude Code öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Project in Claude Code"
+          }
+        }
+      }
+    },
+    "Projekt „%@“ angelegt: ein Ordner unter files/projekte und eine Seite im Wiki." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project “%@” created: a folder under files/projekte and a page in the wiki."
           }
         }
       }
@@ -14133,6 +15375,16 @@
         }
       }
     },
+    "Rechnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arithmetic"
+          }
+        }
+      }
+    },
     "Rechte Spalte" : {
       "localizations" : {
         "en" : {
@@ -14359,6 +15611,36 @@
         }
       }
     },
+    "Schnellauswahl bearbeiten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Quick Prompts"
+          }
+        }
+      }
+    },
+    "Schnellauswahl bearbeiten …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Quick Prompts …"
+          }
+        }
+      }
+    },
+    "Schnellauswahl des Chats bearbeiten …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Chat Quick Prompts …"
+          }
+        }
+      }
+    },
     "Schreib, was du anlegen möchtest, zum Beispiel „Morgen 10 Uhr Zahnarzt“." : {
       "localizations" : {
         "en" : {
@@ -14389,12 +15671,38 @@
         }
       }
     },
+    "Seite" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page"
+          }
+        }
+      }
+    },
     "Seite %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Page %@"
+          }
+        }
+      }
+    },
+    "Seite %lld von %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Seite %1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %1$lld of %2$lld"
           }
         }
       }
@@ -15001,6 +16309,7 @@
       }
     },
     "Stil und Erscheinungsbild von Mothership, für alle Fenster." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -15010,12 +16319,33 @@
         }
       }
     },
+    "Stil, Farben und Erscheinungsbild von Mothership, für alle Fenster." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Style, colors and appearance of Mothership, for all windows."
+          }
+        }
+      }
+    },
     "Stil, Standard, Flach, Hell, Dunkel, Erscheinungsbild, Transparenz, Theme" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Style, Default, Flat, Light, Dark, Appearance, Transparency, Theme"
+          }
+        }
+      }
+    },
+    "Stil, Standard, Flach, Hell, Dunkel, Erscheinungsbild, Transparenz, Theme, Farben, Clear" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Style, Default, Flat, Light, Dark, Appearance, Transparency, Theme, Colors, Clear"
           }
         }
       }
@@ -15266,6 +16596,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open System Settings"
+          }
+        }
+      }
+    },
+    "Systemleiste" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System Bar"
+          }
+        }
+      }
+    },
+    "Systemleiste zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show System Bar"
           }
         }
       }
@@ -15572,6 +16922,26 @@
         }
       }
     },
+    "Terminal im Ordner des Projekts öffnen und dort Claude Code starten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Terminal in the project folder and start Claude Code there"
+          }
+        }
+      }
+    },
+    "Terminal ließ sich nicht öffnen: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t open Terminal: %@"
+          }
+        }
+      }
+    },
     "Termine" : {
       "localizations" : {
         "en" : {
@@ -15638,6 +17008,16 @@
         }
       }
     },
+    "Termine und Aufgaben aus Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "events and tasks from text"
+          }
+        }
+      }
+    },
     "Termine, Aufgaben und Notizen suchen" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -15649,12 +17029,62 @@
         }
       }
     },
+    "Testcenter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test Center"
+          }
+        }
+      }
+    },
+    "Testcenter öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Test Center"
+          }
+        }
+      }
+    },
+    "Testlauf abbrechen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel Test Run"
+          }
+        }
+      }
+    },
+    "Testlauf starten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Test Run"
+          }
+        }
+      }
+    },
     "Text" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text"
+          }
+        }
+      }
+    },
+    "Text auswählen und Formulare ausfüllen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select text and fill in forms"
           }
         }
       }
@@ -15679,6 +17109,26 @@
         }
       }
     },
+    "Text von %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text of %@"
+          }
+        }
+      }
+    },
+    "Text …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text …"
+          }
+        }
+      }
+    },
     "Text-Encoder" : {
       "localizations" : {
         "en" : {
@@ -15695,6 +17145,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text Files (.txt, .md, .csv…)"
+          }
+        }
+      }
+    },
+    "Texte in eine andere Sprache" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "texts into another language"
+          }
+        }
+      }
+    },
+    "Texterkennung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text Recognition"
+          }
+        }
+      }
+    },
+    "Texterkennung fertig: %lld Seiten sind jetzt durchsuchbar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text recognition done: %lld pages are now searchable."
           }
         }
       }
@@ -16016,12 +17496,82 @@
         }
       }
     },
+    "Unten im Fenster: Prozessor, Arbeitsspeicher, Festplatte, Netzwerk und was die KI gerade tut. Auch mit ⌥⌘B." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the bottom of the window: processor, memory, disk, network and what the AI is doing. Also with ⌥⌘B."
+          }
+        }
+      }
+    },
     "Unter dieser Adresse antwortet kein KI-Programm. Läuft es, und stimmt die Adresse?" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No AI app answers at this address. Is it running, and is the address correct?"
+          }
+        }
+      }
+    },
+    "Unterschreibe mit der Maus oder auf dem Trackpad auf der Linie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign on the line with the mouse or trackpad."
+          }
+        }
+      }
+    },
+    "Unterschrift" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signature"
+          }
+        }
+      }
+    },
+    "Unterschrift hinzufügen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Signature"
+          }
+        }
+      }
+    },
+    "Unterschrift hinzufügen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Signature …"
+          }
+        }
+      }
+    },
+    "Unterschrift löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Signature"
+          }
+        }
+      }
+    },
+    "Unterstreichen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Underline"
           }
         }
       }
@@ -16548,6 +18098,16 @@
         }
       }
     },
+    "Vorschau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview"
+          }
+        }
+      }
+    },
     "Vorschlag (ohne KI, nach Art der Datei) für %lld Datei. Verschoben wird erst, wenn du auf „Dateien verschieben“ klickst." : {
       "localizations" : {
         "en" : {
@@ -16826,6 +18386,26 @@
         }
       }
     },
+    "Was am Ende erreicht ist" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is achieved in the end"
+          }
+        }
+      }
+    },
+    "Was der Graph zeigt: Nur Wiki, Anhänge, Seiten ohne Links, Links ohne Ziel, Namen, Brücken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the graph shows: Wiki only, attachments, pages without links, links without target, names, bridges"
+          }
+        }
+      }
+    },
     "Was du Claude fragst, geht über Claude Code an Anthropic, mit deinem Abo. Dazu kommt, was die Aufgabe braucht, etwa deine Termine im Chat." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -16999,6 +18579,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Which AI Mothership uses, on your Mac or Claude through your subscription, and what it may read."
+          }
+        }
+      }
+    },
+    "Welches Modell was übernimmt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which Model Does What"
           }
         }
       }
@@ -17329,6 +18919,16 @@
         }
       }
     },
+    "Wiki > Projekte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiki > Projects"
+          }
+        }
+      }
+    },
     "Wiki fragen" : {
       "localizations" : {
         "en" : {
@@ -17589,6 +19189,16 @@
         }
       }
     },
+    "Wird vorbereitet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparing"
+          }
+        }
+      }
+    },
     "Wo Mothership nach KI-Modellen sucht." : {
       "localizations" : {
         "en" : {
@@ -17615,6 +19225,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What Mothership may use the internet for. Nothing goes out without your yes."
+          }
+        }
+      }
+    },
+    "Wofür welches Modell gut ist" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What Each Model Is Good For"
           }
         }
       }
@@ -17789,12 +19409,42 @@
         }
       }
     },
+    "Wähle oben die Modelle." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the models above."
+          }
+        }
+      }
+    },
     "Wähle zuerst den Wiki-Ordner auf der Seite Wiki." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose the wiki folder on the Wiki page first."
+          }
+        }
+      }
+    },
+    "Wähle zuerst die Modelle." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the models first."
+          }
+        }
+      }
+    },
+    "Wähle zuerst ein Dokument." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a document first."
           }
         }
       }
@@ -17845,6 +19495,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose an email first."
+          }
+        }
+      }
+    },
+    "Wähle zuerst eine Notiz oder ein Dokument." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a note or a document first."
           }
         }
       }
@@ -17949,6 +19609,16 @@
         }
       }
     },
+    "Zahlen in Mails und Rechnungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "numbers in mail and invoices"
+          }
+        }
+      }
+    },
     "Zeichen" : {
       "localizations" : {
         "en" : {
@@ -18045,6 +19715,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drag to move, pinch to zoom, click to open a page. Dashed: a bridge via a path in backticks."
+          }
+        }
+      }
+    },
+    "Ziel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goal"
           }
         }
       }
@@ -18159,6 +19839,16 @@
         }
       }
     },
+    "Zum Beispiel Gartenhaus bauen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example, build a garden shed"
+          }
+        }
+      }
+    },
     "Zum Benutzerordner" : {
       "localizations" : {
         "en" : {
@@ -18219,6 +19909,16 @@
         }
       }
     },
+    "Zurück zu Mothership" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to Mothership"
+          }
+        }
+      }
+    },
     "Zurück zum Ordner; Änderungen werden gesichert" : {
       "localizations" : {
         "en" : {
@@ -18235,6 +19935,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reset"
+          }
+        }
+      }
+    },
+    "Zusammenfassen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Summarizing"
           }
         }
       }
@@ -18265,6 +19975,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Two files have the same name, so links are ambiguous: rename one."
+          }
+        }
+      }
+    },
+    "Zwischen Bearbeiten und Vorschau wechseln (⌃⌘P)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch between editing and preview (⌃⌘P)"
           }
         }
       }
@@ -18398,6 +20118,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "completed"
+          }
+        }
+      }
+    },
+    "farben.standard" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Systemfarben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System Colors"
           }
         }
       }
@@ -18608,6 +20345,26 @@
         }
       }
     },
+    "kurze, genaue Antworten im Chat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "short, precise answers in chat"
+          }
+        }
+      }
+    },
+    "liest einen Artikel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "reading an article"
+          }
+        }
+      }
+    },
     "lmstudio.ai öffnen" : {
       "localizations" : {
         "en" : {
@@ -18798,6 +20555,16 @@
         }
       }
     },
+    "ruhig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "idle"
+          }
+        }
+      }
+    },
     "smtp.example.com" : {
       "localizations" : {
         "en" : {
@@ -18968,6 +20735,26 @@
         }
       }
     },
+    "Öffnen zeigt die Datei in Mothership im Editor; hier wählst du ein anderes Programm." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open shows the file in Mothership’s editor; choose another app here."
+          }
+        }
+      }
+    },
+    "Öffnen zeigt die PDF in Mothership mit Werkzeugen zum Markieren, Ausfüllen und Unterschreiben; hier wählst du ein anderes Programm." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open shows the PDF in Mothership with tools for highlighting, filling in and signing; choose another app here."
+          }
+        }
+      }
+    },
     "Öffnet ein kleines Fenster für Termin oder Aufgabe, auch wenn ein anderes Programm vorne ist. Mothership bleibt dafür nach dem Schließen im Hintergrund offen." : {
       "localizations" : {
         "en" : {
@@ -18984,6 +20771,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "With your Claude subscription · answers from the internet"
+          }
+        }
+      }
+    },
+    "Über dein Claude-Abo, die Fragen gehen ins Internet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Through your Claude subscription; questions go to the internet"
           }
         }
       }
@@ -19024,6 +20821,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heading"
+          }
+        }
+      }
+    },
+    "Übersetzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translating"
           }
         }
       }
@@ -19114,6 +20921,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep “%@”"
+          }
+        }
+      }
+    },
+    "„%@“ enthält Zeichen, die %@ nicht kennt. Nimm sie heraus, dann lässt sich die Datei sichern." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "„%1$@“ enthält Zeichen, die %2$@ nicht kennt. Nimm sie heraus, dann lässt sich die Datei sichern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%1$@” contains characters that %2$@ doesn’t know. Remove them, then the file can be saved."
           }
         }
       }
@@ -19500,12 +21323,32 @@
         }
       }
     },
+    "„%@“ ließ sich nicht exportieren." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t export “%@”."
+          }
+        }
+      }
+    },
     "„%@“ ließ sich nicht laden und fehlt im Anhang." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@” could not be loaded and is missing from the attachments."
+          }
+        }
+      }
+    },
+    "„%@“ ließ sich nicht sichern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t save “%@”."
           }
         }
       }
@@ -19522,6 +21365,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@” couldn’t be saved: %@"
+          }
+        }
+      }
+    },
+    "„%@“ lässt sich nicht als %@ exportieren." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "„%1$@“ lässt sich nicht als %2$@ exportieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%1$@” can’t be exported as %2$@."
           }
         }
       }
@@ -19694,6 +21553,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“Fetch Articles” isn’t allowed on the internet. Change it in Settings > Internet."
+          }
+        }
+      }
+    },
+    "„Clear“ aus neXt: hell wie Eis, dunkel wie Schiefer, Akzent in Petrol und ein sanfter Lichtverlauf hinter dem Fenster." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Clear” from neXt: icy in light mode, slate in dark mode, a petrol accent and a soft glow behind the window."
           }
         }
       }

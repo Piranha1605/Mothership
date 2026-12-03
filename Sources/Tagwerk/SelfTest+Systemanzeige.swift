@@ -38,3 +38,43 @@ extension SelfTest {
         await system.messen()
     }
 }
+
+/// Selbsttest für Feintuning 14: die Systemleiste unten im Hauptfenster.
+extension SelfTest {
+    static func systemleiste(model: AppModel) async {
+        let leiste = SystemleisteModell()
+        leiste.quelle = { (TestDaten.systemwerte, nil) }
+        leiste.netzQuelle = TestDaten.netzzaehler
+        leiste.kiQuelle = { .apple }
+        leiste.taetigkeitQuelle = { Systemleiste.kiTaetigkeit(chatDenkt: true, agenten: 0, artikel: false) }
+        // Steht der Zeiger still über dem Fenster, wartet die Messung (ein Tooltip könnte gerade kommen).
+        await leiste.messen()
+        let vorher = leiste.werte
+        leiste.zeigenWennErlaubt(zeigerStehtStill: true)
+        check("Feintuning 14 steht der Zeiger still, schreibt die Leiste nichts (Tooltips bleiben)", leiste.werte == vorher)
+        leiste.zeigenWennErlaubt(zeigerStehtStill: false)
+        check("Feintuning 14 bewegt er sich, kommen die neuen Werte",
+              leiste.werte.map(\.art) == [.prozessor, .speicher, .platte, .netz] && leiste.werte[1].wert != "–",
+              leiste.werte.map(\.wert).joined(separator: " | "))
+        check("Feintuning 14 die KI zeigt, wer sie ist und was sie gerade tut",
+              leiste.ki.detail == "Apple-KI" && leiste.kiTaetigkeit == "Chat antwortet")
+        try? await Task.sleep(for: .milliseconds(300))
+        await leiste.messen()
+        leiste.zeigenWennErlaubt(zeigerStehtStill: false)
+        check("Feintuning 14 nach der zweiten Messung zeigt das Netzwerk eine Rate", leiste.werte[3].wert.contains("MB/s"),
+              leiste.werte[3].wert)
+        // Gleiche Werte: nichts wird neu geschrieben (Beobachtung meldet keine Änderung).
+        nonisolated final class Merker: @unchecked Sendable { var geaendert = false }
+        let merker = Merker()
+        withObservationTracking { _ = leiste.werte; _ = leiste.ki; _ = leiste.kiTaetigkeit } onChange: { merker.geaendert = true }
+        leiste.taetigkeitQuelle = { Systemleiste.kiTaetigkeit(chatDenkt: true, agenten: 0, artikel: false) }
+        let gleich = leiste.werte
+        await leiste.messen()
+        leiste.zeigenWennErlaubt(zeigerStehtStill: false)
+        check("Feintuning 14 ändert sich nichts Sichtbares, schreibt die Leiste auch nichts",
+              leiste.werte != gleich || !merker.geaendert)
+        check("Feintuning 14 Darstellung > „Systemleiste zeigen“ mit ⌥⌘B ist in der Menüleiste",
+              MenuBarProbe.item(titled: "Systemleiste zeigen").map { $0.keyEquivalent == "b" } == true)
+        check("Feintuning 14 die Leiste ist standardmäßig an", model.darstellung.systemleiste)
+    }
+}

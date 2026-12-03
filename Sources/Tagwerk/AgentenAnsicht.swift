@@ -98,7 +98,6 @@ private struct AgentenListe: View {
 /// Ein Agent zum Ändern: Name, Auftrag, seine Antwort, Modell, Wann, Erlaubnisse.
 private struct AgentDetail: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.openSettings) private var openSettings
     let agent: Agent
 
     /// Die Erlaubnisse, die es in dieser Version gibt, mit dem, was sie zeigen.
@@ -121,7 +120,7 @@ private struct AgentDetail: View {
                 Section {
                     Label(String(localized: "\(KIPruefung.satz(model.ki.zustand)) Agenten brauchen die KI."), systemImage: "info.circle")
                         .fixedSize(horizontal: false, vertical: true)
-                    Button("KI-Einstellungen…") { model.settingsTab = .ki; openSettings() }
+                    Button("KI-Einstellungen…") { model.einstellungenZeigen(.ki) }
                 }
             }
             Section {

@@ -61,7 +61,7 @@ struct WikiZusammenfuehrenBlatt: View {
         }
         .padding(Space.lg)
         .frame(width: 480)
-        .fitsContent()
+        // Feste Höhe, kein .fitsContent(): das misst die Liste darin, nicht das Blatt (Feintuning 16).
         .onAppear { fokus = true }
         .onExitCommand { model.wiki.zusammenfuehrenOffen = false }
     }

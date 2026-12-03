@@ -139,8 +139,13 @@ struct DateiEinzelInfo: View {
                     }
                 } footer: {
                     // S-106: CSV-Dateien öffnet Mothership selbst als Tabelle.
+                    // Feintuning 13: Text, Markdown und PDF ebenso, im Editor und mit den PDF-Werkzeugen.
                     Text(DateienModell.istTabelle(eintrag.url)
                          ? "Öffnen zeigt die Datei in Mothership als Tabelle; hier wählst du ein anderes Programm."
+                         : DateienModell.istText(eintrag.url)
+                         ? "Öffnen zeigt die Datei in Mothership im Editor; hier wählst du ein anderes Programm."
+                         : DateienModell.istPDF(eintrag.url)
+                         ? "Öffnen zeigt die PDF in Mothership mit Werkzeugen zum Markieren, Ausfüllen und Unterschreiben; hier wählst du ein anderes Programm."
                          : "Word- und Excel-Dateien öffnen sich in Pages, Numbers oder Office; Mothership bearbeitet sie nicht.")
                         .foregroundStyle(.secondary)
                 }

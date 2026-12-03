@@ -24,7 +24,8 @@ extension DateienModell {
         quickLook = gewaehlteEintraege.first?.url
     }
 
-    /// Doppelklick, ⌘O, ⌘↓: Ordner öffnen sich in Mothership, Dateien und Apps mit ihrem Standardprogramm.
+    /// Doppelklick, ⌘O, ⌘↓: Ordner öffnen sich in Mothership, Dateien und Apps mit ihrem Standardprogramm; CSV, Text,
+    /// Markdown und PDF in Mothership (S-106, Feintuning 13).
     /// Word und Excel bearbeitet Mothership nicht: sie gehen an Pages, Numbers oder Office.
     func oeffnenGewaehlte() async {
         let liste = gewaehlteEintraege
@@ -34,6 +35,13 @@ extension DateienModell {
         // S-106: eine CSV-Datei öffnet als Tabelle in Mothership („Öffnen mit“ bietet weiter Numbers und Co.).
         if liste.count == 1, let eintrag = liste.first, Self.istTabelle(eintrag.url) {
             return await tabelleOeffnen(eintrag.url)
+        }
+        // Feintuning 13: Text und Markdown im Editor, PDF mit den PDF-Werkzeugen.
+        if liste.count == 1, let eintrag = liste.first, Self.istText(eintrag.url) {
+            return await textOeffnen(eintrag.url)
+        }
+        if liste.count == 1, let eintrag = liste.first, Self.istPDF(eintrag.url) {
+            return await pdfOeffnen(eintrag.url)
         }
         for eintrag in liste where !eintrag.istOrdner { mitProgrammOeffnen(eintrag.url, programm: nil) }
     }
@@ -119,6 +127,12 @@ struct DateienKontextmenue: View {
             Button("Duplizieren") {
                 dateien.auswahl = ziele
                 Task { await dateien.duplizieren(undo: Hauptfenster.undo) }
+            }
+            // Feintuning 13: Text, Markdown, Word, RTF, HTML und Bilder als PDF oder HTML.
+            if eintraege.count == 1, let eintrag = eintraege.first, !eintrag.istOrdner {
+                let art = Dokumentart(endung: eintrag.url.pathExtension)
+                if art.alsPDF { Button(Exportart.pdf.titel) { dateien.exportieren(.pdf, quelle: eintrag.url) } }
+                if art.alsHTML { Button(Exportart.html.titel) { dateien.exportieren(.html, quelle: eintrag.url) } }
             }
             // S-107: die KI zu diesen Dateien fragen.
             if eintraege.contains(where: { !$0.istOrdner }) {

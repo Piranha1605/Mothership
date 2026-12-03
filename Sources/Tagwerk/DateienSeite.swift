@@ -82,6 +82,14 @@ struct DateienSeite: View {
             let vorn = (nachricht.object as? NSWindow) === Hauptfenster.fenster
             if MenuState.shared.aufDateiseite != vorn { MenuState.shared.aufDateiseite = vorn }
         }
+        // Solange ein Blatt (Rückfrage, Unterschrift) offen ist, gelten die Kürzel nicht. Schließt es, gilt die Seite
+        // wieder, auch wenn das Hauptfenster nicht neu Key wird (App im Hintergrund).
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEndSheetNotification)) { nachricht in
+            guard let haupt = Hauptfenster.fenster, (nachricht.object as? NSWindow) === haupt else { return }
+            let vorne = NSApp.keyWindow
+            let vorn = vorne == nil || vorne === haupt || vorne?.sheetParent === haupt
+            if MenuState.shared.aufDateiseite != vorn { MenuState.shared.aufDateiseite = vorn }
+        }
         // Zurück aus den Systemeinstellungen (Zugriff erlaubt) oder aus dem Finder: den Ordner neu lesen.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             Task { await dateien.laden() }
@@ -192,6 +200,11 @@ struct DateienMitte: View {
         case .bereit:
             if let tabelle = dateien.tabelle {
                 DateienTabelle(dokument: tabelle)
+            } else if let text = dateien.textDokument {
+                // Feintuning 13
+                DateienTextAnsicht(dokument: text)
+            } else if let pdf = dateien.pdfDokument {
+                DateienPDFAnsicht(dokument: pdf)
             } else if dateien.trefferAktiv {
                 // S-104: Treffer als Liste (Symbole bleiben Symbole), wie im Finder.
                 if dateien.eintraege.isEmpty, let tag = dateien.tagFilter {
@@ -316,7 +329,7 @@ struct DateienPfadleiste: View {
     var body: some View {
         let dateien = model.dateien
         // S-104: bei Treffern der Ort des gewählten Treffers.
-        let gezeigt = dateien.tabelle?.url ?? (dateien.trefferAktiv ? (dateien.gewaehlteEintraege.last?.url ?? dateien.ordner) : dateien.ordner)
+        let gezeigt = dateien.offenesDokument ?? (dateien.trefferAktiv ? (dateien.gewaehlteEintraege.last?.url ?? dateien.ordner) : dateien.ordner)
         let teile = Dateimanager.pfadteile(gezeigt)
         HStack(spacing: Space.sm) {
             pfad(teile)

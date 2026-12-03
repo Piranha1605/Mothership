@@ -24,10 +24,13 @@ struct TagwerkApp: App {
         return AppModel()
     }()
     @ObservedObject private var menu = MenuState.shared
+    @Environment(\.openWindow) private var openWindow
 
     var body: some Scene {
         Window("Mothership", id: "main") {
             ContentView()
+                // Feintuning 19: Systemfarben oder Clear.
+                .fensterFarben()
                 .environment(model)
                 // S-083: ein Treffer in Spotlight öffnet seine Wiki-Seite (auch wenn Mothership dafür erst startet).
                 .onContinueUserActivity(CSSearchableItemActionType) { aktivitaet in
@@ -52,6 +55,18 @@ struct TagwerkApp: App {
         .commands {
             SidebarCommands()
             ToolbarCommands()
+            // Feintuning 10: die Einstellungen stehen im Hauptfenster (kein eigenes Fenster mehr); ⌘, öffnet und schließt sie.
+            CommandGroup(replacing: .appSettings) {
+                Button("Einstellungen …") {
+                    if !NSApp.windows.contains(where: { $0.identifier?.rawValue == "main" && $0.isVisible }) {
+                        openWindow(id: "main")
+                        model.einstellungenZeigen()
+                    } else {
+                        model.einstellungenUmschalten()
+                    }
+                }
+                .keyboardShortcut(",")
+            }
             // S-017: Menü Format mit den Befehlen der Format-Leiste. Nicht Apples TextFormattingCommands:
             // dort liegt „Schriften einblenden“ auf ⌘T, das in Mothership „Zum heutigen Tag“ ist (wie in Apples Kalender).
             CommandMenu("Format") {
@@ -230,8 +245,14 @@ struct TagwerkApp: App {
                     .disabled(!menu.wikiBearbeitet || menu.schreibfensterVorne)
                 // S-106: die offene CSV-Tabelle auf der Seite Dateien.
                 Button("Tabelle sichern") { model.dateien.tabelle?.sichern() }
-                    .keyboardShortcut(menu.tabelleSichertMitS ? KeyboardShortcut("s") : nil)
+                    .keyboardShortcut(menu.tabelleSichertMitS && menu.dateienTabelle ? KeyboardShortcut("s") : nil)
                     .disabled(!menu.aufDateiseite || !menu.dateienTabelle || menu.schreibfensterVorne)
+                // Feintuning 13: die offene Text-, Markdown- oder PDF-Datei.
+                Button("Dokument sichern") {
+                    if let text = model.dateien.textDokument { text.sichern() } else { model.dateien.pdfDokument?.sichern() }
+                }
+                .keyboardShortcut(menu.tabelleSichertMitS && !menu.dateienTabelle ? KeyboardShortcut("s") : nil)
+                .disabled(!menu.aufDateiseite || !(menu.dateienText || menu.dateienPDF) || menu.schreibfensterVorne)
                 Button("Zeile hinzufügen") { model.dateien.tabelle?.zeileHinzufuegen(undo: Hauptfenster.undo) }
                     .keyboardShortcut(menu.aufDateiseite && menu.dateienTabelle && !menu.dateienBenennt
                                       ? KeyboardShortcut(.downArrow, modifiers: [.command, .option]) : nil)
@@ -239,6 +260,28 @@ struct TagwerkApp: App {
                 // ⌫ in der Tabelle (kein Menükürzel: ⌫ gehört sonst dem Suchfeld und den Zellen).
                 Button("Zeilen löschen") { model.dateien.tabelle?.zeilenLoeschen(undo: Hauptfenster.undo) }
                     .disabled(!menu.aufDateiseite || !menu.dateienTabelle)
+                // Feintuning 13: die Werkzeuge der offenen PDF (dieselben wie in ihrer Leiste); Escape beendet ein Werkzeug.
+                Menu("PDF-Werkzeuge") {
+                    let pdf = menu.aufDateiseite && menu.dateienPDF
+                    Button("Markieren") { model.dateien.pdfWerkzeug(.markieren) }
+                        .keyboardShortcut(pdf ? KeyboardShortcut("h", modifiers: [.command, .control]) : nil)
+                    Button("Unterstreichen") { model.dateien.pdfWerkzeug(.unterstreichen) }
+                        .keyboardShortcut(pdf ? KeyboardShortcut("u", modifiers: [.command, .control]) : nil)
+                    Button("Durchstreichen") { model.dateien.pdfWerkzeug(.durchstreichen) }
+                        .keyboardShortcut(pdf ? KeyboardShortcut("x", modifiers: [.command, .control]) : nil)
+                    Button("Notiz …") { model.dateien.pdfWerkzeug(.notiz) }
+                        .keyboardShortcut(pdf ? KeyboardShortcut("o", modifiers: [.command, .control]) : nil)
+                    Button("Text …") { model.dateien.pdfWerkzeug(.text) }
+                        .keyboardShortcut(pdf ? KeyboardShortcut("j", modifiers: [.command, .control]) : nil)
+                    Divider()
+                    Button("Unterschrift hinzufügen …") { Unterschriften.shared.neuOffen = true }
+                        .keyboardShortcut(pdf ? KeyboardShortcut("g", modifiers: [.command, .control]) : nil)
+                    Button("Texterkennung") {
+                        if let dokument = model.dateien.pdfDokument { Task { await dokument.texterkennung(undo: Hauptfenster.undo) } }
+                    }
+                    .keyboardShortcut(pdf ? KeyboardShortcut("y", modifiers: [.command, .control]) : nil)
+                }
+                .disabled(!menu.aufDateiseite || !menu.dateienPDF)
             }
             // S-100: wie „Objekt hierher bewegen“ im Finder (dort mit gedrückter ⌥ unter Einsetzen).
             CommandGroup(after: .pasteboard) {
@@ -404,15 +447,25 @@ struct TagwerkApp: App {
                 // S-030: ein Agent mit Auftrag in Worten.
                 Button("Neuer Agent") { model.neuerAgent() }
                     .keyboardShortcut("n", modifiers: [.command, .control])
+                // Feintuning 12: ein Projekt mit Ordner und Wiki-Seite; danach Claude Code im Ordner.
+                Button("Neues Projekt …") { model.neuesProjekt() }
+                    .keyboardShortcut("n", modifiers: [.command, .option, .shift])
+                Button("Projekt in Claude Code öffnen") { model.projektInClaudeCode() }
+                    .disabled(!menu.wikiProjekt)
                 Divider()
                 // S-020: die gewählte Notiz als PDF oder HTML.
                 // Nur auf der Seite Notizen: sonst wüsste niemand, welche Notiz gemeint ist.
+                // Feintuning 13: auf der Seite Dateien das offene Dokument oder die gewählte Datei.
                 Button(Exportart.pdf.titel) {
-                    if model.sidebar == .notizen { model.notizen.exportieren(.pdf) } else { model.hinweis = String(localized: "Wähle zuerst eine Notiz.") }
+                    if model.sidebar == .notizen { model.notizen.exportieren(.pdf) }
+                    else if menu.aufDateiseite && menu.dateienAlsPDF { model.dateien.exportieren(.pdf) }
+                    else { model.hinweis = String(localized: "Wähle zuerst eine Notiz oder ein Dokument.") }
                 }
                 .keyboardShortcut("e", modifiers: [.command, .option, .shift])
                 Button(Exportart.html.titel) {
-                    if model.sidebar == .notizen { model.notizen.exportieren(.html) } else { model.hinweis = String(localized: "Wähle zuerst eine Notiz.") }
+                    if model.sidebar == .notizen { model.notizen.exportieren(.html) }
+                    else if menu.aufDateiseite && menu.dateienAlsHTML { model.dateien.exportieren(.html) }
+                    else { model.hinweis = String(localized: "Wähle zuerst eine Notiz oder ein Dokument.") }
                 }
                 .keyboardShortcut("h", modifiers: [.command, .option, .shift])
                 // S-026: die KI macht aus der gewählten Notiz Aufgaben.
@@ -510,9 +563,9 @@ struct TagwerkApp: App {
             // und nicht [ ]: auf deutschen Tastaturen macht macOS daraus Ö und Ä.
             CommandGroup(before: .sidebar) {
                 // S-011: die Seiten der Seitenleiste.
-                ForEach(SidebarItem.allCases) { seite in
+                ForEach(SidebarItem.hauptseiten) { seite in
                     Button(seite.title) { model.sidebar = seite }
-                        .keyboardShortcut(seite.taste, modifiers: [.command, .option])
+                        .keyboardShortcut(seite.taste, modifiers: seite.tasten)
                 }
                 // S-044: der Abschnitt Modelle mit „Alle Modelle“.
                 Button("Modelle") { model.modelle.seite = .alle }
@@ -526,6 +579,11 @@ struct TagwerkApp: App {
                 // S-055: der Abschnitt E-Mail mit „Alle Eingänge“.
                 Button("E-Mail") { if model.post.ort == nil { model.post.ort = .alleEingaenge } }
                     .keyboardShortcut("8", modifiers: [.command, .option])
+                // Feintuning 20: der Abschnitt KI.
+                ForEach(SidebarItem.kiSeiten) { seite in
+                    Button(seite.title) { model.sidebar = seite }
+                        .keyboardShortcut(seite.taste, modifiers: seite.tasten)
+                }
                 // S-049: der Umschalter „Laden für“ in der Werkzeugleiste der Seite Laden. Nicht ⌥⌘1 und ⌥⌘2 wie in KIFinder
                 // (das sind Startseite und Kalender).
                 ForEach(Array(LoadTarget.allCases.enumerated()), id: \.element) { nummer, ziel in
@@ -540,6 +598,11 @@ struct TagwerkApp: App {
                                                         set: { if $0 { model.sidebar = .dateien; model.dateien.ansicht = ansicht } }))
                         .keyboardShortcut(menu.aufDateiseite ? KeyboardShortcut(ansicht.taste) : nil)
                 }
+                // Feintuning 13: eine offene Markdown-Datei als Vorschau statt im Editor.
+                Toggle("Markdown-Vorschau", isOn: Binding(get: { menu.aufDateiseite && menu.dateienVorschau },
+                                                         set: { model.dateien.textDokument?.vorschau = $0 }))
+                    .keyboardShortcut("p", modifiers: [.command, .control])
+                    .disabled(!menu.aufDateiseite || !menu.dateienMarkdown)
                 Divider()
                 ForEach(KalenderAnsicht.allCases) { ansicht in
                     Button(ansicht.titel) { model.zeigeAnsicht(ansicht) }
@@ -581,6 +644,8 @@ struct TagwerkApp: App {
                     WikiGraphSchalter(zustand: model.wiki.graph)
                 }
                 .disabled(!menu.wikiGraphOffen)
+                // Feintuning 14: die Systemleiste unten ein- und ausblenden.
+                SystemleisteSchalter(darstellung: model.darstellung)
                 // Feintuning 3: Erscheinungsbild und Stil, wie im Tab Darstellung der Einstellungen.
                 Menu("Erscheinungsbild und Stil") {
                     DarstellungMenue(darstellung: model.darstellung)
@@ -635,6 +700,16 @@ struct TagwerkApp: App {
                 // S-030: den gewählten Agenten jetzt laufen lassen.
                 Button("Agent jetzt laufen lassen") { model.agentLaufenLassen() }
                     .keyboardShortcut("r", modifiers: [.command, .control])
+                // Feintuning 20: das Testcenter im Abschnitt KI.
+                Button("Testlauf starten") {
+                    model.sidebar = .testcenter
+                    model.testlaufStarten()
+                }
+                .keyboardShortcut("l", modifiers: [.command, .control])
+                .disabled(menu.testlaufLaeuft)
+                Button("Testlauf abbrechen") { model.testcenter.abbrechen() }
+                    .keyboardShortcut(".", modifiers: [.command, .control])
+                    .disabled(!menu.testlaufLaeuft)
                 // S-025: der Vorschlag im Chat. Verwerfen ohne Kürzel, wie Löschen (⌘Z holt ihn zurück).
                 Button("Vorschlag anlegen") { model.vorschlagBestaetigen() }
                     .keyboardShortcut(.return, modifiers: [.command, .option])
@@ -648,14 +723,13 @@ struct TagwerkApp: App {
                     .keyboardShortcut("i", modifiers: [.command, .control])
                 Button("Chat zeigen") { model.rechteSpalteZeigen(.chat) }
                     .keyboardShortcut("k", modifiers: [.command, .control])
+                // Feintuning 12: selten, darum ohne Kürzel (auch per Rechtsklick auf eine Frage im Chat).
+                Button("Schnellauswahl des Chats bearbeiten …") {
+                    model.rechteSpalteZeigen(.chat)
+                    model.schnellauswahlBearbeiten = true
+                }
             }
         }
-
-        Settings {
-            SettingsView()
-                .environment(model)
-        }
-        .windowResizability(.contentSize)
     }
 }
 

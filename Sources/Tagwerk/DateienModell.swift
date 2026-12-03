@@ -101,7 +101,7 @@ final class DateienModell {
     var suchtext = "" {
         didSet {
             guard suchtext != oldValue else { return }
-            if tabelle != nil { tabelleSchliessen() }
+            if dokumentOffen { dokumentSchliessen() }
             sucheAnstossen()
         }
     }
@@ -114,6 +114,22 @@ final class DateienModell {
     var tabelle: CSVDokument? {
         didSet {
             if MenuState.shared.dateienTabelle != (tabelle != nil) { MenuState.shared.dateienTabelle = tabelle != nil }
+            menueAuffrischen()
+        }
+    }
+    /// Feintuning 13: eine Text- oder Markdown-Datei ist im Editor offen.
+    var textDokument: TextDokument? {
+        didSet {
+            if MenuState.shared.dateienText != (textDokument != nil) { MenuState.shared.dateienText = textDokument != nil }
+            MenuState.shared.dateienMarkdown = textDokument?.istMarkdown == true
+            MenuState.shared.dateienVorschau = textDokument?.vorschau == true
+            menueAuffrischen()
+        }
+    }
+    /// Feintuning 13: eine PDF ist mit den PDF-Werkzeugen offen.
+    var pdfDokument: PDFDokument? {
+        didSet {
+            if MenuState.shared.dateienPDF != (pdfDokument != nil) { MenuState.shared.dateienPDF = pdfDokument != nil }
             menueAuffrischen()
         }
     }
@@ -130,7 +146,7 @@ final class DateienModell {
             // S-104: ein anderer Ordner beendet die Suche (wie ein Klick auf einen Ort im Finder).
             if oldValue != ordner, !suchtext.isEmpty { suchtext = "" }
             if oldValue != ordner, tagFilter != nil { tagFilter = nil }
-            if oldValue != ordner, tabelle != nil { tabelleSchliessen() }
+            if oldValue != ordner, dokumentOffen { dokumentSchliessen() }
             // S-102: verlässt der Ordner die Spalten, beginnen sie bei ihm neu.
             if !Dateimanager.inSichSelbst(spaltenWurzel, ziel: ordner) { spaltenWurzel = ordner }
         }
@@ -178,11 +194,11 @@ final class DateienModell {
         ordner = heim
         // S-106: ⌘Q sichert eine offene Tabelle wie das Verlassen (auch was im Feld steht).
         NotificationCenter.default.addObserver(forName: NSApplication.willTerminateNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.tabelleSchliessen() }
+            MainActor.assumeIsolated { self?.dokumentSchliessen() }
         }
     }
 
-    var kannZurueck: Bool { !zurueckListe.isEmpty || tabelle != nil }
+    var kannZurueck: Bool { !zurueckListe.isEmpty || dokumentOffen }
     var kannVor: Bool { !vorListe.isEmpty }
     var kannHoch: Bool { ordner.standardizedFileURL.path != "/" }
 
@@ -240,7 +256,7 @@ final class DateienModell {
 
     func zurueck() async {
         // S-106: Zurück aus der Tabelle führt in ihren Ordner.
-        if tabelle != nil { return tabelleSchliessen() }
+        if dokumentOffen { return dokumentSchliessen() }
         guard let ziel = zurueckListe.popLast() else { return }
         vorListe.append(ordner)
         let vorher = ordner
@@ -261,7 +277,7 @@ final class DateienModell {
 
     /// Übergeordneter Ordner (⌘↑): der Ordner, aus dem man kommt, bleibt gewählt.
     func hoch() async {
-        if tabelle != nil { return tabelleSchliessen() }
+        if dokumentOffen { return dokumentSchliessen() }
         guard kannHoch else { return }
         await oeffnen(ordner.deletingLastPathComponent(), auswaehlen: ordner)
     }
@@ -377,5 +393,9 @@ final class DateienModell {
         if menu.dateienEinerGewaehlt != einer { menu.dateienEinerGewaehlt = einer }
         let etwas = !auswahl.isEmpty
         if menu.dateienGewaehlt != etwas { menu.dateienGewaehlt = etwas }
+        // Feintuning 13: Ablage > Exportieren als PDF / HTML gilt dem offenen Dokument oder der einen gewählten Datei.
+        let art = exportQuelle.map { Dokumentart(endung: $0.pathExtension) }
+        if menu.dateienAlsPDF != (art?.alsPDF == true) { menu.dateienAlsPDF = art?.alsPDF == true }
+        if menu.dateienAlsHTML != (art?.alsHTML == true) { menu.dateienAlsHTML = art?.alsHTML == true }
     }
 }

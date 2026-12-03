@@ -41,10 +41,18 @@ extension WikiModell {
     /// Geänderte Pfade aus der Wache: was Mothership selbst geschrieben hat, zählt nicht; sonst kurz warten (mehrere
     /// Änderungen auf einmal) und neu lesen. Eigen heißt: auf der Platte steht genau der Text, den Mothership zuletzt
     /// geschrieben hat; die Frist dient nur dem Aufräumen (war sie kurz, galt eine eigene Schreibung bei viel Arbeit als fremd).
+    /// Zwischendateien beim sicheren Schreiben (Foundation „x.md.sb-…“, Syncthing „.syncthing.x.tmp“, Editoren „~“, „.#x“)
+    /// sind keine Änderung am Wiki: sie galten als fremd und lösten ein Neuladen aus (S-070, Feintuning).
+    nonisolated static func istZwischendatei(_ pfad: String) -> Bool {
+        let name = (pfad as NSString).lastPathComponent
+        return name.contains(".sb-") || name.hasPrefix(".syncthing.") || name.hasSuffix(".tmp") || name.hasSuffix("~")
+            || name.hasPrefix(".#") || name.hasPrefix("~$")
+    }
+
     private func vonAussen(_ pfade: [String]) {
         // S-082: eine Änderung außerhalb der Wiki-Seiten führt den Suchindex der Dateien nach; `files/` betrifft das Wiki nicht.
         if pfade.contains(where: { !$0.lowercased().hasPrefix("wiki/") }) { dateien.geaendert() }
-        let pfade = pfade.filter { !$0.lowercased().hasPrefix("files/") }
+        let pfade = pfade.filter { !$0.lowercased().hasPrefix("files/") && !Self.istZwischendatei($0) }
         guard !pfade.isEmpty else { return }
         eigeneSchreibungen = eigeneSchreibungen.filter { Date().timeIntervalSince($0.value.um) < 600 }
         let fremd = pfade.filter { pfad in

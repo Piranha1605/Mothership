@@ -10,7 +10,7 @@ extension Snapshot {
         let namen = ["wiki-leer", "wiki-vorschlag", "wiki-kein-wiki", "wiki-liste", "wiki-schmal",
                      "wiki-seite", "wiki-seite-diagramm", "wiki-toter-link", "wiki-info", "wiki-info-ohne-backlinks",
                      "wiki-bearbeiten", "wiki-vorschlaege", "wiki-konflikt", "wiki-eingang-nur-lesen",
-                     "wiki-geloescht", "wiki-syncthing", "wiki-neue-seite", "wiki-neue-seite-vergeben",
+                     "wiki-geloescht", "wiki-syncthing", "wiki-neue-seite", "wiki-neue-seite-vergeben", "projekt-neu",
                      "wiki-umbenennen", "wiki-verschieben", "wiki-loeschen", "wiki-schnell-oeffnen", "wiki-gliederung", "wiki-tags", "wiki-lesezeichen",
                      "wiki-graph", "wiki-graph-umgebung", "wiki-graph-spalte", "wiki-versionen", "wiki-zusammenfuehren", "search-results-wiki",
                      "search-results-dateien", "search-results-dateien-index", "wiki-eingang", "wiki-eingang-pdf",
@@ -142,6 +142,16 @@ extension Snapshot {
                 zeichnen(blatt, nach: "\(dir)/wiki-neue-seite-vergeben-\(mode).png")
             }
             wiki.neueSeite = nil
+            try? await Task.sleep(for: .seconds(0.5))
+        }
+        // Feintuning 12: das Fenster „Neues Projekt“.
+        if gewollt("projekt-neu") {
+            model.projektEntwurf = ProjektEntwurf(name: "Gartenhaus bauen", ziel: "Bis Mai steht das Haus")
+            try? await Task.sleep(for: .seconds(1))
+            if let blatt = Hauptfenster.fenster?.attachedSheet {
+                zeichnen(blatt, nach: "\(dir)/projekt-neu-\(mode).png")
+            }
+            model.projektEntwurf = nil
             try? await Task.sleep(for: .seconds(0.5))
         }
         // S-085: der Eingang oben in der Liste: eine Quelle gewählt (nur lesen), eine PDF, das Fenster „Quellseite anlegen“,

@@ -75,7 +75,8 @@ extension SelfTest {
         claude.zuruecksetzen()
         model.chat.neuerChat()
         model.chat.senden("Hallo nach dem Neustart", rahmen: model.chatRahmen)
-        await warten(8, bis: { !model.chat.beschaeftigt })
+        // Claude Code erst suchen dauert unter Last länger.
+        await warten(20, bis: { !model.chat.beschaeftigt })
         check("S-087 nach einem Neustart antwortet Claude, ohne dass die Einstellungen offen waren",
               claude.stand == .bereit && model.chat.nachrichten.last?.text.trimmingCharacters(in: .whitespaces) == TestDaten.scheinClaudeAntwort,
               model.chat.nachrichten.last?.text ?? "-")

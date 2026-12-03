@@ -191,6 +191,14 @@ struct WikiOrdnerKnopf: View {
 /// Die Liste links: ein Feld zum Filtern, darunter die Themen mit ihren Seiten.
 struct WikiListe: View {
     @Environment(AppModel.self) private var model
+
+    /// Feintuning 15: ein Abschnitt auf- oder zuklappen (beim Filtern bleibt alles offen).
+    private func offen(_ abschnitt: String) -> Binding<Bool> {
+        let wiki = model.wiki
+        return Binding(get: { wiki.istOffen(abschnitt) }, set: { offen in
+            if offen { wiki.zugeklappt.remove(abschnitt) } else { wiki.zugeklappt.insert(abschnitt) }
+        })
+    }
     /// S-077: die Seite wurde über ihr Lesezeichen gewählt: dann ist die Lesezeichen-Zeile markiert, nicht die im Thema.
     @State private var ueberLesezeichen: String?
 
@@ -266,7 +274,7 @@ struct WikiListe: View {
                     }
                     // S-088: ganz oben die Vorschläge, solange es welche gibt; nicht beim Filtern.
                     if wiki.filter.isEmpty, wiki.tagFilter == nil, !wiki.vorschlaege.isEmpty {
-                        Section {
+                        Section(isExpanded: offen("#vorschlaege")) {
                             ForEach(wiki.vorschlaege.map { (auswahl: WikiNebenZeile.auswahl(.vorschlag($0.id)), vorschlag: $0) },
                                     id: \.auswahl) { zeile in
                                 let vorschlag = zeile.vorschlag
@@ -298,7 +306,7 @@ struct WikiListe: View {
                     }
                     // S-085: ganz oben der Eingang mit den neuen Quellen; nicht beim Filtern.
                     if wiki.filter.isEmpty, wiki.tagFilter == nil, wiki.hatEingang {
-                        Section {
+                        Section(isExpanded: offen("#eingang")) {
                             ForEach(wiki.neueQuellen, id: \.self) { pfad in
                                 WikiEingangZeile(pfad: pfad, titel: wiki.quellenTitel(pfad), stand: WikiEingangZeile.stand(pfad, wiki: wiki))
                                     .tag(pfad as String?)
@@ -334,7 +342,7 @@ struct WikiListe: View {
                     }
                     // S-077: Lesezeichen oben, Reihenfolge per Ziehen; nicht beim Filtern (dann zählt nur, was passt).
                     if wiki.filter.isEmpty, wiki.tagFilter == nil, !wiki.sichtbareLesezeichen.isEmpty {
-                        Section {
+                        Section(isExpanded: offen("#lesezeichen")) {
                             ForEach(wiki.sichtbareLesezeichen.map { (auswahl: WikiLesezeichenZeile.auswahl($0.pfad), eintrag: $0) },
                                     id: \.auswahl) { zeile in
                                 Label(zeile.eintrag.titel, systemImage: "bookmark")
@@ -351,7 +359,7 @@ struct WikiListe: View {
                         }
                     }
                     ForEach(wiki.gruppen) { gruppe in
-                        Section {
+                        Section(isExpanded: offen(gruppe.id)) {
                             ForEach(gruppe.eintraege) { eintrag in
                                 Text(eintrag.titel)
                                     .lineLimit(1)
@@ -389,7 +397,7 @@ struct WikiListe: View {
                     }
                     // S-076: unter den Themen die Tags aus den Kopfzeilen, wie die Tags im Finder; ein Klick filtert die Liste.
                     if !wiki.tags.isEmpty {
-                        Section {
+                        Section(isExpanded: offen("#tags")) {
                             // Die Kennung der Schleife ist zugleich der Wert in der Auswahl: „#tag:…“, nie ein Seitenpfad.
                             ForEach(wiki.tags.map { (auswahl: WikiTagZeile.auswahl($0.name), tag: $0) }, id: \.auswahl) { zeile in
                                 WikiTagZeile(tag: zeile.tag, gewaehlt: wiki.tagFilter?.lowercased() == zeile.tag.id)
@@ -400,6 +408,9 @@ struct WikiListe: View {
                         }
                     }
                 }
+                // Feintuning 15: Abschnitte zum Auf- und Zuklappen, wie in der Seitenleiste des Finders.
+                .listStyle(.sidebar)
+                .clearRollgrund()
                 // S-073: die Löschtaste in der Liste fragt, bevor die Seite in den Papierkorb geht.
                 .onDeleteCommand {
                     // S-088: in den Vorschlägen verwirft die Löschtaste den gezeigten Vorschlag (⌘Z holt ihn zurück).

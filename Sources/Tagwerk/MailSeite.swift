@@ -5,7 +5,6 @@ import TagwerkKit
 /// S-056: die Seite E-Mail im Arbeitsfenster: links (oder im schmalen Fenster oben) die Liste, daneben (darunter) die Mail.
 struct MailSeite: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         let post = model.post
@@ -17,8 +16,7 @@ struct MailSeite: View {
                     Text("Mothership zeigt deine Mails von Gmail, IONOS und anderen Anbietern. Füge dein erstes Postfach in den Einstellungen hinzu; das Passwort liegt im Schlüsselbund.")
                 } actions: {
                     Button("Postfach hinzufügen…") {
-                        model.settingsTab = .mail
-                        openSettings()
+                        model.einstellungenZeigen(.mail)
                     }
                     .buttonStyle(.borderedProminent)
                 }

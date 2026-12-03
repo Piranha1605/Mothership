@@ -30,11 +30,11 @@
 
 Ein Arbeitstag am Mac verteilt sich auf ein Dutzend Programme. Mothership holt das Wichtigste in ein Fenster und bleibt dabei ganz Mac: Apples Bedienelemente, Apples Kalender und Erinnerungen, Apples KI auf dem Gerät.
 
-- **Alles an einem Ort.** Startseite, Kalender, Aufgaben, Notizen, E-Mail, Wiki, Dateien, Agenten und KI-Modelle, links in der Seitenleiste.
+- **Alles an einem Ort.** Startseite, Kalender, Aufgaben, Notizen, E-Mail, Wiki, Dateien, Agenten, KI-Übersicht, Testcenter und KI-Modelle, links in der Seitenleiste.
 - **Deine Daten bleiben bei dir.** Kein Konto, keine Cloud, keine Werbung, keine Messung. Was ins Internet geht, zeigt eine Leuchte, Stück für Stück protokolliert.
 - **KI, die fragt statt macht.** Die KI läuft auf deinem Mac. Was sie ändern will, kommt als Vorschlag, und ⌘Z nimmt alles zurück.
 - **Alles geht auch ohne KI.** Jede Funktion hat einen Weg ohne Modell.
-- **Wie ein Programm von Apple.** Menüs, Tastenkürzel, Hell und Dunkel, VoiceOver, Deutsch und Englisch.
+- **Wie ein Programm von Apple.** Menüs, Tastenkürzel, Hell und Dunkel, VoiceOver, Deutsch und Englisch. Dazu die Farben „Clear“ mit Glas und Lichtverlauf und unten eine Systemleiste mit Prozessor, Speicher, Netzwerk und KI.
 
 ## Funktionen
 
@@ -89,7 +89,7 @@ Alle Seiten als Punkte, Links als Linien, Farben nach Bereich. Inseln finden und
 <td width="50%" valign="top">
 
 ### 🗂 Dateien
-Der Finder in Mothership: Liste, Symbole, Spalten, Galerie, Tags, Quick Look, Suche über Spotlight. CSV-Dateien öffnen als Tabelle. Gelöscht wird nur in den Papierkorb.
+Der Finder in Mothership: Liste, Symbole, Spalten, Galerie, Tags, Quick Look, Suche über Spotlight. CSV-Dateien öffnen als Tabelle, Text und Markdown im Editor. Gelöscht wird nur in den Papierkorb.
 
 </td>
 </tr>
@@ -108,6 +108,24 @@ Frag nach Terminen, Aufgaben, Dateien oder deinem Wiki. Agenten erledigen Auftr�
 
 ### 🧠 KI-Modelle
 Alle Modelle auf deinem Mac auf einen Blick: Ollama, LM Studio, Hugging Face und 15 weitere Programme. Neue Modelle laden, aufräumen, im Chat ausprobieren.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📄 Dokumente und PDF
+Text und Markdown bearbeiten, mit Vorschau. Als PDF oder HTML exportieren. PDFs markieren, kommentieren, Formulare ausfüllen und unterschreiben. Gescannte Seiten macht die Texterkennung durchsuchbar, auf dem Mac.
+
+</td>
+<td width="50%"><img src="docs/bilder/dokumente.png" alt="PDF mit Markierung und Unterschrift"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/bilder/testcenter.png" alt="Testcenter mit Ergebnis je Fähigkeit"></td>
+<td width="50%" valign="top">
+
+### 🧪 KI-Übersicht und Testcenter
+Die ganze KI an einer Stelle: welches Modell was übernimmt, was angebunden ist, Agenten und Modelle. Das Testcenter stellt deinen Modellen sechs kleine Aufgaben und zeigt, welches wofür gut ist. Bewertet wird ohne KI.
 
 </td>
 </tr>
@@ -163,6 +181,8 @@ open ~/Library/Developer/Tagwerk/app/Mothership.app
 | ⌥⌘4 | Notizen | ⌥⌘9 | Wiki |
 | ⌥⌘0 | Dateien | ⌥⌘G | Graph des Wikis |
 | ⇧⌘O | Wiki-Seite schnell öffnen | ⌘, | Einstellungen |
+| ⌃⌘1 | KI-Übersicht | ⌃⌘2 | Testcenter |
+| ⌃⌘L | Testlauf starten | ⌥⇧⌘E | Als PDF exportieren |
 
 Alle Kürzel stehen im Wiki unter [Tastenkürzel](https://github.com/Piranha1605/Mothership/wiki/Tastenkürzel).
 
@@ -184,7 +204,7 @@ Bis Version 1.5 hieß die App Tagwerk, daher die Namen im Paket. Die Richtung de
 | Prüfung | Befehl | Was sie zeigt |
 | --- | --- | --- |
 | Unit-Tests | `swift test` | Regeln und Daten |
-| Selbsttest | `tools/selftest.sh` | Die echten Funktionen der App gegen Testdaten, fast 1000 Prüfungen |
+| Selbsttest | `tools/selftest.sh` | Die echten Funktionen der App gegen Testdaten, über 1000 Prüfungen |
 | Bildschirmfotos | `tools/snap.sh` | Jede Seite hell und dunkel |
 | Klickprobe | `tools/clickprobe.sh` | Jede Zeile und jeder Knopf reagiert |
 | Raster | `tools/grid-lint.sh` | Abstände auf dem 4-Punkt-Raster |

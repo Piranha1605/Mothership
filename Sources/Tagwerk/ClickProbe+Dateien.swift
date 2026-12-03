@@ -1,4 +1,5 @@
 import AppKit
+import PDFKit
 import TagwerkKit
 
 /// S-101: die Seite Dateien über ⌥⌘0 öffnen, jeden Ort und jede Zeile der Liste wählen wie mit der Maus, die Ansicht
@@ -223,6 +224,81 @@ extension ClickProbe {
             _ = await performMenu(key: "z", modifiers: [.command, .control])
             try? await Task.sleep(for: .milliseconds(300))
             check("S-106 Zurück (⌃⌘Z) verlässt die Tabelle", dateien.tabelle == nil)
+        }
+
+        // Feintuning 13: Markdown im Editor (⌘O, ⌃⌘P, ⌘S, ⌃⌘Z) und eine PDF mit Werkzeugen (⌃⌘H, ⌘S).
+        func echteTaste(_ zeichen: String, _ code: UInt16) {
+            if let taste = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: .command, timestamp: 0,
+                                            windowNumber: window.windowNumber, context: nil, characters: zeichen,
+                                            charactersIgnoringModifiers: zeichen, isARepeat: false, keyCode: code) {
+                _ = NSApp.mainMenu?.performKeyEquivalent(with: taste)
+            }
+        }
+        let md = dokumente.appending(path: "Probe.md")
+        try? Data("# Probe\n".utf8).write(to: md)
+        let pdfDatei = dokumente.appending(path: "Probe.pdf")
+        SelfTest.pdfMitText("Probe für die Werkzeuge", nach: pdfDatei)
+        defer {
+            try? fm.removeItem(at: md)
+            try? fm.removeItem(at: pdfDatei)
+        }
+        await dateien.laden()
+        try? await Task.sleep(for: .milliseconds(500))
+        if let liste = dateiListe(window: window, sidebar: sidebar, zeilen: dateien.eintraege.count),
+           let zeile = dateien.eintraege.firstIndex(where: { $0.name == "Probe.md" }) {
+            await click(row: zeile, in: liste)
+            menueAuffrischen()
+            _ = await performMenu(key: "o", modifiers: [.command])
+            for _ in 0..<20 where dateien.textDokument == nil { try? await Task.sleep(for: .milliseconds(100)) }
+            check("F13 ⌘O öffnet Markdown im Editor", dateien.textDokument?.url.lastPathComponent == "Probe.md")
+            if let text = dateien.textDokument {
+                try? await Task.sleep(for: .milliseconds(300))
+                menueAuffrischen()
+                let ok = await performMenu(key: "p", modifiers: [.command, .control])
+                check("F13 Darstellung > Markdown-Vorschau (⌃⌘P) zeigt die Vorschau", ok && text.vorschau)
+                _ = await performMenu(key: "p", modifiers: [.command, .control])
+                text.ersetzen("# Probe\n\nNeu\n")
+                try? await Task.sleep(for: .milliseconds(200))
+                menueAuffrischen()
+                echteTaste("s", 1)
+                try? await Task.sleep(for: .milliseconds(400))
+                check("F13 ⌘S sichert das Dokument", ((try? String(contentsOf: md, encoding: .utf8)) ?? "-") == "# Probe\n\nNeu\n")
+                menueAuffrischen()
+                _ = await performMenu(key: "z", modifiers: [.command, .control])
+                try? await Task.sleep(for: .milliseconds(300))
+                check("F13 Zurück (⌃⌘Z) verlässt den Editor", dateien.textDokument == nil)
+            }
+        } else {
+            check("F13 die Markdown-Datei steht in der Liste", false)
+        }
+        await dateien.laden()
+        try? await Task.sleep(for: .milliseconds(500))
+        if let liste = dateiListe(window: window, sidebar: sidebar, zeilen: dateien.eintraege.count),
+           let zeile = dateien.eintraege.firstIndex(where: { $0.name == "Probe.pdf" }) {
+            await click(row: zeile, in: liste)
+            menueAuffrischen()
+            _ = await performMenu(key: "o", modifiers: [.command])
+            for _ in 0..<20 where dateien.pdfDokument == nil { try? await Task.sleep(for: .milliseconds(100)) }
+            check("F13 ⌘O öffnet die PDF mit den Werkzeugen", dateien.pdfDokument?.url.lastPathComponent == "Probe.pdf")
+            if let pdf = dateien.pdfDokument {
+                try? await Task.sleep(for: .milliseconds(500))
+                PDFSeitenAnsicht.aktuell?.setCurrentSelection(pdf.pdf.findString("Werkzeuge", withOptions: []).first, animate: false)
+                menueAuffrischen()
+                let ok = await performMenu(key: "h", modifiers: [.command, .control])
+                check("F13 Bearbeiten > PDF-Werkzeuge > Markieren (⌃⌘H) markiert die Auswahl", ok && pdf.anmerkungen.count == 1)
+                menueAuffrischen()
+                echteTaste("s", 1)
+                try? await Task.sleep(for: .milliseconds(400))
+                let gesichert = PDFKit.PDFDocument(url: pdfDatei)?.page(at: 0)?.annotations.compactMap(\.type) ?? []
+                check("F13 ⌘S sichert die Markierung in die PDF", gesichert == ["Highlight"], gesichert.joined(separator: ","))
+                pdf.werkzeug = .auswahl
+                menueAuffrischen()
+                _ = await performMenu(key: "z", modifiers: [.command, .control])
+                try? await Task.sleep(for: .milliseconds(300))
+                check("F13 Zurück (⌃⌘Z) verlässt die PDF", dateien.pdfDokument == nil)
+            }
+        } else {
+            check("F13 die PDF steht in der Liste", false)
         }
 
         // Darstellung > KI fragen (⌥⌘K) mit der gewählten Datei.

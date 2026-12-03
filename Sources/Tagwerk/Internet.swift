@@ -11,8 +11,6 @@ final class InternetModell {
     /// Das Protokoll-Fenster an der Leuchte.
     var protokollOffen = false
     /// In welchem Fenster die Frage erscheint: im Fenster vorne, wenn die Frage kommt.
-    enum FrageFenster { case haupt, einstellungen }
-    private(set) var frageFenster: FrageFenster = .haupt
     @ObservationIgnored private var antwort: CheckedContinuation<Bool, Never>?
     /// Nach jedem Umlegen eines Schalters (S-039: der Connector öffnet oder schließt sich).
     @ObservationIgnored var geaendert: () -> Void = {}
@@ -41,14 +39,7 @@ final class InternetModell {
 
     private func zeigen(_ zweck: Zweck, _ fortsetzung: CheckedContinuation<Bool, Never>) {
         antwort = fortsetzung
-        // Die Einstellungen sind ein eigenes Fenster; steht es vorne, kam die Anfrage von dort (Ortssuche).
-        frageFenster = NSApp.keyWindow?.identifier?.rawValue.contains("Settings") == true ? .einstellungen : .haupt
         frage = zweck
-    }
-
-    /// Die Einstellungen schließen mit offener Frage: die Frage wandert ins Hauptfenster, statt verloren zu gehen.
-    func einstellungenGeschlossen() {
-        frageFenster = .haupt
     }
 
     /// Antwort aus dem Hinweisfenster (Erlauben, Nicht erlauben oder Escape).
@@ -287,9 +278,10 @@ private struct ProtokollZeile: View {
 
 extension View {
     /// Die Frage um Erlaubnis, beim ersten Mal je Zweck. Nur die Knöpfe antworten (Escape drückt „Nicht erlauben“).
-    func internetFrage(_ internet: InternetModell, in fenster: InternetModell.FrageFenster) -> some View {
+    /// Feintuning 10: die Einstellungen stehen im Hauptfenster, also fragt immer das Hauptfenster.
+    func internetFrage(_ internet: InternetModell) -> some View {
         alert(internet.frage?.worte.frage ?? "",
-              isPresented: Binding(get: { internet.frage != nil && internet.frageFenster == fenster }, set: { _ in }),
+              isPresented: Binding(get: { internet.frage != nil }, set: { _ in }),
               presenting: internet.frage) { _ in
             Button("Erlauben") { internet.beantworten(true) }
             Button("Nicht erlauben", role: .cancel) { internet.beantworten(false) }

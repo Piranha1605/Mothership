@@ -123,12 +123,15 @@ final class TestKI: KIAnbieter {
         return erkennung ?? Erkennung(art: "keins", titel: "")
     }
 
+    /// Feintuning 20: eine Antwort je Frage (Testcenter); ohne: immer `antwort`.
+    var antwortGeber: ((String) -> String)?
+
     func antworten(frage: String, anweisungen: String, neuerChat: Bool) -> AsyncThrowingStream<String, Error> {
         if neuerChat {
             rahmen = anweisungen
             neueChats += 1
         }
-        let woerter = antwort.split(separator: " ").map(String.init)
+        let woerter = (antwortGeber?(frage) ?? antwort).split(separator: " ").map(String.init)
         let dauer = dauer
         return antwortStrom { fortsetzung in
             var bisher: [String] = []

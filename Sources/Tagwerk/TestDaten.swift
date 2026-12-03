@@ -90,6 +90,12 @@ enum TestDaten {
     """
 
     /// Feste Werte für die Systemanzeige, damit Bilder und Selbsttest den echten Mac nicht zeigen.
+    /// Feintuning 14: ein Netzwerk, das gleichmäßig 1,2 MB/s empfängt und 40 KB/s sendet.
+    @Sendable nonisolated static func netzzaehler() -> Netzzaehler? {
+        let s = Date().timeIntervalSince1970
+        return Netzzaehler(empfangen: UInt64(s * 1_200_000), gesendet: UInt64(s * 40_000))
+    }
+
     nonisolated static let systemwerte = Systemwerte(
         platte: Belegung(belegt: 234_500_000_000, gesamt: 512_110_190_592),
         speicher: Belegung(belegt: 11_811_160_064, gesamt: 17_179_869_184), prozessor: .anteil(0.23))

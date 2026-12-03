@@ -33,7 +33,6 @@ struct ContentView: View {
             }
         })
     }
-    @Environment(\.openSettings) private var openSettings
     @Environment(\.openWindow) private var openWindow
     @FocusState private var suchFokus: Bool
 
@@ -41,6 +40,7 @@ struct ContentView: View {
     /// Auf der Seite Laden (S-048) die Suche in der Ollama-Bibliothek oder auf Hugging Face.
     private var suchtext: Binding<String> {
         Binding(get: {
+            if model.einstellungenOffen { return model.einstellungsSuche }
             if model.post.ort != nil { return model.post.suchtext }
             // S-104: auf der Seite Dateien sucht das Feld mit Spotlight.
             if model.modelle.seite == nil, model.sidebar == .dateien { return model.dateien.suchtext }
@@ -50,6 +50,7 @@ struct ContentView: View {
             case nil: model.suche.text
             }
         }, set: {
+            if model.einstellungenOffen { model.einstellungsSuche = $0; return }
             if model.post.ort != nil { model.post.suchtext = $0; return }
             if model.modelle.seite == nil, model.sidebar == .dateien { model.dateien.suchtext = $0; return }
             switch model.modelle.seite {
@@ -61,6 +62,7 @@ struct ContentView: View {
     }
 
     private var suchHinweis: Text {
+        if model.einstellungenOffen { return Text("Einstellungen durchsuchen") }
         if model.post.ort != nil { return Text("E-Mails suchen") }
         if model.modelle.seite == nil, model.sidebar == .dateien { return Text("Dateien suchen") }
         return switch model.modelle.seite {
@@ -79,42 +81,72 @@ struct ContentView: View {
             .tag(Seitenwahl.modelle(seite))
     }
 
-    var body: some View {
-        @Bindable var model = model
-        NavigationSplitView {
-            List(selection: seitenwahl) {
-                ForEach(SidebarItem.allCases) { page in
-                    Label(page.title, systemImage: page.symbol)
-                        .tag(Seitenwahl.seite(page))
-                }
-                // S-055: Alle Eingänge und die Ordner jedes Postfachs, über den Modellen.
-                MailSeitenleiste()
-                // S-044: die Seite Modelle aus KIFinder: alle, dann jedes Programm mit Modellen, je mit Anzahl.
-                Section("Modelle") {
-                    ForEach(model.modelle.seiten.prefix(1)) { modellZeile($0) }
-                    // S-048: „Laden“ unter „Alle Modelle“, vor den Programmen: immer erreichbar, wie viele Programme auch folgen.
-                    Label(ModellSeite.laden.titel, systemImage: ModellSeite.laden.symbol)
-                        .help("Neue Modelle für Ollama und LM Studio suchen und laden (⌥⌘7)")
-                        .tag(Seitenwahl.modelle(.laden))
-                    ForEach(model.modelle.seiten.dropFirst()) { modellZeile($0) }
-                }
-                // S-022: die drei zuletzt benutzten Notizen; wählen öffnet sie auf der Seite Notizen.
-                if !model.notizen.seitenleiste.isEmpty {
-                    Section("Zuletzt geöffnet") {
-                        ForEach(model.notizen.seitenleiste) { notiz in
-                            Label(notiz.titel, systemImage: "note.text")
-                                .lineLimit(1)
-                                .help(notiz.titel)
-                                .tag(Seitenwahl.notiz(notiz.id))
-                        }
+    /// Die Seiten, Postfächer und Modelle in der Seitenleiste.
+    private var seitenleiste: some View {
+        List(selection: seitenwahl) {
+            // S-022, Feintuning 18: die drei zuletzt benutzten Notizen, ganz oben; wählen öffnet sie auf der Seite
+            // Notizen. Oben, damit aufklappende Postfächer darunter keine Zeile von hier verschieben.
+            if !model.notizen.seitenleiste.isEmpty {
+                Section("Zuletzt geöffnet") {
+                    ForEach(model.notizen.seitenleiste) { notiz in
+                        Label(notiz.titel, systemImage: "note.text")
+                            .lineLimit(1)
+                            .help(notiz.titel)
+                            .tag(Seitenwahl.notiz(notiz.id))
                     }
                 }
             }
+            ForEach(SidebarItem.hauptseiten) { page in
+                Label(page.title, systemImage: page.symbol)
+                    .tag(Seitenwahl.seite(page))
+            }
+            // S-055: Alle Eingänge und die Ordner jedes Postfachs, über den Modellen.
+            MailSeitenleiste()
+            // Feintuning 20: die KI an einer Stelle, direkt über ihren Modellen.
+            Section("KI") {
+                ForEach(SidebarItem.kiSeiten) { page in
+                    Label(page.title, systemImage: page.symbol)
+                        .help("\(page.title) (⌃⌘\(String(page.taste.character)))")
+                        .tag(Seitenwahl.seite(page))
+                }
+            }
+            // S-044: die Seite Modelle aus KIFinder: alle, dann jedes Programm mit Modellen, je mit Anzahl.
+            Section("Modelle") {
+                ForEach(model.modelle.seiten.prefix(1)) { modellZeile($0) }
+                // S-048: „Laden“ unter „Alle Modelle“, vor den Programmen: immer erreichbar, wie viele Programme auch folgen.
+                Label(ModellSeite.laden.titel, systemImage: ModellSeite.laden.symbol)
+                    .help("Neue Modelle für Ollama und LM Studio suchen und laden (⌥⌘7)")
+                    .tag(Seitenwahl.modelle(.laden))
+                ForEach(model.modelle.seiten.dropFirst()) { modellZeile($0) }
+            }
+        }
+    }
+
+    var body: some View {
+        // Feintuning 14: die Systemleiste über die ganze Breite unter allen drei Spalten. Kein Einschub: der deckte
+        // unten die Seitenleiste ab (sie schwebt über dem Fenster und kennt keine Einschübe).
+        VStack(spacing: 0) {
+            hauptansicht
+            if model.darstellung.systemleiste { SystemleisteAnsicht(modell: model.systemleiste) }
+        }
+    }
+
+    private var hauptansicht: some View {
+        @Bindable var model = model
+        return NavigationSplitView {
+            Group {
+                if model.einstellungenOffen {
+                    // Feintuning 10: die Seitenleiste wird zum Menübaum der Einstellungen.
+                    EinstellungsLeiste()
+                } else {
+                    seitenleiste
+                }
+            }
             // Eine Leiste, kein Einschub: bei vielen Programmen rollen die Zeilen darunter durch und „Belegt“ bleibt lesbar.
-            // Feintuning 1: ganz unten „Einstellungen“, wie in neXt.
+            // Feintuning 1: ganz unten „Einstellungen“, wie in neXt; sind sie offen, „Zurück zu Mothership“.
             .safeAreaBar(edge: .bottom, spacing: 0) {
                 VStack(spacing: 0) {
-                    BelegtZeile()
+                    if !model.einstellungenOffen { BelegtZeile() }
                     EinstellungenZeile()
                 }
             }
@@ -131,8 +163,12 @@ struct ContentView: View {
             }
             .onChange(of: model.sidebar) { _, neu in if neu != .notizen { model.notizen.seitenleisteAuffrischen() } }
             .onChange(of: model.notizen.liste.map(\.id)) { model.notizen.seitenleisteAuffrischen() }
+            // Feintuning 10: wer eine Seite öffnet (Menü, Tastenkürzel, Suche, Spotlight), verlässt die Einstellungen.
+            .onChange(of: SeitenSchluessel(model)) { model.einstellungenOffen = false }
         } detail: {
-            if model.post.ort != nil {
+            if model.einstellungenOffen {
+                SettingsView()
+            } else if model.post.ort != nil {
                 MailSeite()
             } else if model.modelle.seite == .laden {
                 LadenSeite()
@@ -145,11 +181,17 @@ struct ContentView: View {
             }
         }
         // Ein Suchfeld für alles: auf den Modelle-Seiten sucht es in den Modellen (Name, Programm, Art), sonst in
-        // Terminen, Aufgaben und Notizen (S-044).
+        // Terminen, Aufgaben und Notizen (S-044); in den Einstellungen filtert es deren Bereiche (Feintuning 10).
         .searchable(text: suchtext, placement: .toolbar, prompt: suchHinweis)
         .searchFocused($suchFokus)
         // ⌘F im Menü setzt `fokus`; das Feld meldet seinen Fokus zurück.
         .onSubmit(of: .search) {
+            if model.einstellungenOffen {
+                if let erster = SettingsTab.gruppen.joined().first(where: { $0.passt(model.einstellungsSuche) }) {
+                    model.settingsTab = erster
+                }
+                return
+            }
             if model.post.ort != nil { model.post.suchen(); return }
             if model.modelle.seite == nil, model.sidebar == .dateien {
                 Task {
@@ -166,7 +208,9 @@ struct ContentView: View {
         }
         .onChange(of: model.suche.fokus) { _, neu in suchFokus = neu }
         .onChange(of: suchFokus) { _, neu in model.suche.fokus = neu }
-        .inspector(isPresented: $model.showsRightColumn) {
+        // Feintuning 10: die Einstellungen brauchen die Breite; die rechte Spalte kommt danach wieder.
+        .inspector(isPresented: Binding(get: { model.showsRightColumn && !model.einstellungenOffen },
+                                        set: { if !model.einstellungenOffen { model.showsRightColumn = $0 } })) {
             RightColumn()
                 .inspectorColumnWidth(min: Spaltenbreite.rechts.min, ideal: Spaltenbreite.rechts.ideal, max: Spaltenbreite.rechts.max)
         }
@@ -181,13 +225,19 @@ struct ContentView: View {
                     Label(RightColumnCommand.title(shown: model.showsRightColumn), systemImage: "sidebar.right")
                 }
                 .help("Rechte Spalte ein- oder ausblenden (\(RightColumnCommand.shortcutText))")
+                .disabled(model.einstellungenOffen)
             }
         }
-        .internetFrage(model.internet, in: .haupt)
+        .internetFrage(model.internet)
         // S-042: einmal nach dem Umzug aus Tagwerk.
         .umzugHinweis()
         .notizenWiederherstellenFrage(model.notizen)
-        .sprechenFrage(model) { openSettings() }
+        // Feintuning 12.
+        .sheet(isPresented: Binding(get: { model.projektEntwurf != nil }, set: { if !$0 { model.projektEntwurf = nil } })) {
+            ProjektBlatt()
+        }
+        .sheet(isPresented: $model.schnellauswahlBearbeiten) { SchnellauswahlBlatt() }
+        .sprechenFrage(model)
         .task { await model.laden() }
         // Ein neuer Tag (Mitternacht, Zeitzone): „heute“ und die Termine neu bestimmen.
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
@@ -206,8 +256,23 @@ struct ContentView: View {
             Task { await model.wiki.starten() }
             SelfTest.runIfRequested(model: model)
             ClickProbe.runIfRequested(model: model)
-            Snapshot.runIfRequested(model: model, openSettings: openSettings)
+            Snapshot.runIfRequested(model: model)
         }
+    }
+}
+
+/// Feintuning 10: ändert sich, sobald jemand eine Seite, ein Postfach oder Modelle öffnet; dann schließen die Einstellungen.
+private struct SeitenSchluessel: Equatable {
+    let seite: SidebarItem?
+    let modelle: ModellSeite?
+    let mail: MailOrt?
+    let suche: Bool
+
+    @MainActor init(_ model: AppModel) {
+        seite = model.sidebar
+        modelle = model.modelle.seite
+        mail = model.post.ort
+        suche = model.suche.aktiv
     }
 }
 
@@ -226,6 +291,8 @@ struct PageView: View {
             case .wiki: WikiSeite()
             case .dateien: DateienSeite()
             case .agenten: AgentenSeite()
+            case .ki: KIUebersicht()
+            case .testcenter: TestcenterSeite()
             }
         }
         // Nie mehr Breite verlangen, als zwischen Seitenleiste und rechter Spalte da ist (Startseiten-Kacheln, Listen):
@@ -300,6 +367,8 @@ struct RightColumn: View {
             case .chat: ChatAnsicht(mitKopf: false)
             }
         }
+        // Feintuning 19: bei Clear das Glas wie links.
+        .background(model.darstellung.farben == .clear ? Color.clear(.glas) : Color.clear)
     }
 }
 

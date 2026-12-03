@@ -45,7 +45,8 @@ enum ClickProbe {
             var reached = Set<SidebarItem>()
             var first = true
             // Nur die Seiten; die Notizen unter „Zuletzt geöffnet“ prüft der Abschnitt S-022.
-            let seitenZeilen = (0..<sidebar.numberOfRows).filter { selectable(row: $0, in: sidebar) }.prefix(SidebarItem.allCases.count)
+            let seitenZeilen = (0..<sidebar.numberOfRows).filter { selectable(row: $0, in: sidebar) }
+                .dropFirst(model.notizen.seitenleiste.count).prefix(SidebarItem.hauptseiten.count)
             for row in seitenZeilen.reversed() {
                 let before = model.sidebar
                 await click(row: row, in: sidebar)
@@ -56,20 +57,33 @@ enum ClickProbe {
                 check("Klick auf Zeile \(row + 1) der Seitenleiste zeigt \(page.title)", page != before || first)
                 reached.insert(page); first = false
             }
+            // Feintuning 20: die Zeilen im Abschnitt KI (unter E-Mail, über den Modellen).
+            let weitere = (0..<sidebar.numberOfRows).filter { selectable(row: $0, in: sidebar) }
+                .dropFirst(model.notizen.seitenleiste.count + SidebarItem.hauptseiten.count)
+            for row in weitere {
+                await click(row: row, in: sidebar)
+                if let page = model.sidebar, SidebarItem.kiSeiten.contains(page) { reached.insert(page) }
+            }
+            model.modelle.seite = nil
+            model.post.ort = nil
             for page in SidebarItem.allCases {
                 check("\(page.title) ist über die Seitenleiste erreichbar", reached.contains(page))
             }
 
             // S-002: der Knopf „Weiter“ fragt nach dem Zugriff; Return löst ihn aus wie bei einer Person.
             await model.testdatenNeu(zugriff: .nieGefragt)
-            await click(row: SidebarItem.allCases.firstIndex(of: .kalender)!, in: sidebar)
+            // Feintuning 18: über den Seiten stehen die zuletzt geöffneten Notizen.
+            let zeilen = (0..<sidebar.numberOfRows).filter { selectable(row: $0, in: sidebar) }
+                .dropFirst(model.notizen.seitenleiste.count)
+            await click(row: Array(zeilen)[SidebarItem.hauptseiten.firstIndex(of: .kalender)!], in: sidebar)
             try? await Task.sleep(for: .milliseconds(400))
             if pressReturn(in: window) {
                 try? await Task.sleep(for: .milliseconds(600))
                 check("S-002 Return drückt „Weiter“, erlaubt den Zugriff und zeigt die Termine",
                       model.zugriff[.kalender] == .erlaubt && !model.termine.isEmpty)
             } else {
-                check("S-002 Return löst den Knopf „Weiter“ aus", false)
+                check("S-002 Return löst den Knopf „Weiter“ aus", false,
+                      "Seite \(model.sidebar?.title ?? "-"), Zugriff \(String(describing: model.zugriff[.kalender])), Einstellungen \(model.einstellungenOffen)")
             }
             await model.testdatenNeu(zugriff: .erlaubt)
 
@@ -253,14 +267,28 @@ enum ClickProbe {
             }
 
             // S-011: Startseite, Kalender und Aufgaben über das Menü Darstellung (⌥⌘1, ⌥⌘2, ⌥⌘3).
+            // Feintuning 20: die Seiten der KI mit ⌃⌘1 und ⌃⌘2.
             for seite in SidebarItem.allCases.reversed() {
-                if await performMenu(key: String(seite.taste.character), modifiers: [.command, .option]) {
+                let zeichen = seite.tasten.contains(.control) ? "⌃⌘" : "⌥⌘"
+                if await performMenu(key: String(seite.taste.character), modifiers: seite.tasten.contains(.control) ? [.command, .control] : [.command, .option]) {
                     try? await Task.sleep(for: .milliseconds(300))
-                    check("S-011 ⌥⌘\(seite.taste.character) zeigt \(seite.title)", model.sidebar == seite)
+                    check("S-011 \(zeichen)\(seite.taste.character) zeigt \(seite.title)", model.sidebar == seite)
                 } else {
-                    check("S-011 \(seite.title) (⌥⌘\(seite.taste.character)) ist im Menü Darstellung", false)
+                    check("S-011 \(seite.title) (\(zeichen)\(seite.taste.character)) ist im Menü Darstellung", false)
                 }
             }
+            // Feintuning 20: Testlauf starten (⌃⌘L) und abbrechen (⌃⌘.) über das Menü.
+            model.testcenter.auswahl = [Modelleintrag.appleKI.id]
+            model.agentenTestKI.dauer = .milliseconds(300)
+            model.agentenTestKI.antwortGeber = { _ in "eins zwei drei vier" }
+            let gestartet = await menuePunkt("l", [.command, .control])
+            check("Feintuning 20 ⌃⌘L startet den Testlauf", gestartet && model.testcenter.laeuftGerade)
+            try? await Task.sleep(for: .milliseconds(200))
+            let gestoppt = await menuePunkt(".", [.command, .control])
+            check("Feintuning 20 ⌃⌘. bricht ihn ab", gestoppt && !model.testcenter.laeuftGerade && model.testcenter.ergebnisse.isEmpty,
+                  "\(gestoppt) \(model.testcenter.laeuftGerade) \(model.testcenter.ergebnisse.count)")
+            model.agentenTestKI.dauer = .milliseconds(30)
+            model.agentenTestKI.antwortGeber = nil
 
             // S-016: ⌘F setzt den Fokus ins Suchfeld.
             if await performMenu(key: "f", modifiers: [.command]) {
@@ -301,7 +329,7 @@ enum ClickProbe {
             model.sidebar = .kalender
             try? await Task.sleep(for: .milliseconds(300))
             let zuletzt = model.notizen.seitenleiste
-            let notizZeilen = Array((0..<sidebar.numberOfRows).filter { selectable(row: $0, in: sidebar) }.suffix(zuletzt.count))
+            let notizZeilen = Array((0..<sidebar.numberOfRows).filter { selectable(row: $0, in: sidebar) }.prefix(zuletzt.count))
             if notizZeilen.count == zuletzt.count, !zuletzt.isEmpty {
                 var alle = true
                 for (zeile, notiz) in zip(notizZeilen, zuletzt).reversed() {

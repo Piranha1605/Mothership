@@ -44,7 +44,21 @@ final class DarstellungsModell {
         }
     }
 
+    /// Feintuning 19: Systemfarben oder Clear aus neXt.
+    var farben: Farben {
+        didSet { Preferences.save(farben.rawValue, for: .farben) }
+    }
+
+    /// Feintuning 14: die Systemleiste unten im Hauptfenster (Darstellung > Systemleiste, ⌥⌘B).
+    var systemleiste: Bool {
+        didSet { Preferences.save(systemleiste, for: .systemleiste) }
+    }
+
     init() {
+        systemleiste = Preferences.bool(.systemleiste) ?? true
+        // Im Prüflauf wählt APP_FARBEN=clear die Farben (Bildschirmfotos in Clear); sonst die gespeicherte Wahl.
+        farben = (Store.isOverridden ? ProcessInfo.processInfo.environment["APP_FARBEN"] : Preferences.string(.farben))
+            .flatMap(Farben.init) ?? .standard
         stil = Preferences.string(.stil).flatMap(Stil.init) ?? .standard
         erscheinung = Preferences.string(.erscheinung).flatMap(Erscheinung.init) ?? .system
         // „Wie System“ lässt alles, wie es ist (auch die Bildermodi, die selbst hell und dunkel setzen).
@@ -61,19 +75,22 @@ final class DarstellungsModell {
     }
 }
 
-/// Hintergrund der Seitenleiste: bei „Flach“ deckend.
+/// Hintergrund der Seitenleiste: bei „Flach“ deckend. Feintuning 19: bei Clear das Glas über dem Grund, deckend Eis
+/// oder Schiefer.
 struct Spaltengrund: ViewModifier {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceTransparency) private var weniger
 
     func body(content: Content) -> some View {
-        if DarstellungsModell.deckend(model.darstellung.stil, wenigerTransparenz: weniger) {
-            content
-                .scrollContentBackground(.hidden)
-                .background(Color(nsColor: .windowBackgroundColor))
-        } else {
-            content
-        }
+        let deckend = DarstellungsModell.deckend(model.darstellung.stil, wenigerTransparenz: weniger)
+        // Ohne Verzweigung, damit die Liste beim Umschalten ihren Zustand (Auswahl, Rollstand) behält.
+        let clear = model.darstellung.farben == .clear
+        content
+            .scrollContentBackground(deckend || clear ? .hidden : .automatic)
+            .background(clear ? (deckend ? Color.clear(.grund) : Color.clear(.glas))
+                        : deckend ? Color(nsColor: .windowBackgroundColor) : Color.clear)
+            // Ohne eigenen Grund rollte die Liste sichtbar unter die Fensterknöpfe; die harte Kante deckt sie dort ab.
+            .scrollEdgeEffectStyle(clear ? .hard : nil, for: .top)
     }
 }
 
@@ -108,6 +125,26 @@ struct DarstellungEinstellungen: View {
                  ? String(localized: "In macOS ist „Transparenz reduzieren“ eingeschaltet (Bedienungshilfen). Mothership zeigt darum flach.")
                  : String(localized: "„Flach“ macht die Seitenleiste deckend. Werkzeugleiste und schwebende Knöpfe bleiben aus Glas, wie macOS sie zeichnet."))
         }
+        // Feintuning 19: die Farben, Systemfarben oder Clear aus neXt.
+        Section {
+            HStack(spacing: Space.section) {
+                Spacer()
+                ForEach(Farben.allCases) { farben in
+                    Auswahlbild(titel: farben.titel, gewaehlt: darstellung.farben == farben) {
+                        darstellung.farben = farben
+                    } bild: {
+                        let dunkel = darstellung.erscheinung == .dunkel
+                        if farben == .clear { ClearFensterbild(dunkel: dunkel) } else { Fensterbild(flach: darstellung.stil == .flach, dunkel: dunkel) }
+                    }
+                }
+                Spacer()
+            }
+            .padding(.vertical, Space.sm)
+        } header: {
+            Text("Farben")
+        } footer: {
+            Text("„Clear“ aus neXt: hell wie Eis, dunkel wie Schiefer, Akzent in Petrol und ein sanfter Lichtverlauf hinter dem Fenster.")
+        }
         Section {
             HStack(spacing: Space.section) {
                 Spacer()
@@ -137,6 +174,12 @@ struct DarstellungEinstellungen: View {
         } footer: {
             Text("„Wie System“ folgt der Einstellung in macOS, auch dem automatischen Wechsel am Abend.")
         }
+        // Feintuning 14.
+        Section {
+            Toggle("Systemleiste zeigen", isOn: $darstellung.systemleiste)
+        } footer: {
+            Text("Unten im Fenster: Prozessor, Arbeitsspeicher, Festplatte, Netzwerk und was die KI gerade tut. Auch mit ⌥⌘B.")
+        }
     }
 }
 
@@ -154,11 +197,11 @@ struct Auswahlbild<Bild: View>: View {
                     .frame(width: 104, height: 68)
                     .clipShape(RoundedRectangle(cornerRadius: Space.sm, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: Space.sm, style: .continuous)
-                        .strokeBorder(gewaehlt ? Color.accentColor : Color(nsColor: .separatorColor), lineWidth: gewaehlt ? 3 : 1))
+                        .strokeBorder(gewaehlt ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(nsColor: .separatorColor)), lineWidth: gewaehlt ? 3 : 1))
                 Text(titel).font(.callout)
                 Image(systemName: gewaehlt ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundStyle(gewaehlt ? Color.accentColor : Color.secondary)
+                    .foregroundStyle(gewaehlt ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
             }
             .contentShape(Rectangle())
         }
@@ -199,6 +242,16 @@ struct Fensterbild: View {
     }
 }
 
+/// Darstellung > Systemleiste zeigen (Feintuning 14). Bekommt das Modell direkt, wie `DarstellungMenue`.
+struct SystemleisteSchalter: View {
+    @Bindable var darstellung: DarstellungsModell
+
+    var body: some View {
+        Toggle("Systemleiste zeigen", isOn: $darstellung.systemleiste)
+            .keyboardShortcut("b", modifiers: [.command, .option])
+    }
+}
+
 /// Darstellung > Erscheinungsbild und Stil in der Menüleiste. Bekommt das Modell direkt: im Menü gibt es kein Modell in
 /// der Umgebung.
 struct DarstellungMenue: View {
@@ -210,6 +263,9 @@ struct DarstellungMenue: View {
         }
         Picker("Stil", selection: $darstellung.stil) {
             ForEach(Stil.allCases) { Text($0.titel).tag($0) }
+        }
+        Picker("Farben", selection: $darstellung.farben) {
+            ForEach(Farben.allCases) { Text($0.titel).tag($0) }
         }
     }
 }

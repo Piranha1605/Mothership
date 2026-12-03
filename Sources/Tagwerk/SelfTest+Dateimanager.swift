@@ -135,6 +135,10 @@ extension SelfTest {
             check("S-100 ein belegter Name fragt (\(text))", dateien.kollisionFrage?.namen == ["a.txt"])
             dateien.kollisionBeantworten(antwort)
             await lauf.value
+            // Erst die nächste Frage, wenn das Hinweisfenster ganz zu ist: AppKit stürzt sonst ab,
+            // wenn ein neues Hinweisfenster kommt, während das alte noch zuklappt.
+            await warten { Hauptfenster.fenster?.attachedSheet == nil }
+            try? await Task.sleep(for: .milliseconds(300))
         }
         check("S-100 Stoppen ändert nichts, Beide behalten gibt eine Nummer, Ersetzen nimmt die neue",
               inhalt(ziel.appending(path: "a.txt")) == "neu" && da(ziel, "a 2.txt") && !da(ziel, "a 3.txt"),
@@ -254,6 +258,8 @@ extension SelfTest {
         }
         await lauf.value
         dateien.pauseJeDateiImTest = nil
+        // Ein später Hinweis eines früheren Schritts darf den Satz zum Abbrechen nicht verdecken.
+        await warten { model.hinweis?.contains("Abgebrochen") == true }
         let angekommen = ((try? fm.contentsOfDirectory(atPath: nach.path)) ?? []).count
         check("S-100 Abbrechen hört auf; was angekommen ist, bleibt", angekommen > 0 && angekommen < 60 && dateien.fortschritt == nil
               && model.hinweis?.contains("Abgebrochen") == true && !MenuState.shared.dateienUebertraegt, "\(angekommen) \(model.hinweis ?? "")")

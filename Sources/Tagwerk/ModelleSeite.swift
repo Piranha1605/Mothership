@@ -302,18 +302,26 @@ struct BelegtZeile: View {
 }
 
 /// Ganz unten in der Seitenleiste: öffnet das Einstellungsfenster, wie ⌘, im Menü Mothership.
+/// Feintuning 1 und 10: ganz unten „Einstellungen“; sind sie offen, führt dieselbe Zeile zurück.
 struct EinstellungenZeile: View {
-    @Environment(\.openSettings) private var openSettings
+    @Environment(AppModel.self) private var model
 
     var body: some View {
-        Button { openSettings() } label: {
-            Label("Einstellungen", systemImage: "gearshape")
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(.rect)
+        let offen = model.einstellungenOffen
+        Button { model.einstellungenUmschalten() } label: {
+            Group {
+                if offen {
+                    Label("Zurück zu Mothership", systemImage: "chevron.backward")
+                } else {
+                    Label("Einstellungen", systemImage: "gearshape")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .padding(.horizontal, Space.xl)
         .padding(.bottom, Space.md)
-        .help("Einstellungen öffnen (⌘,)")
+        .help(offen ? "Einstellungen schließen (⌘, oder Escape)" : "Einstellungen öffnen (⌘,)")
     }
 }

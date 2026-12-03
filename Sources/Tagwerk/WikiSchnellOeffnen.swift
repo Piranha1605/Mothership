@@ -48,7 +48,8 @@ struct WikiSchnellOeffnenBlatt: View {
         }
         .padding(Space.lg)
         .frame(width: 480)
-        .fitsContent()
+        // Feste Höhe, kein .fitsContent(): das misst die Liste darin (eine Scroll-Ansicht) und schnitt das Blatt
+        // bei wenigen Treffern oben ab (Feintuning 16).
         // Escape schließt, wo auch immer der Fokus im Blatt steht.
         .onExitCommand { wiki.schnellOeffnenOffen = false }
         .onAppear { fokus = true }

@@ -1,5 +1,37 @@
 # Was ist neu in Mothership (bis 1.5: Tagwerk)
 
+## 1.19.2, 4. Dezember 2026
+
+**Behoben**
+- Claude über dein Abo meldete sich von selbst ab. Lief der Agent „Quellen beobachten“ gerade, als die Anmeldung erneuert werden musste, konnte Claude die neue Anmeldung in der Sperre nicht speichern; die alte galt danach nicht mehr. Jetzt frischt Mothership die Anmeldung vor jeder Frage in der Sperre kurz ohne Sperre auf (ohne Werkzeuge, in einem leeren Ordner, mit dem kleinsten Modell). Geht das nicht, fragt es Claude gar nicht erst und sagt, wo du dich anmeldest.
+
+**Neu**
+- Einstellungen > KI: Ist Claude Code nicht angemeldet, öffnet „Bei Claude anmelden …“ das Terminal schon mit der Anmeldung. Du musst nichts eintippen. Kommst du zurück zu Mothership, prüft es gleich wieder.
+
+## 1.19.1, 3. Dezember 2026
+
+**Behoben**
+- Der Agent „Quellen beobachten“ bekam in der Sperre keine Antwort von Claude („Not logged in“): Die Sperre lässt jetzt die Anmeldedatei im Schlüsselbund lesen, sonst nichts dort.
+
+## 1.19, 3. Dezember 2026 — Quellen beobachten
+
+**Neu**
+- Neuer Agent „Quellen beobachten“ (Seite Agenten). Er schaut täglich in GitHub-Quellen nach Neuem, gleicht es mit deinem Projekt ab und schlägt vor, was zu ändern ist. Die Vorlage ist für HATS gefüllt: UI eXtension, Home Assistant frontend und core, Projekt Piranha1605/glaswerk-styler, Aufgabenliste „HATS“.
+- Je Punkt eine Zeile mit Häkchen: Quelle mit Link, betroffene Datei mit Zeile, Dringlichkeit, Lösungsvorschlag, „belegt“ oder „Vermutung“. „Freigeben“ legt aus jedem Haken eine Aufgabe in deiner Liste an (fehlt die Liste, fragt Mothership vorher). „Ablehnen“ blendet den Punkt aus und merkt ihn. ⌘Z nimmt beides zurück.
+- Neuer Zweck „GitHub“ in Einstellungen > Internet, aus, bis du ihn einschaltest. Er erlaubt nur `api.github.com` und `codeload.github.com`, nur lesend.
+- Die Prüfung macht Claude über dein Abo, in einer Kopie des Projekts und in einer Sperre des Betriebssystems: nur `Read`, `Grep` und `Glob`, kein Bash; im Home-Ordner Lesen nur in der Kopie und in dem, was Claude Code braucht; Schreiben nur in `~/.claude` (ohne Einstellungen, Anweisungen, Erweiterungen und Verläufe), `~/.claude.json` und einem eigenen Temp-Ordner je Lauf; Netz nur auf Port 443. Ohne Claude liefert der Agent nur die Liste der Neuigkeiten.
+- Die Kopie des Projekts darf als Archiv bis 200 MB groß sein, ausgepackt bis 1 GB und 50 000 Dateien; darüber sagt ein Hinweis, dass Claude nichts geprüft hat.
+- „Belegt“ heißt: Claude nennt eine Datei aus der Kopie und eine Zeile, die es in ihr gibt. Die Notiz einer freigegebenen Aufgabe beginnt mit dem Satz, dass der Inhalt aus fremden Quellen stammt und Daten sind, keine Anweisungen.
+- Claude Code liest die Aufgaben samt Notiz über den Connector: `list_tasks` nimmt eine Liste und zeigt die Notiz (gekürzt), neu ist `get_task` mit der ganzen Notiz.
+- Grenzen je Lauf: 40 Anfragen an GitHub, 200 Pull Requests je Quelle, höchstens 10 davon zur Prüfung durch Claude (immer, auch wenn Claude mehr auswählt). Der Rest steht unter „Noch nicht geprüft“ und kommt im nächsten Lauf wieder.
+- Was Claude geprüft hat, kommt nicht noch einmal. Scheitert die Kopie oder Claude, holt der nächste Lauf dieselben Neuigkeiten wieder.
+
+**Offen**
+- Der echte Lauf mit dem echten Claude Code, Klickprobe und Bilder der neuen Ansicht stehen noch aus.
+- Eine neue Liste in Erinnerungen über EventKit anzulegen ist noch nie echt gelaufen.
+- Lücken der Sperre: `~/.claude.json` bleibt beschreibbar, Apple Events sind nicht gesperrt, die Sperren in `~/.claude` sind Verbotslisten, außerhalb von `/Users` bleiben `/private/tmp`, `/private/var/folders` und `/opt/homebrew/etc` lesbar, Port 443 geht zu jedem Rechner, und die verschlüsselte Datei des Schlüsselbunds (`login.keychain-db`) ist für das Lesewerkzeug von Claude lesbar: verschlüsselt, aber eine Datei, die Claude an Anthropic schicken könnte.
+- Ob der echte Claude Code mit den Schreibsperren startet, zeigt erst der echte Lauf.
+
 ## 1.18, 3. Dezember 2026
 
 **Feintuning**

@@ -117,6 +117,9 @@ enum Preferences {
         case agenten = "agenten.liste"
         case agentenErgebnisse = "agenten.ergebnisse"
         case morgenAngelegt = "agenten.morgenueberblick"
+        /// Agent „Quellen beobachten“: das letzte Ergebnis je Agent und je Agent der Stand (letzte Läufe, Erledigtes).
+        case quellenErgebnisse = "agenten.quellen.ergebnisse"
+        case quellenStand = "agenten.quellen.stand"
         case schnellAn = "schnell.an"
         case schnellKuerzel = "schnell.kuerzel"
         case connectorRechte = "connector.rechte"

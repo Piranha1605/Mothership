@@ -108,6 +108,7 @@ private struct AgentDetail: View {
         (.internet, String(localized: "Sucht den Auftrag in der Wikipedia und nennt Quellen (nur die Suchwörter gehen ins Internet)")),
         (.dateien, String(localized: "Ordnet Dateien in Ordnern, die du freigibst; verschiebt erst, wenn du bestätigst")),
         (.mails, String(localized: "Liest neue E-Mails aus deinem Postfach und schlägt Aufgaben vor; angelegt wird erst, wenn du bestätigst")),
+        (.quellen, String(localized: "Holt Neuigkeiten aus Repos auf GitHub und lässt Claude prüfen, was dein Projekt betrifft; Aufgaben entstehen erst, wenn du freigibst")),
     ]
 
     var body: some View {
@@ -174,7 +175,11 @@ private struct AgentDetail: View {
                 ForEach(Self.rechte.filter { Agentenpruefung.angeboten(bindung.wrappedValue).contains($0.0) }, id: \.0) { recht, was in
                     VStack(alignment: .leading, spacing: Space.xs) {
                         Toggle(isOn: Binding(get: { bindung.wrappedValue.rechte.contains(recht) }, set: { an in
-                            if an { bindung.wrappedValue.rechte.insert(recht) } else { bindung.wrappedValue.rechte.remove(recht) }
+                            var neu = bindung.wrappedValue
+                            if an { neu.rechte.insert(recht) } else { neu.rechte.remove(recht) }
+                            // „Quellen beobachten“ zum ersten Mal: die Vorlage und täglich um 7:30.
+                            if an, recht == .quellen { neu = AgentenModell.mitQuellen(neu) }
+                            bindung.wrappedValue = neu
                         })) {
                             VStack(alignment: .leading, spacing: Space.xs) {
                                 Text(recht.name)
@@ -192,10 +197,15 @@ private struct AgentDetail: View {
             } header: {
                 Text("Erlaubnisse")
             } footer: {
-                Text(bindung.wrappedValue.rechte.contains(.dateien)
+                Text(bindung.wrappedValue.rechte.contains(.quellen)
+                     ? String(localized: "Der Agent holt nur Neuigkeiten von GitHub und eine Kopie deines Projekts; Claude liest nur in dieser Kopie. Er ändert nichts und legt Aufgaben erst an, wenn du Punkte freigibst.")
+                     : bindung.wrappedValue.rechte.contains(.dateien)
                      ? String(localized: "Der Agent sieht nur, was du hier erlaubst, und alles bleibt auf diesem Mac. Er legt nichts an und ändert nichts, außer er verschiebt Dateien in freigegebenen Ordnern, wenn du es bestätigst.")
                      : String(localized: "Der Agent sieht nur, was du hier erlaubst, und alles bleibt auf diesem Mac. Er legt nichts an und ändert nichts; er antwortet nur."))
                     .foregroundStyle(.secondary)
+            }
+            if bindung.wrappedValue.rechte.contains(.quellen) {
+                QuellenEinstellung(bindung: bindung)
             }
         }
         .formStyle(.grouped)
@@ -211,7 +221,9 @@ private struct AgentDetail: View {
                 if let f = agenten.fehler[agent.id] {
                     Label(f, systemImage: "exclamationmark.triangle").foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
                 }
-                if let e = agenten.ergebnisse[agent.id] {
+                if Agentenpruefung.arbeit(agenten.agent(agent.id) ?? agent) == .quellenBeobachten, agenten.wachergebnisse[agent.id] != nil {
+                    QuellenErgebnis(agentID: agent.id)
+                } else if let e = agenten.ergebnisse[agent.id] {
                     Text(e.text).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
                     QuellenListe(quellen: e.quellen)
                     if let plan = agenten.plaene[agent.id], !plan.isEmpty { PlanAnsicht(agentID: agent.id) }
@@ -232,7 +244,8 @@ private struct AgentDetail: View {
                 }
             }
         } header: {
-            Text(agenten.ergebnisse[agent.id].map { String(localized: "Letzte Antwort, \($0.zeit.formatted(.dateTime.weekday(.wide).hour().minute().locale(.tagwerk)))") }
+            Text((agenten.ergebnisse[agent.id]?.zeit ?? agenten.wachergebnisse[agent.id]?.zeit)
+                .map { String(localized: "Letzte Antwort, \($0.formatted(.dateTime.weekday(.wide).hour().minute().locale(.tagwerk)))") }
                  ?? String(localized: "Antwort"))
         }
     }

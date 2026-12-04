@@ -17,6 +17,12 @@ extension SelfTest {
         ClaudeModell.testOrt = TestDaten.scheinClaude(angemeldet: false)
         await claude.pruefen()
         check("S-087 Claude Code ohne Anmeldung wird erkannt", claude.stand == .nichtAngemeldet, "\(claude.stand)")
+        // „Bei Claude anmelden …“: im Prüflauf nur das Skript, kein Terminal.
+        let anmeldeSkript = claude.anmelden()
+        let anmeldeText = anmeldeSkript.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+        check("Anmelden: der Knopf legt ein Skript an, das Claude Code mit dem Abo anmeldet",
+              anmeldeSkript?.pathExtension == "command" && anmeldeText.contains("auth login --claudeai")
+                  && anmeldeText.contains(ClaudeModell.testOrt ?? "-"), anmeldeText)
         // Angemeldet über das Abo.
         ClaudeModell.testOrt = TestDaten.scheinClaude()
         await claude.pruefen()

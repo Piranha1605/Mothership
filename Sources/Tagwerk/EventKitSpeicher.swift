@@ -101,6 +101,18 @@ final class EventKitSpeicher: KalenderSpeicher {
             .map { KalenderInfo(id: $0.calendarIdentifier, titel: $0.title, farbe: Self.farbe($0.color)) }
     }
 
+    /// Neue Liste in derselben Quelle (iCloud oder „Auf meinem Mac“) wie die Standardliste der Erinnerungen.
+    func listeAnlegen(_ name: String) throws -> KalenderInfo {
+        try pruefe(.erinnerungen)
+        if let da = erinnerungsListen().first(where: { $0.titel == name }) { return da }
+        guard let quelle = store.defaultCalendarForNewReminders()?.source else { throw SpeicherFehler.nichtAenderbar }
+        let liste = EKCalendar(for: .reminder, eventStore: store)
+        liste.title = name
+        liste.source = quelle
+        try store.saveCalendar(liste, commit: true)
+        return KalenderInfo(id: liste.calendarIdentifier, titel: liste.title, farbe: Self.farbe(liste.color))
+    }
+
     func loeschen(_ aufgabe: Aufgabe) throws {
         try pruefe(.erinnerungen)
         guard let reminder = store.calendarItem(withIdentifier: aufgabe.id) as? EKReminder else {

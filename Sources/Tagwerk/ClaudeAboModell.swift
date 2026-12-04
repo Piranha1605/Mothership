@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import Synchronization
 import TagwerkKit
 
 /// S-087: Claude über das Abo der Person. Mothership sucht Claude Code auf diesem Mac, prüft die Anmeldung und ruft es
@@ -53,6 +54,23 @@ final class ClaudeModell {
         return stand == .bereit ? ort : nil
     }
 
+    /// „Bei Claude anmelden …“: öffnet das Terminal mit der Anmeldung von Claude Code (`ClaudeAbo.anmeldeSkript`), damit
+    /// die Person nichts eintippen muss. Im Prüflauf entsteht nur das Skript (kein Terminal); sein Pfad kommt zurück.
+    @discardableResult
+    func anmelden() -> URL? {
+        guard let ort else { return nil }
+        let ordner = FileManager.default.temporaryDirectory.appendingPathComponent("Mothership-Anmeldung", isDirectory: true)
+        try? FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        let skript = ordner.appendingPathComponent("Bei Claude anmelden.command")
+        try? FileManager.default.removeItem(at: skript)
+        guard FileManager.default.createFile(atPath: skript.path, contents: Data(ClaudeAbo.anmeldeSkript(ort: ort).utf8),
+                                             attributes: [.posixPermissions: 0o700]) else { return nil }
+        guard !Store.isOverridden,
+              let terminal = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.Terminal") else { return skript }
+        NSWorkspace.shared.open([skript], withApplicationAt: terminal, configuration: NSWorkspace.OpenConfiguration())
+        return skript
+    }
+
     /// Im Prüflauf: wieder wie nach dem Start (nichts gesucht).
     func zuruecksetzen() {
         stand = .unbekannt
@@ -64,50 +82,107 @@ final class ClaudeModell {
         switch stand {
         case .unbekannt, .sucht: String(localized: "Mothership sucht Claude Code auf diesem Mac …")
         case .fehlt: String(localized: "Claude Code ist auf diesem Mac nicht installiert. Installiere es von claude.com/code und melde dich mit deinem Abo an. Alles andere geht ohne Claude.")
-        case .nichtAngemeldet: String(localized: "Claude Code ist installiert, aber nicht angemeldet. Öffne das Terminal, gib „claude“ ein und melde dich mit deinem Abo an.")
+        case .nichtAngemeldet: String(localized: "Claude Code ist installiert, aber nicht angemeldet. Klick auf „Bei Claude anmelden …“ und melde dich im Terminal mit deinem Abo an.")
         case .ohneAbo: String(localized: "Claude Code ist nicht mit einem Claude-Abo angemeldet. Mothership nutzt nur das Abo, nie einen API-Schlüssel.")
         case .bereit: String(localized: "Claude Code ist da und mit deinem Abo angemeldet.")
         }
     }
 }
 
-/// Startet Claude Code und liest seine Ausgabe. Ein leerer Arbeitsordner je Lauf, der danach wieder geht.
+/// Startet Claude Code und liest seine Ausgabe. Ein leerer Arbeitsordner je Lauf, der danach wieder geht, oder ein
+/// gegebener (die Projektkopie), der bleibt; auf Wunsch in der Sperre des Betriebssystems (`Claudesperre`).
 nonisolated enum ClaudeLauf {
     /// Ein laufendes Claude Code; beendet, wenn niemand mehr zuhört, die Zeit um ist oder Claude ausgeschaltet wird.
     private final class Prozess: @unchecked Sendable {
         let prozess = Process()
         let ordner: URL
+        /// Der Arbeitsordner ist eigens für diesen Lauf angelegt und geht danach wieder.
+        let eigenerOrdner: Bool
         /// Die Anweisungen in einer eigenen Datei neben dem Arbeitsordner (nur für die Person lesbar).
         let anweisungen: URL
+        /// In der Sperre: ein eigener Temp-Ordner nur für diesen Lauf (`TMPDIR`); der einzige Ort außer `~/.claude`, an dem
+        /// Claude Code schreiben darf. Geht nach dem Lauf.
+        let laufTmp: URL?
         private let schloss = NSLock()
         private var _grund: KIFehler?
+        private var _beendet = false
+        private var _warter: CheckedContinuation<Void, Never>?
         /// Warum Mothership den Lauf beendet hat (Zeit um, Claude aus); nil, solange es ihn nicht beendet hat.
         var grund: KIFehler? { schloss.withLock { _grund } }
 
-        init(ort: String, argumente: [String], anweisungen text: String?) throws {
+        /// `arbeitsordner`: wo Claude Code läuft; nil: ein leerer Ordner nur für diesen Lauf. `sperre`: ein Profil für
+        /// `/usr/bin/sandbox-exec`, in dem Claude Code dann läuft.
+        init(ort: String, argumente: [String], anweisungen text: String?, arbeitsordner: URL?, sperre: String?) throws {
             let kennung = UUID().uuidString
             let tmp = FileManager.default.temporaryDirectory
-            ordner = tmp.appendingPathComponent("Mothership-Claude-\(kennung)", isDirectory: true)
+            ordner = arbeitsordner ?? tmp.appendingPathComponent("Mothership-Claude-\(kennung)", isDirectory: true)
+            eigenerOrdner = arbeitsordner == nil
             anweisungen = tmp.appendingPathComponent("Mothership-Claude-\(kennung).txt")
-            try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
+            if eigenerOrdner { try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true) }
             var argumente = argumente
             if let text {
                 guard FileManager.default.createFile(atPath: anweisungen.path, contents: Data(text.utf8),
                                                      attributes: [.posixPermissions: 0o600]) else { throw KIFehler.claudeAntwortetNicht }
                 argumente += ClaudeAbo.anweisungen(datei: anweisungen.path)
             }
-            prozess.executableURL = URL(fileURLWithPath: ort)
-            prozess.arguments = argumente
-            prozess.environment = ClaudeAbo.umgebung(ProcessInfo.processInfo.environment, ort: ort)
+            var umgebung = ClaudeAbo.umgebung(ProcessInfo.processInfo.environment, ort: ort)
+            if let sperre {
+                let eigenerTmp = tmp.appendingPathComponent("Mothership-Claude-\(kennung)-tmp", isDirectory: true)
+                try FileManager.default.createDirectory(at: eigenerTmp, withIntermediateDirectories: true,
+                                                        attributes: [.posixPermissions: 0o700])
+                laufTmp = eigenerTmp
+                // Die Sperre prüft echte Pfade (/var → /private/var).
+                let echt = Claudesperre.echterPfad(eigenerTmp.path)
+                umgebung["TMPDIR"] = echt + "/"
+                prozess.executableURL = URL(fileURLWithPath: "/usr/bin/sandbox-exec")
+                prozess.arguments = ["-D", "\(Claudesperre.tmpParameter)=\(echt)", "-p", sperre, ort] + argumente
+            } else {
+                laufTmp = nil
+                prozess.executableURL = URL(fileURLWithPath: ort)
+                prozess.arguments = argumente
+            }
+            prozess.environment = umgebung
             prozess.currentDirectoryURL = ordner
-            prozess.standardError = FileHandle.nullDevice
+            prozess.standardError = ClaudeLauf.fehlerAusgabe() ?? FileHandle.nullDevice
+            prozess.terminationHandler = { [weak self] _ in self?.endeMelden() }
+        }
+        /// Wartet, bis der Prozess beendet ist. Nicht `waitUntilExit`: das wartet auf einem Faden des Swift-Pools
+        /// manchmal ewig, wenn der Prozess sehr schnell endet (im Selbsttest `quellen` mit `nc -z` nachgestellt).
+        func endeAbwarten() async {
+            await withCheckedContinuation { (warter: CheckedContinuation<Void, Never>) in
+                let schon = schloss.withLock { () -> Bool in
+                    if _beendet { return true }
+                    _warter = warter
+                    return false
+                }
+                if schon { warter.resume() }
+            }
+        }
+        private func endeMelden() {
+            let warter = schloss.withLock { () -> CheckedContinuation<Void, Never>? in
+                _beendet = true
+                defer { _warter = nil }
+                return _warter
+            }
+            warter?.resume()
         }
         func beenden(_ grund: KIFehler? = nil) {
             schloss.withLock { if _grund == nil { _grund = grund } }
             if prozess.isRunning { prozess.terminate() }
-            try? FileManager.default.removeItem(at: ordner)
+            if eigenerOrdner { try? FileManager.default.removeItem(at: ordner) }
+            if let laufTmp { try? FileManager.default.removeItem(at: laufTmp) }
             try? FileManager.default.removeItem(at: anweisungen)
         }
+    }
+
+    /// Nur der Selbsttest setzt das: dann hängt jeder Lauf stderr von Claude Code an diese Datei an (das Schein-Claude
+    /// meldet dort, welche Fragen es bekam; in der Sperre darf es ja nirgends sonst schreiben). Sonst geht stderr verloren.
+    static let fehlerProtokoll = Mutex<URL?>(nil)
+
+    private static func fehlerAusgabe() -> FileHandle? {
+        guard let datei = fehlerProtokoll.withLock({ $0 }) else { return nil }
+        let fd = open(datei.path, O_WRONLY | O_APPEND | O_CREAT, 0o600)
+        return fd >= 0 ? FileHandle(fileDescriptor: fd, closeOnDealloc: true) : nil
     }
 
     /// Die laufenden Claude Code, damit Ausschalten sie beenden kann.
@@ -127,11 +202,16 @@ nonisolated enum ClaudeLauf {
 
     /// Die Ausgabe Zeile für Zeile; `eingabe` geht über stdin hinein, `anweisungen` über eine Datei. Endet Claude Code
     /// mit einem Fehler, läuft die Zeit ab oder wird Claude ausgeschaltet, endet der Strom mit einem Fehler.
+    /// `arbeitsordner`: wo Claude Code läuft (wird weder angelegt noch gelöscht); ohne: ein leerer Ordner nur für diesen
+    /// Lauf. `sperre`: Profil aus `Claudesperre.profil`, der Prozess startet dann als `/usr/bin/sandbox-exec -p <sperre> <ort> …`.
     static func zeilen(ort: String, argumente: [String], eingabe: String, anweisungen: String? = nil,
-                       zeit: Duration = .seconds(300)) -> AsyncThrowingStream<String, Error> {
+                       zeit: Duration = .seconds(300), arbeitsordner: URL? = nil,
+                       sperre: String? = nil) -> AsyncThrowingStream<String, Error> {
         AsyncThrowingStream { fortsetzung in
             let lauf: Prozess
-            do { lauf = try Prozess(ort: ort, argumente: argumente, anweisungen: anweisungen) } catch {
+            do {
+                lauf = try Prozess(ort: ort, argumente: argumente, anweisungen: anweisungen, arbeitsordner: arbeitsordner, sperre: sperre)
+            } catch {
                 return fortsetzung.finish(throwing: KIFehler.claudeAntwortetNicht)
             }
             let aus = Pipe(), ein = Pipe()
@@ -147,14 +227,15 @@ nonisolated enum ClaudeLauf {
                     try lauf.prozess.run()
                     // Abgebrochen zwischen Prüfen und Start: gleich wieder beenden.
                     if Task.isCancelled { lauf.beenden(); throw CancellationError() }
-                    try? ein.fileHandleForWriting.write(contentsOf: Data(eingabe.utf8))
-                    try? ein.fileHandleForWriting.close()
+                    // Die Wache läuft schon beim Schreiben: liest Claude Code die Frage nie, hält sonst das Schreiben ewig an.
                     let wache = Task.detached { try? await Task.sleep(for: zeit); if !Task.isCancelled { lauf.beenden(.claudeAntwortetNicht) } }
                     defer { wache.cancel() }
+                    try? ein.fileHandleForWriting.write(contentsOf: Data(eingabe.utf8))
+                    try? ein.fileHandleForWriting.close()
                     for try await zeile in aus.fileHandleForReading.bytes.lines {
                         fortsetzung.yield(zeile)
                     }
-                    lauf.prozess.waitUntilExit()
+                    await lauf.endeAbwarten()
                     try Task.checkCancellation()
                     if let grund = lauf.grund { throw grund }
                     if lauf.prozess.terminationStatus != 0 { throw KIFehler.claudeAntwortetNicht }
@@ -345,6 +426,10 @@ struct ClaudeAboSettings: View {
                 }
                 .font(.callout)
                 Spacer()
+                if claude.stand == .nichtAngemeldet {
+                    Button("Bei Claude anmelden …") { claude.anmelden() }
+                        .help("Öffnet das Terminal mit der Anmeldung von Claude Code; du musst nichts eintippen.")
+                }
                 Button("Erneut prüfen") { Task { await claude.pruefen() } }
                     .disabled(claude.stand == .sucht)
             }
@@ -355,6 +440,10 @@ struct ClaudeAboSettings: View {
                 .foregroundStyle(.secondary)
         }
         .task { if claude.stand == .unbekannt { await claude.pruefen() } }
+        // Zurück aus dem Terminal: nach der Anmeldung gleich wieder nachsehen.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            if claude.stand == .nichtAngemeldet { Task { await claude.pruefen() } }
+        }
         .sheet(isPresented: Binding(get: { claude.zustimmungOffen }, set: { claude.zustimmungOffen = $0 })) {
             ClaudeZustimmung()
         }

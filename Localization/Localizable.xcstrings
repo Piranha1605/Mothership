@@ -152,6 +152,16 @@
         }
       }
     },
+    "%@ (noch nicht angelegt)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (not created yet)"
+          }
+        }
+      }
+    },
     "%@ (überfällig)" : {
       "localizations" : {
         "en" : {
@@ -624,6 +634,22 @@
         }
       }
     },
+    "%@, %@, Vermutung" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@, Vermutung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, guess"
+          }
+        }
+      }
+    },
     "%@, %@–%@ Uhr" : {
       "localizations" : {
         "de" : {
@@ -978,6 +1004,22 @@
         }
       }
     },
+    "%lld Aufgaben in „%@“ angelegt. ⌘Z nimmt sie zurück." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Aufgaben in „%2$@“ angelegt. ⌘Z nimmt sie zurück."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld tasks added to “%2$@”. ⌘Z takes them back."
+          }
+        }
+      }
+    },
     "%lld Datei verschoben. ⌘Z legt sie zurück." : {
       "localizations" : {
         "en" : {
@@ -1144,6 +1186,126 @@
         }
       }
     },
+    "%lld Neuigkeiten ohne Bezug" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Neuigkeit ohne Bezug"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Neuigkeiten ohne Bezug"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld news item unrelated"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld news items unrelated"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Neuigkeiten prüft der nächste Lauf" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Neuigkeit prüft der nächste Lauf"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Neuigkeiten prüft der nächste Lauf"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "the next run checks %lld news item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "the next run checks %lld news items"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Neuigkeiten, nicht gegen %@ geprüft" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld Neuigkeit, nicht gegen %2$@ geprüft"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld Neuigkeiten, nicht gegen %2$@ geprüft"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld news item, not checked against %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld news items, not checked against %2$@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld Notiz" : {
       "localizations" : {
         "en" : {
@@ -1230,6 +1392,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld percent loaded"
+          }
+        }
+      }
+    },
+    "%lld Punkte abgelehnt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld items rejected"
+          }
+        }
+      }
+    },
+    "%lld Punkte betreffen %@" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld Punkt betrifft %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld Punkte betreffen %2$@"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld item affects %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld items affect %2$@"
+                }
+              }
+            }
           }
         }
       }
@@ -1424,6 +1636,46 @@
         }
       }
     },
+    "%lld offene Punkte aus früheren Läufen" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld offener Punkt aus einem früheren Lauf"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld offene Punkte aus früheren Läufen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld open item from an earlier run"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld open items from earlier runs"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld von %lld Aufgaben angelegt. Die übrigen ließen sich nicht sichern; versuch es noch einmal." : {
       "localizations" : {
         "de" : {
@@ -1436,6 +1688,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld of %2$lld tasks created. The others couldn’t be saved; please try again."
+          }
+        }
+      }
+    },
+    "%lld von %lld Aufgaben angelegt; die übrigen ließen sich nicht sichern und bleiben zum Freigeben stehen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld von %2$lld Aufgaben angelegt; die übrigen ließen sich nicht sichern und bleiben zum Freigeben stehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld tasks added; the others could not be saved and stay here to approve."
           }
         }
       }
@@ -1641,6 +1909,16 @@
         }
       }
     },
+    "1 Aufgabe in „%@“ angelegt. ⌘Z nimmt sie zurück." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 task added to “%@”. ⌘Z takes it back."
+          }
+        }
+      }
+    },
     "1 Datei" : {
       "localizations" : {
         "en" : {
@@ -1717,6 +1995,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 note added"
+          }
+        }
+      }
+    },
+    "1 Punkt abgelehnt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 item rejected"
           }
         }
       }
@@ -1897,6 +2185,16 @@
         }
       }
     },
+    "Ablehnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reject"
+          }
+        }
+      }
+    },
     "Absender" : {
       "localizations" : {
         "en" : {
@@ -1933,6 +2231,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The address and password are removed from Mothership and the Keychain. Your emails stay where they are."
+          }
+        }
+      }
+    },
+    "Agent ist nicht eingerichtet. Trag beim Agenten die Quellen und das Projekt ein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agent is not set up. Enter the sources and the project at the agent."
           }
         }
       }
@@ -2854,6 +3162,16 @@
         }
       }
     },
+    "Anlegen und freigeben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create and Approve"
+          }
+        }
+      }
+    },
     "Anmeldung nötig" : {
       "localizations" : {
         "en" : {
@@ -3471,6 +3789,16 @@
         }
       }
     },
+    "Aufgabe gelesen: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Task read: %@"
+          }
+        }
+      }
+    },
     "Aufgabe löschen" : {
       "localizations" : {
         "en" : {
@@ -3567,6 +3895,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mothership searches tasks only once it’s allowed to read your Reminders."
+          }
+        }
+      }
+    },
+    "Aufgabenliste" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Task list"
           }
         }
       }
@@ -4013,6 +4351,16 @@
         }
       }
     },
+    "Bei Claude anmelden …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign In to Claude …"
+          }
+        }
+      }
+    },
     "Beide behalten" : {
       "localizations" : {
         "en" : {
@@ -4299,12 +4647,42 @@
         }
       }
     },
+    "Blendet die angehakten Punkte aus; sie kommen nicht wieder. ⌘Z holt sie zurück" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hides the checked items; they will not come back. ⌘Z brings them back"
+          }
+        }
+      }
+    },
     "Blindkopie:" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bcc:"
+          }
+        }
+      }
+    },
+    "Bricht jetzt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breaks now"
+          }
+        }
+      }
+    },
+    "Bricht mit nächster Version" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breaks with next version"
           }
         }
       }
@@ -4449,12 +4827,33 @@
         }
       }
     },
+    "Claude Code ist installiert, aber nicht angemeldet. Klick auf „Bei Claude anmelden …“ und melde dich im Terminal mit deinem Abo an." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code is installed but not signed in. Click “Sign In to Claude …” and sign in with your subscription in Terminal."
+          }
+        }
+      }
+    },
     "Claude Code ist installiert, aber nicht angemeldet. Öffne das Terminal, gib „claude“ ein und melde dich mit deinem Abo an." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude Code is installed but not signed in. Open Terminal, type “claude” and sign in with your subscription."
+          }
+        }
+      }
+    },
+    "Claude Code ist nicht angemeldet oder antwortet nicht; Claude hat nichts geprüft. Unter Einstellungen > KI kannst du dich anmelden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code is not signed in or does not answer; Claude checked nothing. You can sign in under Settings > AI."
           }
         }
       }
@@ -4465,6 +4864,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude Code isn't signed in with a Claude subscription. Mothership only uses the subscription, never an API key."
+          }
+        }
+      }
+    },
+    "Claude Code liegt so, dass die Sperre den ganzen Ordner „%@“ freigeben müsste. Installiere Claude Code von claude.com/code (Ort ~/.local/bin/claude)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code is installed so that the lock would have to open the whole folder “%@”. Install Claude Code from claude.com/code (location ~/.local/bin/claude)."
           }
         }
       }
@@ -4510,6 +4919,36 @@
         }
       }
     },
+    "Claude hat in der Sperre nicht geantwortet. Claude Code startet hier über ein Skript; die Sperre sieht nicht, wohin es springt. Installiere Claude Code von claude.com/code (Ort ~/.local/bin/claude)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude didn't answer inside the sandbox. Claude Code starts through a script here; the sandbox can't see where it jumps to. Install Claude Code from claude.com/code (location ~/.local/bin/claude)."
+          }
+        }
+      }
+    },
+    "Claude hat keine Datei mit einer Zeile genannt, die es im Projekt gibt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude named no file with a line that exists in the project"
+          }
+        }
+      }
+    },
+    "Claude hat keine Stelle im Projekt genannt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude named no place in the project."
+          }
+        }
+      }
+    },
     "Claude ist ausgeschaltet. Du kannst es unter Einstellungen > KI einschalten oder ein anderes Modell wählen." : {
       "localizations" : {
         "en" : {
@@ -4546,6 +4985,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turn on Claude with your subscription?"
+          }
+        }
+      }
+    },
+    "Claude über dein Abo ist aus: Der Agent liefert nur die Liste der Neuigkeiten, ohne Prüfung gegen dein Projekt. Einschalten kannst du es unter Einstellungen > KI." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude with your subscription is off: the agent only lists the news, without checking them against your project. You can turn it on in Settings > AI."
+          }
+        }
+      }
+    },
+    "Claude: Anmeldung auffrischen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude: Refresh sign-in"
           }
         }
       }
@@ -4596,6 +5055,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude: agent run"
+          }
+        }
+      }
+    },
+    "Claude: Quellen prüfen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude: check sources"
+          }
+        }
+      }
+    },
+    "Claude: Quellen vorauswählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude: preselect sources"
           }
         }
       }
@@ -4706,6 +5185,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allow Mothership to go online for the weather?"
+          }
+        }
+      }
+    },
+    "Darf Mothership für den Agenten „Quellen beobachten“ Neuigkeiten von GitHub holen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Mothership to fetch news from GitHub for the “Watch sources” agent?"
           }
         }
       }
@@ -5215,6 +5704,16 @@
         }
       }
     },
+    "Dateien von %@#%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files of %1$@#%2$lld"
+          }
+        }
+      }
+    },
     "Dateien von %@/%@" : {
       "localizations" : {
         "de" : {
@@ -5534,6 +6033,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thinking"
+          }
+        }
+      }
+    },
+    "Der Agent holt nur Neuigkeiten von GitHub und eine Kopie deines Projekts; Claude liest nur in dieser Kopie. Er ändert nichts und legt Aufgaben erst an, wenn du Punkte freigibst." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The agent only fetches news from GitHub and a copy of your project; Claude reads only in this copy. It changes nothing and adds tasks only when you approve items."
           }
         }
       }
@@ -6020,6 +6529,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The answer couldn’t be saved as a page."
+          }
+        }
+      }
+    },
+    "Die Antwort von Claude war nicht lesbar; nichts davon wurde übernommen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude's answer wasn't readable; nothing from it was taken over."
           }
         }
       }
@@ -6530,12 +7049,62 @@
         }
       }
     },
+    "Die Kopie von „%@“ ließ sich nicht holen (GitHub nicht erreichbar oder das Archiv größer als 200 MB); Claude hat nichts geprüft." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't get the copy of “%@” (GitHub unreachable or the archive larger than 200 MB); Claude checked nothing."
+          }
+        }
+      }
+    },
     "Die Links in %lld Seiten ziehen mit." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The links in %lld pages follow along."
+          }
+        }
+      }
+    },
+    "Die Liste gibt es nicht mehr; nichts angelegt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The list no longer exists; nothing was added."
+          }
+        }
+      }
+    },
+    "Die Liste „%@“ gibt es in deinen Erinnerungen noch nicht. Beim Freigeben fragt Mothership, ob sie angelegt werden soll." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The list “%@” does not exist in your Reminders yet. When you approve, Mothership asks whether to create it."
+          }
+        }
+      }
+    },
+    "Die Liste „%@“ gibt es in deinen Erinnerungen noch nicht. Mothership legt sie an und trägt die freigegebenen Punkte dort ein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The list “%@” does not exist in your Reminders yet. Mothership creates it and adds the approved items there."
+          }
+        }
+      }
+    },
+    "Die Liste „%@“ ließ sich nicht anlegen. Prüf, ob Mothership deine Erinnerungen ändern darf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The list “%@” could not be created. Check whether Mothership may change your Reminders."
           }
         }
       }
@@ -6916,6 +7485,16 @@
         }
       }
     },
+    "Die Vorauswahl von Claude war nicht lesbar; geprüft wurden die Releases und die %lld neuesten Pull Requests." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude's preselection wasn't readable; the releases and the %lld newest pull requests were checked."
+          }
+        }
+      }
+    },
     "Die Wikipedia hat nicht geantwortet. Versuch es noch einmal." : {
       "localizations" : {
         "en" : {
@@ -7076,6 +7655,26 @@
         }
       }
     },
+    "Diese Neuigkeiten hat Claude noch nicht gegen dein Projekt geprüft (höchstens 10 Pull Requests je Lauf, oder Claude ging nicht). Der nächste Lauf bietet sie wieder an." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude hasn't checked these news items against your project yet (at most 10 pull requests per run, or Claude didn't work). The next run offers them again."
+          }
+        }
+      }
+    },
+    "Diese Neuigkeiten sahen aus, als enthielten sie einen Schlüssel; Mothership hat sie nicht an Claude geschickt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These news items looked as if they contained a key; Mothership did not send them to Claude."
+          }
+        }
+      }
+    },
     "Diese Notiz hat keine Punkte zum Abhaken und keine Listenpunkte." : {
       "localizations" : {
         "en" : {
@@ -7092,6 +7691,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This note is empty."
+          }
+        }
+      }
+    },
+    "Diese Quelle beobachten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch this source"
           }
         }
       }
@@ -7868,6 +8477,16 @@
         }
       }
     },
+    "Eigenes Projekt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Project"
+          }
+        }
+      }
+    },
     "Ein Agent erledigt einen Auftrag in Worten mit der KI, von Hand oder zu einer Zeit. Er sieht nur, was du ihm erlaubst." : {
       "localizations" : {
         "en" : {
@@ -8047,6 +8666,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A wiki has a folder “wiki” and a file “AGENTS.md” or “index.md”. Mothership created nothing."
+          }
+        }
+      }
+    },
+    "Ein öffentliches Repo auf GitHub. Mothership holt davon eine Kopie (nur Textdateien), und Claude liest nur darin. Der Schwerpunkt sagt Claude, worauf es ankommt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A public repo on GitHub. Mothership fetches a copy of it (text files only), and Claude reads only there. The focus tells Claude what matters."
           }
         }
       }
@@ -8601,6 +9230,16 @@
         }
       }
     },
+    "Erlaube „GitHub“ in den Einstellungen unter Internet; vorher holt der Agent keine Neuigkeiten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow “GitHub” in Settings under Internet; until then the agent fetches no news."
+          }
+        }
+      }
+    },
     "Erlaube „Recherche“ in den Einstellungen unter Internet; vorher sucht der Agent nicht." : {
       "localizations" : {
         "en" : {
@@ -8892,6 +9531,16 @@
         }
       }
     },
+    "Fertig. Du kannst dieses Fenster schließen und in Mothership auf „Erneut prüfen“ klicken." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done. You can close this window and click “Check Again” in Mothership."
+          }
+        }
+      }
+    },
     "Festplatte" : {
       "localizations" : {
         "en" : {
@@ -9098,6 +9747,26 @@
         }
       }
     },
+    "Freigegebene Punkte werden Aufgaben in dieser Liste. Claude Code liest sie über den Connector." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approved items become tasks in this list. Claude Code reads them through the connector."
+          }
+        }
+      }
+    },
+    "Fundstellen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Places"
+          }
+        }
+      }
+    },
     "Für Deutsch fehlt noch das Sprachpaket von Apple. Lade es einmal (dafür braucht es kurz Internet), danach geht Sprechen ohne Internet." : {
       "localizations" : {
         "en" : {
@@ -9124,6 +9793,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No model is chosen for the chat. Choose one in Settings under AI."
+          }
+        }
+      }
+    },
+    "Für die Kopie von „%@“ war keine Anfrage an GitHub mehr frei." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No request to GitHub was left for the copy of “%@”."
           }
         }
       }
@@ -9375,6 +10054,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Only your search words and the model’s name are sent, to ollama.com and huggingface.co; Hugging Face sends the files from its servers (hf.co). Ollama on this Mac downloads its models itself."
+          }
+        }
+      }
+    },
+    "Gesendet werden nur die Namen der beobachteten Projekte, an api.github.com und codeload.github.com. Ohne Anmeldung, ohne Weiterleitung." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the names of the watched projects are sent, to api.github.com and codeload.github.com. No sign-in, no redirects."
           }
         }
       }
@@ -9659,6 +10348,16 @@
         }
       }
     },
+    "GitHub: höchstens %lld Anfragen je Lauf. Was fehlt, holt der nächste Lauf." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub: at most %lld requests per run. The next run fetches what's missing."
+          }
+        }
+      }
+    },
     "Gliederung" : {
       "localizations" : {
         "en" : {
@@ -9919,6 +10618,16 @@
         }
       }
     },
+    "Hinweis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note"
+          }
+        }
+      }
+    },
     "Hinzufügen" : {
       "localizations" : {
         "en" : {
@@ -9935,6 +10644,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Upscaler"
+          }
+        }
+      }
+    },
+    "Hol die Neuigkeiten der Quellen und prüf, was mein Projekt betrifft." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fetch the news from the sources and check what affects my project."
+          }
+        }
+      }
+    },
+    "Holt Neuigkeiten aus Repos auf GitHub und lässt Claude prüfen, was dein Projekt betrifft; Aufgaben entstehen erst, wenn du freigibst" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fetches news from repos on GitHub and lets Claude check what affects your project; tasks are added only when you approve"
           }
         }
       }
@@ -10607,6 +11336,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Internet"
+          }
+        }
+      }
+    },
+    "Internet-Einstellungen…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet Settings…"
           }
         }
       }
@@ -11504,6 +12243,16 @@
         }
       }
     },
+    "Keine gewählt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None chosen"
+          }
+        }
+      }
+    },
     "Keine neuen E-Mails." : {
       "localizations" : {
         "en" : {
@@ -11540,6 +12289,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No open tasks"
+          }
+        }
+      }
+    },
+    "Keine offenen Punkte für %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No open items for %@"
           }
         }
       }
@@ -12010,6 +12769,16 @@
         }
       }
     },
+    "Legt je angehaktem Punkt eine Aufgabe an; ⌘Z nimmt sie zurück" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds a task for each checked item; ⌘Z takes them back"
+          }
+        }
+      }
+    },
     "Lesezeichen" : {
       "localizations" : {
         "en" : {
@@ -12110,6 +12879,16 @@
         }
       }
     },
+    "Liste „%@“ anlegen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create list “%@”?"
+          }
+        }
+      }
+    },
     "Lädt" : {
       "localizations" : {
         "en" : {
@@ -12136,6 +12915,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Lösung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solution"
           }
         }
       }
@@ -12260,6 +13049,22 @@
         }
       }
     },
+    "Mehr als %lld Pull Requests kamen in Frage; %lld davon prüft der nächste Lauf." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mehr als %1$lld Pull Requests kamen in Frage; %2$lld davon prüft der nächste Lauf."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More than %1$lld pull requests were relevant; the next run checks %2$lld of them."
+          }
+        }
+      }
+    },
     "Mehrere Objekte" : {
       "localizations" : {
         "en" : {
@@ -12276,6 +13081,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep Mine"
+          }
+        }
+      }
+    },
+    "Melde dich mit deinem Claude-Abo an. Der Browser öffnet sich dafür." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with your Claude subscription. Your browser opens for this."
           }
         }
       }
@@ -12920,6 +13735,16 @@
         }
       }
     },
+    "Mothership legt die Liste in deinen Erinnerungen an." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mothership creates the list in your Reminders."
+          }
+        }
+      }
+    },
     "Mothership liest nur: Es markiert keine Mail als gelesen, verschiebt, löscht und schickt nichts. Den Text der Mails liest nur die KI auf diesem Mac; das Passwort liegt im Schlüsselbund." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -13267,6 +14092,16 @@
         }
       }
     },
+    "Neben den Releases auch die gemischten Pull Requests holen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fetch merged pull requests as well as releases"
+          }
+        }
+      }
+    },
     "Netz, Erlaubnis, Protokoll, Datenschutz" : {
       "localizations" : {
         "en" : {
@@ -13423,6 +14258,26 @@
         }
       }
     },
+    "Neue Liste" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New List"
+          }
+        }
+      }
+    },
+    "Neue Liste …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New List…"
+          }
+        }
+      }
+    },
     "Neue Modelle für Ollama und LM Studio laden (⌥⌘7)" : {
       "localizations" : {
         "en" : {
@@ -13459,6 +14314,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New Note (⌥⌘N)"
+          }
+        }
+      }
+    },
+    "Neue Quelle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New source"
           }
         }
       }
@@ -13650,6 +14515,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New Tag…"
+          }
+        }
+      }
+    },
+    "Neuigkeiten (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "News (%lld)"
+          }
+        }
+      }
+    },
+    "Nicht an Claude geschickt (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sent to Claude (%lld)"
           }
         }
       }
@@ -14031,6 +14916,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hasn’t run yet."
+          }
+        }
+      }
+    },
+    "Noch nicht geprüft (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not checked yet (%lld)"
           }
         }
       }
@@ -14463,6 +15358,26 @@
         }
       }
     },
+    "Ohne Bezug (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not related (%lld)"
+          }
+        }
+      }
+    },
+    "Ohne Claude nur die Liste der Neuigkeiten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without Claude only the list of news"
+          }
+        }
+      }
+    },
     "Ohne Datum" : {
       "localizations" : {
         "en" : {
@@ -14740,6 +15655,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show Folder in Finder"
+          }
+        }
+      }
+    },
+    "Ordner im Projekt, leer: das ganze Projekt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder in the project, empty: the whole project"
           }
         }
       }
@@ -15352,6 +16277,56 @@
         }
       }
     },
+    "Pull Request %@#%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull request %1$@#%2$lld"
+          }
+        }
+      }
+    },
+    "Pull Requests" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull requests"
+          }
+        }
+      }
+    },
+    "Pull Requests von %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull requests of %@"
+          }
+        }
+      }
+    },
+    "Punkte ablehnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reject Items"
+          }
+        }
+      }
+    },
+    "Punkte freigeben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approve Items"
+          }
+        }
+      }
+    },
     "Quelle" : {
       "localizations" : {
         "en" : {
@@ -15424,6 +16399,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sources"
+          }
+        }
+      }
+    },
+    "Quellen auf GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources on GitHub"
+          }
+        }
+      }
+    },
+    "Quellen beobachten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch sources"
           }
         }
       }
@@ -15538,6 +16533,16 @@
         }
       }
     },
+    "Releases von %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Releases of %@"
+          }
+        }
+      }
+    },
     "Return legt an: %@" : {
       "localizations" : {
         "en" : {
@@ -15584,6 +16589,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Role"
+          }
+        }
+      }
+    },
+    "Rückgängig ging nicht ganz: Einige Aufgaben ließen sich nicht löschen und bleiben." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo did not fully work: some tasks could not be deleted and stay."
           }
         }
       }
@@ -15760,6 +16775,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desktop"
+          }
+        }
+      }
+    },
+    "Schwerpunkt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focus"
           }
         }
       }
@@ -17242,6 +18267,16 @@
         }
       }
     },
+    "Text veraltet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text outdated"
+          }
+        }
+      }
+    },
     "Text von %@" : {
       "localizations" : {
         "en" : {
@@ -17444,6 +18479,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dead link"
+          }
+        }
+      }
+    },
+    "Trag dein Projekt als besitzer/name ein; vorher prüft Claude nichts." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter your project as owner/name; until then Claude checks nothing."
           }
         }
       }
@@ -17921,6 +18966,16 @@
         }
       }
     },
+    "Vermutung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guess"
+          }
+        }
+      }
+    },
     "Versand prüfen (SMTP, es wird nichts gesendet)" : {
       "localizations" : {
         "en" : {
@@ -18091,6 +19146,16 @@
         }
       }
     },
+    "Von jeder Quelle holt der Agent die Releases, auch Vorabversionen; mit „Pull Requests“ auch die gemischten Pull Requests." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From each source the agent fetches the releases, pre-releases included; with “Pull requests” also the merged pull requests."
+          }
+        }
+      }
+    },
     "Von selbst laufen" : {
       "localizations" : {
         "en" : {
@@ -18107,6 +19172,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quick Add from Anywhere"
+          }
+        }
+      }
+    },
+    "Von „%@“ kam nichts (GitHub nicht erreichbar, Grenze erreicht oder Repo nicht gefunden). Der nächste Lauf holt es nach." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing came from “%@” (GitHub unreachable, limit reached or repo not found). The next run catches up."
           }
         }
       }
@@ -19402,6 +20477,16 @@
         }
       }
     },
+    "Wähle beim Agenten eine Aufgabenliste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a task list for the agent."
+          }
+        }
+      }
+    },
     "Wähle den Ordner, in dem %@ seine Modelle ablegt." : {
       "localizations" : {
         "en" : {
@@ -19932,6 +21017,16 @@
         }
       }
     },
+    "Zu „%@#%lld“ fehlen die Einzelheiten; Claude prüft nur den Titel und den Text." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details for “%1$@#%2$lld” are missing; Claude checks only the title and the text."
+          }
+        }
+      }
+    },
     "Zu „%@“ springen" : {
       "localizations" : {
         "en" : {
@@ -20208,6 +21303,16 @@
         }
       }
     },
+    "besitzer/name" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "owner/name"
+          }
+        }
+      }
+    },
     "braucht etwa %lld GB Arbeitsspeicher" : {
       "localizations" : {
         "en" : {
@@ -20224,6 +21329,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "needs about %lld GB of memory, more than the limit"
+          }
+        }
+      }
+    },
+    "dein Projekt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "your project"
           }
         }
       }
@@ -20708,6 +21823,23 @@
         }
       }
     },
+    "quellen.freigeben" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Freigeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approve"
+          }
+        }
+      }
+    },
     "ruhig" : {
       "localizations" : {
         "en" : {
@@ -20908,6 +22040,16 @@
         }
       }
     },
+    "Öffnet das Terminal mit der Anmeldung von Claude Code; du musst nichts eintippen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens Terminal with the Claude Code sign-in; you don’t need to type anything."
+          }
+        }
+      }
+    },
     "Öffnet ein kleines Fenster für Termin oder Aufgabe, auch wenn ein anderes Programm vorne ist. Mothership bleibt dafür nach dem Schließen im Hintergrund offen." : {
       "localizations" : {
         "en" : {
@@ -21078,6 +22220,16 @@
         }
       }
     },
+    "„%@“ entfernen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove “%@”"
+          }
+        }
+      }
+    },
     "„%@“ enthält Zeichen, die %@ nicht kennt. Nimm sie heraus, dann lässt sich die Datei sichern." : {
       "localizations" : {
         "de" : {
@@ -21216,6 +22368,16 @@
         }
       }
     },
+    "„%@“ ist ausgepackt zu groß für eine Kopie (mehr als 1 GB oder mehr als 50 000 Dateien); Claude hat nichts geprüft." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is too large to copy when unpacked (more than 1 GB or more than 50,000 files); Claude checked nothing."
+          }
+        }
+      }
+    },
     "„%@“ ist ein Bild; dieses Modell liest keine Bilder." : {
       "localizations" : {
         "en" : {
@@ -21274,6 +22436,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%1$@” is downloaded and listed under %2$@."
+          }
+        }
+      }
+    },
+    "„%@“ ist kein Repo auf GitHub (besitzer/name)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is not a repo on GitHub (owner/name)."
+          }
+        }
+      }
+    },
+    "„%@“ ist kein Repo auf GitHub (besitzer/name). Gesichert wird erst ein gültiger Name." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is not a repo on GitHub (owner/name). Only a valid name is saved."
+          }
+        }
+      }
+    },
+    "„%@“ ist kein Repo auf GitHub (besitzer/name). Trag beim Agenten das Projekt ein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is not a repo on GitHub (owner/name). Enter the project at the agent."
+          }
+        }
+      }
+    },
+    "„%@“ ist kein Repo auf GitHub. Schreib es als besitzer/name, zum Beispiel home-assistant/core." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is not a repo on GitHub. Write it as owner/name, for example home-assistant/core."
           }
         }
       }
@@ -21558,6 +22760,16 @@
         }
       }
     },
+    "„%@“ nicht mehr beobachten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop watching “%@”"
+          }
+        }
+      }
+    },
     "„%@“ nicht mehr freigeben" : {
       "localizations" : {
         "en" : {
@@ -21696,6 +22908,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@”: %@"
+          }
+        }
+      }
+    },
+    "„%@“: nur die neuesten 200 Pull Requests geholt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”: fetched only the newest 200 pull requests."
           }
         }
       }

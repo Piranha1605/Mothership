@@ -21,6 +21,9 @@ public enum Zweck: String, CaseIterable, Sendable, Identifiable {
     /// S-087: Claude über das Abo der Person. Mothership ruft Claude Code auf diesem Mac auf; das schickt die Anfrage an
     /// Anthropic. Aus, bis die Person es unter Einstellungen > KI einschaltet (mit Zustimmung); jede Anfrage im Protokoll.
     case claude
+    /// Quellen beobachten: Neuigkeiten von GitHub (Releases, Commits, Archive) für den Agenten „Quellen beobachten“;
+    /// nur `api.github.com` und `codeload.github.com`, nur über https, ohne Weiterleitung.
+    case github
 
     public var id: String { rawValue }
 
@@ -32,6 +35,7 @@ public enum Zweck: String, CaseIterable, Sendable, Identifiable {
         case .claudeCode, .mail, .artikel: []
         case .modelleLaden: ["ollama.com", "registry.ollama.ai", "huggingface.co"]
         case .claude: [ClaudeAbo.ziel]
+        case .github: ["api.github.com", "codeload.github.com"]
         }
     }
 
@@ -119,6 +123,9 @@ public protocol Transport: Sendable {
     /// Wie `laden`, folgt aber keiner Weiterleitung (eine Weiterleitung ist ein Fehler). Für Bilder in Mails:
     /// sonst ginge die Anfrage an einen Rechner, den niemand geprüft hat.
     func ladenOhneWeiterleitung(_ url: URL) async throws -> Data
+    /// Wie `ladenOhneWeiterleitung(_:)` mit eigener Grenze: bricht ab, sobald mehr als `hoechstens` Bytes kommen
+    /// (Archive für die Projektkopie sind größer als Bilder in Mails).
+    func ladenOhneWeiterleitung(_ url: URL, hoechstens: Int) async throws -> Data
     /// S-086: folgt einer Weiterleitung nur, wenn `weiter` das neue Ziel erlaubt (sonst Fehler).
     func laden(_ url: URL, weiter: @escaping @Sendable (URL) -> Bool) async throws -> Data
 }
@@ -126,6 +133,8 @@ public protocol Transport: Sendable {
 extension Transport {
     /// Ersatz-Netze in Prüfungen leiten nicht weiter.
     public func ladenOhneWeiterleitung(_ url: URL) async throws -> Data { try await laden(url) }
+    /// Ersatz-Netze prüfen die Grenze nicht selbst.
+    public func ladenOhneWeiterleitung(_ url: URL, hoechstens: Int) async throws -> Data { try await ladenOhneWeiterleitung(url) }
     /// Ohne eigene Prüfung der Weiterleitungen holt ein Netz keinen Artikel (lieber nichts als an ungeprüfte Rechner).
     public func laden(_ url: URL, weiter: @escaping @Sendable (URL) -> Bool) async throws -> Data { throw URLError(.unsupportedURL) }
 }
@@ -195,7 +204,7 @@ public final class Internetpforte {
         do {
             let daten: Data
             switch zweck {
-            case .mail: daten = try await transport.ladenOhneWeiterleitung(url)
+            case .mail, .github: daten = try await transport.ladenOhneWeiterleitung(url, hoechstens: Self.grenze(zweck, url))
             case .artikel:
                 // Jede Weiterleitung, der das Netz folgt, steht danach im Protokoll (der Rechner bekam ja eine Anfrage).
                 let wege = Weiterleitungen()
@@ -220,6 +229,12 @@ public final class Internetpforte {
             ausgang(id, art)
             throw fehler
         }
+    }
+
+    /// Höchstens so viele Bytes holt eine Anfrage ohne Weiterleitung: 10 MB (Bilder in Mails, Antworten von
+    /// api.github.com), Archive von codeload.github.com bis `Projektkopie.archivGrenze`.
+    public static func grenze(_ zweck: Zweck, _ url: URL) -> Int {
+        zweck == .github && url.host()?.lowercased() == "codeload.github.com" ? Projektkopie.archivGrenze : 10_000_000
     }
 
     /// Die Server (IMAP und SMTP) der Postfächer, die die Person eingetragen hat; nur dorthin darf der Zweck „E-Mail“
@@ -313,4 +328,18 @@ final class Weiterleitungen: @unchecked Sendable {
     private var liste: [URL] = []
     func dazu(_ url: URL) { schloss.withLock { liste.append(url) } }
     var alle: [URL] { schloss.withLock { liste } }
+}
+
+/// Sammelt einen Strom von Bytes mit Grenze: wirft `URLError(.dataLengthExceedsMaximum)`, sobald mehr als `grenze`
+/// Bytes kommen oder angekündigt sind (`erwartet`, -1: unbekannt), ohne den Rest zu laden.
+@inlinable
+public func gesammelt<S: AsyncSequence>(_ strom: S, erwartet: Int64, grenze: Int) async throws -> Data where S.Element == UInt8 {
+    guard erwartet <= Int64(grenze) else { throw URLError(.dataLengthExceedsMaximum) }
+    var daten = Data()
+    daten.reserveCapacity(min(Int(max(erwartet, 0)), grenze))
+    for try await byte in strom {
+        guard daten.count < grenze else { throw URLError(.dataLengthExceedsMaximum) }
+        daten.append(byte)
+    }
+    return daten
 }

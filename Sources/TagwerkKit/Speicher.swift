@@ -169,6 +169,9 @@ public protocol KalenderSpeicher: AnyObject {
     /// `neu`: anlegen. Sonst muss es sie geben, sonst `nichtGefunden` (nie heimlich eine zweite anlegen).
     @discardableResult
     func sichern(_ aufgabe: Aufgabe, neu: Bool) throws -> Aufgabe
+    /// Legt eine Liste in Apples Erinnerungen an. Gibt es schon eine mit genau diesem Namen, kommt diese zurück
+    /// (nie eine zweite). Nur nach Rückfrage bei der Person aufrufen.
+    func listeAnlegen(_ name: String) throws -> KalenderInfo
 }
 
 /// Speicher nur im Arbeitsspeicher, für Tests, Selbsttest und Bilder. Berührt nie echte Kalender.
@@ -310,10 +313,22 @@ public final class TestSpeicher: KalenderSpeicher {
 
     public func erinnerungsListen() -> [KalenderInfo] {
         var gesehen = Set<String>()
-        return gespeicherteAufgaben.compactMap { a in
+        let ausAufgaben = gespeicherteAufgaben.compactMap { a in
             let id = a.listeID.isEmpty ? a.liste : a.listeID
             return gesehen.insert(id).inserted ? KalenderInfo(id: id, titel: a.liste) : nil
         }
+        return ausAufgaben + angelegteListen.filter { gesehen.insert($0.id).inserted }
+    }
+
+    /// Listen, die `listeAnlegen` angelegt hat (auch ohne Aufgabe darin).
+    private var angelegteListen: [KalenderInfo] = []
+
+    public func listeAnlegen(_ name: String) throws -> KalenderInfo {
+        try pruefe(.erinnerungen)
+        if let da = erinnerungsListen().first(where: { $0.titel == name }) { return da }
+        let neu = KalenderInfo(id: UUID().uuidString, titel: name)
+        angelegteListen.append(neu)
+        return neu
     }
 
     public func loeschen(_ aufgabe: Aufgabe) throws {

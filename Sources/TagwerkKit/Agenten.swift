@@ -14,6 +14,8 @@ public enum Agentenrecht: String, Codable, CaseIterable, Sendable, Identifiable 
     case dateien
     /// Neue E-Mails aus dem eingetragenen Postfach lesen und Aufgaben vorschlagen (S-032).
     case mails
+    /// Quellen auf GitHub beobachten und für das Projekt auswerten.
+    case quellen
     public var id: String { rawValue }
 
     public var name: String {
@@ -24,8 +26,31 @@ public enum Agentenrecht: String, Codable, CaseIterable, Sendable, Identifiable 
         case .internet: String(localized: "Im Internet suchen")
         case .dateien: String(localized: "Dateien ordnen")
         case .mails: String(localized: "E-Mails lesen")
+        case .quellen: String(localized: "Quellen beobachten")
         }
     }
+}
+
+/// Was ein Quellen-Agent beobachtet: GitHub-Repos, das eigene Projekt, der Schwerpunkt und die Liste für Vorschläge.
+public struct Beobachtung: Codable, Equatable, Sendable {
+    public var quellen: [Quellrepo]
+    /// Das eigene Projekt ("besitzer/name").
+    public var projekt: String
+    /// Der Ordner im Projekt, auf den es ankommt.
+    public var schwerpunkt: String
+    /// Die Liste in Erinnerungen, in die Vorschläge kommen.
+    public var liste: String
+
+    public init(quellen: [Quellrepo], projekt: String, schwerpunkt: String, liste: String) {
+        self.quellen = quellen; self.projekt = projekt; self.schwerpunkt = schwerpunkt; self.liste = liste
+    }
+
+    /// Vorbelegung eines neuen Agenten dieser Art; alles änderbar.
+    public static let vorlage = Beobachtung(
+        quellen: [Quellrepo(name: "Lint-Free-Technology/uix", pullRequests: true),
+                  Quellrepo(name: "home-assistant/frontend", pullRequests: true),
+                  Quellrepo(name: "home-assistant/core", pullRequests: false)],
+        projekt: "Piranha1605/glaswerk-styler", schwerpunkt: "custom_components/glaswerk", liste: "HATS")
 }
 
 /// Wann ein Agent von selbst läuft.
@@ -50,6 +75,8 @@ public struct Agent: Codable, Equatable, Identifiable, Sendable {
     public var mitgeliefert: Bool
     /// Die Ordner, die die Person ihm freigegeben hat (S-033), als Lesezeichen des Mac.
     public var ordner: [Data] = []
+    /// Was der Agent beobachtet, nur mit der Erlaubnis „Quellen beobachten“.
+    public var beobachtung: Beobachtung?
 
     public init(id: UUID = UUID(), name: String, auftrag: String, modell: String? = nil, start: Agentenstart = .vonHand,
                 rechte: Set<Agentenrecht> = [], an: Bool = true, mitgeliefert: Bool = false) {
@@ -57,7 +84,7 @@ public struct Agent: Codable, Equatable, Identifiable, Sendable {
         self.rechte = rechte; self.an = an; self.mitgeliefert = mitgeliefert
     }
 
-    private enum CodingKeys: String, CodingKey { case id, name, auftrag, modell, start, rechte, an, mitgeliefert, ordner }
+    private enum CodingKeys: String, CodingKey { case id, name, auftrag, modell, start, rechte, an, mitgeliefert, ordner, beobachtung }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -70,6 +97,7 @@ public struct Agent: Codable, Equatable, Identifiable, Sendable {
         an = (try? c.decodeIfPresent(Bool.self, forKey: .an)) ?? true
         mitgeliefert = (try? c.decodeIfPresent(Bool.self, forKey: .mitgeliefert)) ?? false
         ordner = (try? c.decodeIfPresent([Data].self, forKey: .ordner)) ?? []
+        beobachtung = try? c.decodeIfPresent(Beobachtung.self, forKey: .beobachtung)
     }
 }
 
@@ -117,6 +145,7 @@ public enum Agentenarbeit: Sendable, Equatable {
     case dateienOrdnen
     case mailsDurchsehen
     case antworten
+    case quellenBeobachten
 }
 
 public enum Agentenpruefung {
@@ -125,6 +154,7 @@ public enum Agentenpruefung {
     /// Was der Agent bei einem Lauf tut. „Dateien ordnen“ und „E-Mails“ sind eigene Arbeiten, keine Datenquellen.
     public static func arbeit(_ agent: Agent) -> Agentenarbeit {
         if Morgenueberblick.istMorgenueberblick(agent) { return .morgenueberblick }
+        if agent.rechte.contains(.quellen) { return .quellenBeobachten }
         if agent.rechte.contains(.dateien) { return .dateienOrdnen }
         if agent.rechte.contains(.mails) { return .mailsDurchsehen }
         return .antworten
@@ -132,7 +162,7 @@ public enum Agentenpruefung {
 
     /// Welche Erlaubnisse die Seite Agenten anbietet: dem Morgenüberblick nur die zum Lesen.
     public static func angeboten(_ agent: Agent) -> [Agentenrecht] {
-        Morgenueberblick.istMorgenueberblick(agent) ? Agentenrecht.allCases.filter { ![.dateien, .mails].contains($0) } : Agentenrecht.allCases
+        Morgenueberblick.istMorgenueberblick(agent) ? Agentenrecht.allCases.filter { ![.dateien, .mails, .quellen].contains($0) } : Agentenrecht.allCases
     }
 
     /// Der Agent ohne gespeicherte Erlaubnisse, die er nicht (mehr) haben kann; beim Morgenüberblick auch ohne Ordner.

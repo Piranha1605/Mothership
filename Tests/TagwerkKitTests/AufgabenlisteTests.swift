@@ -33,4 +33,30 @@ struct AufgabenlisteTests {
         #expect(mit.last?.0 == .erledigt)
         #expect(mit.last?.1.map(\.titel) == ["Erledigt"])
     }
+
+    @Test("Quellen: listeAnlegen legt eine Liste an; derselbe Name liefert die vorhandene, keine zweite")
+    @MainActor
+    func listeAnlegen() async throws {
+        let speicher = TestSpeicher(aufgaben: [Aufgabe(titel: "Brot", liste: "Privat")])
+        let neu = try speicher.listeAnlegen("HATS")
+        #expect(neu.titel == "HATS")
+        #expect(speicher.erinnerungsListen().map(\.titel) == ["Privat", "HATS"])
+        let nochmal = try speicher.listeAnlegen("HATS")
+        #expect(nochmal == neu)
+        #expect(speicher.erinnerungsListen().filter { $0.titel == "HATS" }.count == 1)
+        // Eine Aufgabe in der neuen Liste macht daraus keine zweite.
+        try speicher.sichern(Aufgabe(titel: "Selektor", liste: neu.titel, listeID: neu.id), neu: true)
+        #expect(speicher.erinnerungsListen().filter { $0.titel == "HATS" } == [neu])
+        // Vorhandene Liste mit dem Namen: kommt zurück, keine neue.
+        #expect(try speicher.listeAnlegen("Privat").id == "Privat")
+        #expect(speicher.erinnerungsListen().count == 2)
+    }
+
+    @Test("Quellen: ohne Zugriff auf die Erinnerungen legt listeAnlegen nichts an")
+    @MainActor
+    func listeAnlegenOhneZugriff() {
+        let speicher = TestSpeicher(zugriff: .abgelehnt)
+        #expect(throws: SpeicherFehler.keinZugriff(.erinnerungen)) { try speicher.listeAnlegen("HATS") }
+        #expect(speicher.erinnerungsListen().isEmpty)
+    }
 }

@@ -89,4 +89,32 @@ struct AgentenTests {
         #expect(Agentenpruefung.fehlt(Agent(name: "A", auftrag: "")) == "Sag dem Agenten in Worten, was er tun soll.")
         #expect(Agentenpruefung.fehlt(Agent(name: "A", auftrag: "B")) == nil)
     }
+
+    @Test func `altes JSON ohne Beobachtung liest sich`() throws {
+        let json = #"[{"name":"A","auftrag":"x","rechte":["termine"]}]"#
+        let liste = try JSONDecoder().decode(Agentenliste.self, from: Data(json.utf8))
+        #expect(liste.agenten.count == 1)
+        #expect(liste.agenten[0].beobachtung == nil)
+    }
+
+    @Test func `Beobachtung übersteht Speichern und Lesen`() throws {
+        var a = Agent(name: "A", auftrag: "x", rechte: [.quellen])
+        a.beobachtung = Beobachtung(quellen: [Quellrepo(name: "o/r", pullRequests: true)], projekt: "p/q", schwerpunkt: "s", liste: "L")
+        let neu = try JSONDecoder().decode(Agent.self, from: JSONEncoder().encode(a))
+        #expect(neu == a)
+        #expect(neu.beobachtung?.quellen.first?.name == "o/r")
+    }
+
+    @Test func `Vorlage der Beobachtung`() {
+        let v = Beobachtung.vorlage
+        #expect(v.quellen.map(\.name) == ["Lint-Free-Technology/uix", "home-assistant/frontend", "home-assistant/core"])
+        #expect(v.quellen.map(\.pullRequests) == [true, true, false])
+        #expect(v.projekt == "Piranha1605/glaswerk-styler")
+        #expect(v.schwerpunkt == "custom_components/glaswerk")
+        #expect(v.liste == "HATS")
+    }
+
+    @Test func `Recht Quellen hat einen Namen`() {
+        #expect(!Agentenrecht.quellen.name.isEmpty)
+    }
 }

@@ -44,6 +44,69 @@ public enum ClaudeAbo {
                                         "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands",
                                         "--no-session-persistence"]
 
+    /// Die Argumente für eine Prüfung mit Lesewerkzeugen (Agent „Quellen beobachten“): nur `Read`, `Grep` und `Glob`,
+    /// kein Bash, kein Schreiben, kein Web; die Antwort als ein JSON-Objekt (`antwortText(_:)`). Der Arbeitsordner ist
+    /// die Projektkopie, um den Prozess liegt zusätzlich die `Claudesperre`. Abgeglichen mit `claude --help` von
+    /// Claude Code 2.1.334: alle Schalter gibt es dort so (`--allowedTools` auch als `--allowed-tools`). Dazu
+    /// `--restricted` (auch in 2.1.319): beschränkt die Dateiwerkzeuge auf den Arbeitsordner, ohne Befehle und Web.
+    /// `--allowedTools` bleibt, damit Lesen im Arbeitsordner ohne Rückfrage geht (im Modus `-p` fragt niemand).
+    public static let leseArgumente = ["-p", "--output-format", "json", "--tools", "Read,Grep,Glob", "--allowedTools", "Read,Grep,Glob",
+                                       "--restricted", "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands",
+                                       "--no-session-persistence"]
+
+    /// Die Argumente für eine Vorauswahl (Agent „Quellen beobachten“): ganz ohne Werkzeuge, die Antwort als ein
+    /// JSON-Objekt (`antwortText(_:)`).
+    public static let auswahlArgumente = ["-p", "--output-format", "json", "--tools", "", "--strict-mcp-config", "--setting-sources", "",
+                                          "--disable-slash-commands", "--no-session-persistence"]
+
+    /// Das Skript für „Bei Claude anmelden …“: öffnet im Terminal die Anmeldung von Claude Code mit dem Abo
+    /// (`auth login --claudeai`), damit die Person nichts eintippen muss. `ort`: wo Claude Code liegt.
+    public static func anmeldeSkript(ort: String) -> String {
+        let pfad = "'" + ort.replacingOccurrences(of: "'", with: #"'\''"#) + "'"
+        let bitte = String(localized: "Melde dich mit deinem Claude-Abo an. Der Browser öffnet sich dafür.")
+        let fertig = String(localized: "Fertig. Du kannst dieses Fenster schließen und in Mothership auf „Erneut prüfen“ klicken.")
+        func echo(_ text: String) -> String { "echo '" + text.replacingOccurrences(of: "'", with: #"'\''"#) + "'" }
+        return """
+        #!/bin/sh
+        clear
+        \(echo(bitte))
+        echo
+        env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN \(pfad) auth login --claudeai
+        echo
+        \(echo(fertig))
+
+        """
+    }
+
+    /// Die Argumente, mit denen Mothership vor jeder Frage in der `Claudesperre` die Anmeldung auffrischt: ein kurzer Lauf
+    /// ohne Sperre, ohne Werkzeuge, in einem leeren Ordner, mit dem kleinsten Modell. In der Sperre kann Claude Code eine
+    /// erneuerte Anmeldung nicht im Schlüsselbund speichern; dort bliebe die alte, die nach dem Erneuern nicht mehr gilt,
+    /// und Claude Code wäre danach abgemeldet. Ist die Anmeldung fällig, erneuert dieser Lauf sie und speichert sie richtig.
+    public static let auffrischArgumente = ["-p", "--output-format", "json", "--model", "haiku", "--tools", "", "--strict-mcp-config",
+                                            "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence"]
+
+    /// Die Frage dazu (über stdin). Der Anfang erkennt das Schein-Claude im Selbsttest.
+    public static let auffrischFrage = "QUELLEN-ANMELDUNG: Antworte nur mit OK."
+
+    /// Der Antworttext aus `--output-format json` (Feld `result`); nil, wenn Claude Code einen Fehler meldet oder die
+    /// Ausgabe kein Ergebnis enthält.
+    public static func antwortText(_ json: Data) -> String? {
+        let objekt: Any?
+        if let ganz = try? JSONSerialization.jsonObject(with: json) {
+            objekt = ganz
+        } else if let text = String(data: json, encoding: .utf8), let a = text.firstIndex(of: "{"), let b = text.lastIndex(of: "}") {
+            // Zeilen vor dem JSON (wie bei `auth status`): das erste `{` bis zum letzten `}`.
+            objekt = try? JSONSerialization.jsonObject(with: Data(text[a...b].utf8))
+        } else {
+            objekt = nil
+        }
+        // Mit `--verbose` kommt eine Liste aller Nachrichten; das Ergebnis ist die letzte vom Typ `result`.
+        let ergebnis = (objekt as? [String: Any]) ?? (objekt as? [[String: Any]])?.last { $0["type"] as? String == "result" }
+        guard let ergebnis, ergebnis["type"] as? String == "result", let text = ergebnis["result"] as? String else { return nil }
+        if (ergebnis["is_error"] as? Bool) == true || ((ergebnis["subtype"] as? String).map { $0 != "success" } ?? false) { return nil }
+        return text
+    }
+
     /// Die Anweisungen aus einer Datei, die nur die Person lesen kann (nicht auf der Befehlszeile, die jedes Programm des
     /// Mac sieht, und ohne deren Längengrenze).
     public static func anweisungen(datei: String) -> [String] { ["--system-prompt-file", datei] }

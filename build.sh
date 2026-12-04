@@ -13,7 +13,7 @@ here=${0:A:h}
 name="Tagwerk"
 # S-042: what the person sees and the bundle the build makes.
 appname="Mothership"
-scratch="$HOME/Library/Developer/$name/build"
+scratch="${APP_SCRATCH:-$HOME/Library/Developer/$name/build}"
 config=release
 [[ " $* " == *" --debug "* ]] && config=debug
 

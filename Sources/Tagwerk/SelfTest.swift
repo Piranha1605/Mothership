@@ -373,6 +373,7 @@ enum SelfTest {
             if dran("version7") { await version7(model: model) }
             if dran("version7b") { await version7b(model: model) }
             if dran("version8") { await version8(model: model) }
+            if dran("quellen") { await quellen(model: model); await quellenAnsicht(model: model) }
             if dran("dateien") { await dateimanager(model: model); await dokumente(model: model) }
             if dran("testcenter") { await testcenter(model: model) }
             if dran("claude") { await claudeAbo(model: model) }

@@ -381,6 +381,8 @@ final class AppModel {
     var aufgabenFehler: EntwurfFehler?
     /// Die Listen in Apples Erinnerungen.
     private(set) var erinnerungsListen: [KalenderInfo] = []
+    /// Liest nur die Listen neu (nach „Neue Liste …“), ohne Termine und Aufgaben zu laden.
+    func erinnerungsListenNeu() { erinnerungsListen = speicher.erinnerungsListen() }
     private func rasterNeu() {
         monatsTage = Monatsraster.tage(monat: angezeigt, termine: termine, kalender: kalender)
     }

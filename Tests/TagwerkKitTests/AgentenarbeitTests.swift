@@ -32,4 +32,17 @@ struct AgentenarbeitTests {
         let eigen = Agent(name: "A", auftrag: "x", rechte: [.dateien])
         #expect(Agentenpruefung.bereinigt(eigen) == eigen)
     }
+
+    @Test func `Agent mit Quellen beobachtet sie, vor Dateien und E-Mails`() {
+        #expect(Agentenpruefung.arbeit(Agent(name: "A", auftrag: "x", rechte: [.quellen, .internet])) == .quellenBeobachten)
+        #expect(Agentenpruefung.arbeit(Agent(name: "A", auftrag: "x", rechte: [.quellen, .dateien, .mails])) == .quellenBeobachten)
+    }
+
+    @Test func `Morgenüberblick bietet Quellen nicht an und bereinigt sie`() {
+        #expect(!Agentenpruefung.angeboten(Morgenueberblick.agent).contains(.quellen))
+        var a = Morgenueberblick.agent
+        a.rechte = [.termine, .quellen]
+        #expect(Agentenpruefung.bereinigt(a).rechte == [.termine])
+        #expect(Agentenpruefung.arbeit(a) == .morgenueberblick)
+    }
 }

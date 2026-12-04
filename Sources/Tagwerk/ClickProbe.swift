@@ -600,6 +600,9 @@ enum ClickProbe {
                 try? FileManager.default.removeItem(at: probe)
             }
 
+            // Agent „Quellen beobachten“: Vorlage, Freigeben, ⌘Z, Ablehnen (ClickProbe+Quellen.swift).
+            await quellen(model: model, window: window)
+
             // S-055 bis S-058: die Seite E-Mail (ClickProbe+Mail.swift).
             await mail(model: model, sidebar: sidebar, window: window)
 

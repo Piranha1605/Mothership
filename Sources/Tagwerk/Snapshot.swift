@@ -554,6 +554,8 @@ enum Snapshot {
                     model.rechteSpalte = .chat
                     try? await Task.sleep(for: .seconds(0.5))
                 }
+                // Agent „Quellen beobachten“: Einstellung und Ergebnis (Snapshot+Quellen.swift).
+                await quellenBilder(model: model, dir: dir, mode: mode, only: only)
                 // S-044 bis S-047: die Seite Modelle (Snapshot+Modelle.swift).
                 await modelleBilder(model: model, dir: dir, mode: mode, only: only)
                 // S-048 bis S-050: Laden und „Im Chat ausprobieren“ (Snapshot+Laden.swift).
@@ -629,6 +631,12 @@ enum Snapshot {
                     nachUnten()
                     try? await Task.sleep(for: .seconds(0.5))
                     capture(to: "\(dir)/settings-ki-claude-fehlt-\(mode).png", window: kiFenster)
+                    ClaudeModell.testOrt = TestDaten.scheinClaude(angemeldet: false)
+                    await model.claude.pruefen()
+                    try? await Task.sleep(for: .seconds(0.5))
+                    nachUnten()
+                    try? await Task.sleep(for: .seconds(0.5))
+                    capture(to: "\(dir)/settings-ki-claude-abgemeldet-\(mode).png", window: kiFenster)
                     ClaudeModell.testOrt = TestDaten.scheinClaude()
                     await model.claude.pruefen()
                     try? await Task.sleep(for: .seconds(0.5))

@@ -160,3 +160,66 @@ func mailVerbindung() async throws {
     pforte.verbindungBeenden(id, .fertig)
     #expect(pforte.laufend == 0 && pforte.protokoll.first?.ausgang == .fertig && pforte.protokoll.first?.zweck == .mail)
 }
+
+
+@MainActor
+@Test("Quellen: GitHub darf nur an api.github.com und codeload.github.com, ohne Weiterleitung, mit Protokoll")
+func githubPforte() async throws {
+    final class Netz: Transport, @unchecked Sendable {
+        var ohne = 0, mit = 0
+        func laden(_ url: URL) async throws -> Data { mit += 1; return Data("{}".utf8) }
+        func ladenOhneWeiterleitung(_ url: URL) async throws -> Data { ohne += 1; return Data("{}".utf8) }
+    }
+    #expect(Zweck.github.erlaubt("api.github.com"))
+    #expect(Zweck.github.erlaubt("codeload.github.com"))
+    #expect(!Zweck.github.erlaubt("github.com"))
+    #expect(!Zweck.github.erlaubt("evil.api.github.com"))
+    let netz = Netz()
+    let pforte = Internetpforte(transport: netz, erlaubnisse: [.github: .erlaubt])
+    _ = try await pforte.anfrage(URL(string: "https://api.github.com/repos/a/b/releases")!, zweck: .github, was: "Quellen beobachten")
+    #expect(netz.ohne == 1 && netz.mit == 0)
+    #expect(pforte.protokoll.first?.zweck == .github && pforte.protokoll.first?.ziel == "api.github.com")
+    await #expect(throws: InternetFehler.falschesZiel("api.github.com")) {
+        _ = try await pforte.anfrage(URL(string: "http://api.github.com/repos/a/b")!, zweck: .github, was: "x")
+    }
+    #expect(netz.ohne == 1)
+}
+
+@MainActor
+@Test("Quellen archivGrenze: Archive von codeload.github.com bis 200 MB, alles andere ohne Weiterleitung bis 10 MB")
+func archivGrenze() async throws {
+    final class Netz: Transport, @unchecked Sendable {
+        var grenzen: [String: Int] = [:]
+        func laden(_ url: URL) async throws -> Data { Data() }
+        func ladenOhneWeiterleitung(_ url: URL, hoechstens: Int) async throws -> Data {
+            grenzen[url.host() ?? ""] = hoechstens
+            return Data("{}".utf8)
+        }
+    }
+    let netz = Netz()
+    let pforte = Internetpforte(transport: netz, erlaubnisse: [.github: .erlaubt])
+    _ = try await pforte.anfrage(URL(string: "https://api.github.com/repos/a/b")!, zweck: .github, was: "x")
+    _ = try await pforte.anfrage(URL(string: "https://codeload.github.com/a/b/tar.gz/main")!, zweck: .github, was: "x")
+    #expect(netz.grenzen == ["api.github.com": 10_000_000, "codeload.github.com": 200_000_000])
+    #expect(Internetpforte.grenze(.mail, URL(string: "https://codeload.github.com/x")!) == 10_000_000)
+}
+
+@Test("Quellen gesammelt: bricht ab, sobald mehr als die Grenze kommt oder angekündigt ist")
+func gesammeltMitGrenze() async throws {
+    struct Strom: AsyncSequence, AsyncIteratorProtocol {
+        var rest: Int
+        mutating func next() async -> UInt8? {
+            guard rest > 0 else { return nil }
+            rest -= 1
+            return UInt8(rest % 256)
+        }
+        func makeAsyncIterator() -> Strom { self }
+    }
+    func strom(_ n: Int) -> Strom { Strom(rest: n) }
+    #expect(try await gesammelt(strom(10), erwartet: -1, grenze: 10).count == 10)
+    await #expect(throws: URLError.self) { _ = try await gesammelt(strom(11), erwartet: -1, grenze: 10) }
+    await #expect(throws: URLError.self) { _ = try await gesammelt(strom(1), erwartet: 11, grenze: 10) }
+    // Ein Archiv über 10 MB geht durch, wenn die Grenze es erlaubt.
+    #expect(try await gesammelt(strom(12_000_000), erwartet: 12_000_000, grenze: 200_000_000).count == 12_000_000)
+}
+

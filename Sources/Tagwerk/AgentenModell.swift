@@ -40,6 +40,18 @@ final class AgentenModell {
     private(set) var ergebnisse: [UUID: Agentenergebnis] = Preferences.json(.agentenErgebnisse) ?? [:] {
         didSet { Preferences.saveJSON(ergebnisse, for: .agentenErgebnisse) }
     }
+    /// Agent „Quellen beobachten“: das letzte Ergebnis je Agent (Befunde, Neuigkeiten ohne Bezug, Hinweise).
+    private(set) var wachergebnisse: [UUID: Wachergebnis] = Preferences.json(.quellenErgebnisse) ?? [:] {
+        didSet { Preferences.saveJSON(wachergebnisse, for: .quellenErgebnisse) }
+    }
+    /// Agent „Quellen beobachten“: je Agent, wann jede Quelle zuletzt geholt wurde und was erledigt ist.
+    var quellenStand: [UUID: QuellenStand] = Preferences.json(.quellenStand) ?? [:] {
+        didSet { Preferences.saveJSON(quellenStand, for: .quellenStand) }
+    }
+    /// Speichert das Ergebnis eines Laufs „Quellen beobachten“ (`QuellenAgent.swift`).
+    func wachergebnisMerken(_ ergebnis: Wachergebnis, fuer id: UUID) { wachergebnisse[id] = ergebnis }
+    /// Agent „Quellen beobachten“: die angehakten Befund-ids je Agent (`QuellenAnsicht.swift`). Nicht gespeichert.
+    var quellenAuswahl: [UUID: Set<String>] = [:]
     /// Warum der letzte Lauf nicht ging (nicht gespeichert; die letzte gute Antwort bleibt daneben stehen).
     private(set) var fehler: [UUID: String] = [:]
     /// Was ein Dateien-Agent verschieben möchte (S-033); erst nach Bestätigung. Nicht gespeichert.
@@ -124,6 +136,8 @@ final class AgentenModell {
         stoppen(id)
         let agent = liste.agenten.remove(at: i)
         let ergebnis = ergebnisse.removeValue(forKey: id)
+        let wache = wachergebnisse.removeValue(forKey: id)
+        let stand = quellenStand.removeValue(forKey: id)
         fehler[id] = nil
         plaene[id] = nil
         if gewaehlt == id { gewaehlt = nil }
@@ -131,6 +145,8 @@ final class AgentenModell {
         undo?.registerUndo(withTarget: self) { [weak undo] modell in
             modell.liste.agenten.insert(agent, at: min(i, modell.liste.agenten.count))
             if let ergebnis { modell.ergebnisse[agent.id] = ergebnis }
+            if let wache { modell.wachergebnisse[agent.id] = wache }
+            if let stand { modell.quellenStand[agent.id] = stand }
             modell.gewaehlt = agent.id
             undo?.registerUndo(withTarget: modell) { [weak undo] m in m.loeschen(agent.id, undo: undo) }
             undo?.setActionName(String(localized: "Agent löschen"))
@@ -222,12 +238,18 @@ enum AgentenFehler: Error {
     case kiAus
     /// Der Abruf der E-Mails ging nicht (S-032), mit dem Satz dazu.
     case mail(String)
+    /// Agent „Quellen beobachten“ ohne Quellen und Projekt.
+    case nichtEingerichtet
+    /// Agent „Quellen beobachten“: „GitHub“ darf nicht ins Internet (ein Agent fragt nicht nach).
+    case githubAus
 
     var satz: String {
         switch self {
         case .keinModell: String(localized: "Für diesen Agenten ist kein Modell da. Wähle eins beim Agenten oder in den Einstellungen unter KI.")
         case .kiAus: String(localized: "Die KI ist ausgeschaltet oder nicht bereit. Agenten brauchen die KI.")
         case .mail(let satz): satz
+        case .nichtEingerichtet: String(localized: "Agent ist nicht eingerichtet. Trag beim Agenten die Quellen und das Projekt ein.")
+        case .githubAus: String(localized: "Erlaube „GitHub“ in den Einstellungen unter Internet; vorher holt der Agent keine Neuigkeiten.")
         }
     }
 }
@@ -252,6 +274,9 @@ extension AppModel {
         case .mailsDurchsehen:
             // Liest neue Mails und schlägt Aufgaben vor; ohne KI zählt er sie auf (S-032).
             return try await mailsDurchsehen(agent, modell: modell)
+        case .quellenBeobachten:
+            // Holt Neuigkeiten von GitHub und lässt Claude sie gegen eine Kopie des Projekts prüfen.
+            return try await agenten.quellenBeobachten(agent, umgebung: quellenUmgebung())
         case .antworten:
             return try await mitKI(agent, modell: modell)
         }

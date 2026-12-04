@@ -70,17 +70,23 @@ struct NetzTransport: Transport {
     }
 
     /// S-057: Bilder in Mails. Eine Weiterleitung (3xx) wird nicht verfolgt und ist ein Fehler: sonst ginge die Anfrage an
-    /// einen Rechner, den weder die Pforte geprüft noch das Protokoll gesehen hat.
+    /// einen Rechner, den weder die Pforte geprüft noch das Protokoll gesehen hat. Mehr als 10 MB ist kein Bild in einer Mail.
     func ladenOhneWeiterleitung(_ url: URL) async throws -> Data {
+        try await ladenOhneWeiterleitung(url, hoechstens: 10_000_000)
+    }
+
+    /// Ohne Weiterleitung, mit Grenze: bricht ab, sobald mehr als `hoechstens` Bytes kommen oder angekündigt sind
+    /// (Archive für die Projektkopie bis 200 MB); höchstens zehn Minuten.
+    func ladenOhneWeiterleitung(_ url: URL, hoechstens: Int) async throws -> Data {
         let c = URLSessionConfiguration.ephemeral
         c.timeoutIntervalForRequest = 20
+        c.timeoutIntervalForResource = 600
         let sitzung = URLSession(configuration: c, delegate: KeineWeiterleitung(), delegateQueue: nil)
-        defer { sitzung.finishTasksAndInvalidate() }
-        let (daten, antwort) = try await sitzung.data(from: url)
+        // Über der Grenze bricht auch der Abruf ab, nicht nur das Lesen.
+        defer { sitzung.invalidateAndCancel() }
+        let (strom, antwort) = try await sitzung.bytes(from: url)
         guard let http = antwort as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { throw URLError(.badServerResponse) }
-        // Mehr als 10 MB ist kein Bild in einer Mail.
-        guard daten.count <= 10_000_000 else { throw URLError(.dataLengthExceedsMaximum) }
-        return daten
+        return try await gesammelt(strom, erwartet: http.expectedContentLength, grenze: hoechstens)
     }
 }
 
@@ -151,6 +157,8 @@ extension Zweck {
                                  erklaerung: String(localized: "Gesendet wird, was du Claude fragst, und was die Aufgabe dazu braucht, über Claude Code an Anthropic. Nie der private Ordner, nie Schlüssel oder Passwörter, nie Wiki-Seiten mit „cloud: false“."))
         case .artikel: ZweckWorte(name: String(localized: "Artikel holen"), frage: String(localized: "Darf Mothership Artikel holen, die du aus dem Browser schickst?"),
                                   erklaerung: String(localized: "Mothership ruft nur die Adresse ab, die du schickst, und legt den Text in den Eingang deines Wikis. Ohne Cookies, ohne Anmeldung; nie Rechner in deinem eigenen Netz."))
+        case .github: ZweckWorte(name: "GitHub", frage: String(localized: "Darf Mothership für den Agenten „Quellen beobachten“ Neuigkeiten von GitHub holen?"),
+                                 erklaerung: String(localized: "Gesendet werden nur die Namen der beobachteten Projekte, an api.github.com und codeload.github.com. Ohne Anmeldung, ohne Weiterleitung."))
         }
     }
 }

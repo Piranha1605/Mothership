@@ -82,6 +82,31 @@ extension SelfTest {
         check("S-039 auch abgewiesene Anfragen stehen im Protokoll", abgewiesen?.0 == 401
               && model.internet.pforte.protokoll.first?.was == "Abgewiesen: falscher oder fehlender Schlüssel")
 
+        // Feintuning 23: Ein falscher Schlüssel heißt meist, dass Claude Code noch einen alten hat. Die Seite sagt das;
+        // „In Claude Code eintragen“ trägt den aktuellen selbst ein (über `claude mcp`, ohne Terminal).
+        check("Feintuning 23 ein abgewiesener Schlüssel zeigt „alter Schlüssel“ an", c.alterSchluessel)
+        let ortVorher = ClaudeModell.testOrt
+        ClaudeModell.testOrt = nil
+        model.claude.zuruecksetzen()
+        await c.inClaudeCodeEintragen()
+        check("Feintuning 23 ohne Claude Code sagt Mothership, dass es fehlt", c.eingetragen == false
+              && c.eintragHinweis?.contains("nicht installiert") == true, c.eintragHinweis ?? "-")
+        ClaudeModell.testOrt = TestDaten.scheinClaude()
+        model.claude.zuruecksetzen()
+        let aufrufe = TestDaten.scheinClaudeOrdner.appendingPathComponent("mcp-aufrufe.txt")
+        try? FileManager.default.removeItem(at: aufrufe)
+        await c.inClaudeCodeEintragen()
+        let zeilen = ((try? String(contentsOf: aufrufe, encoding: .utf8)) ?? "").split(separator: "\n").map(String.init)
+        let erwartet = Connector.eintragen(port: port, schluessel: c.schluessel).map { $0.joined(separator: "\t") + "\t" }
+        check("Feintuning 23 „In Claude Code eintragen“ ersetzt den Eintrag mit dem aktuellen Schlüssel und Anschluss",
+              zeilen == erwartet && zeilen.last?.contains("Authorization: Bearer \(c.schluessel)") == true
+                  && zeilen.last?.contains("http://127.0.0.1:\(port)/mcp") == true && c.eingetragen == true,
+              zeilen.map { $0.replacingOccurrences(of: c.schluessel, with: "<schlüssel>") }.joined(separator: " | "))
+        _ = await senden(#"{"jsonrpc":"2.0","id":10,"method":"ping"}"#)
+        check("Feintuning 23 mit dem richtigen Schlüssel verschwindet „alter Schlüssel“", !c.alterSchluessel)
+        ClaudeModell.testOrt = ortVorher
+        model.claude.zuruecksetzen()
+
         let suche = await senden(#"{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"search_notes","arguments":{"query":"Meier"}}}"#)
         let fund = ((ergebnis(suche)?["content"] as? [[String: Any]])?.first?["text"] as? String) ?? ""
         check("S-039 Claude findet eine Notiz", fund.contains("Besprechung Kunde Meier"))

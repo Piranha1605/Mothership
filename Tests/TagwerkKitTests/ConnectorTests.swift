@@ -233,7 +233,7 @@ struct ConnectorTests {
     @Test("S-039 Der Befehl für Claude Code nennt Adresse und Schlüssel")
     func befehl() {
         #expect(Connector.befehl(port: 47823, schluessel: "abc")
-                == #"claude mcp remove --scope user tagwerk 2>/dev/null; claude mcp add --scope user --transport http mothership http://127.0.0.1:47823/mcp --header "Authorization: Bearer abc""#)
+                == #"claude mcp remove --scope user tagwerk 2>/dev/null; claude mcp remove --scope user mothership 2>/dev/null; claude mcp add --scope user --transport http mothership http://127.0.0.1:47823/mcp --header "Authorization: Bearer abc""#)
         let s = Connector.neuerSchluessel()
         #expect(s.count >= 32 && s != Connector.neuerSchluessel())
     }
@@ -244,5 +244,15 @@ extension ConnectorTests {
     func grosserKopf() {
         let kopf = "POST /mcp HTTP/1.1\r\nX-Lang: " + String(repeating: "a", count: 20_000) + "\r\nContent-Length: 0\r\n\r\n"
         #expect(HTTPAnfrage.lesen(Data(kopf.utf8)) == .kaputt)
+    }
+
+    @Test func `Feintuning 23 eintragen: erst alte Einträge weg, dann mothership mit Schlüssel und Anschluss`() {
+        let schritte = Connector.eintragen(port: 47823, schluessel: "abc")
+        #expect(schritte == [
+            ["mcp", "remove", "--scope", "user", "tagwerk"],
+            ["mcp", "remove", "--scope", "user", "mothership"],
+            ["mcp", "add", "--scope", "user", "--transport", "http", "mothership", "http://127.0.0.1:47823/mcp",
+             "--header", "Authorization: Bearer abc"],
+        ])
     }
 }

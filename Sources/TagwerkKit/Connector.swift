@@ -119,10 +119,23 @@ public enum Connector {
     public static let pfad = "/mcp"
     static let versionen = ["2025-06-18", "2025-03-26", "2024-11-05"]
 
-    /// Der Befehl, den die Person einmal in Claude Code eingibt.
+    /// Der Befehl, den die Person einmal in Claude Code eingibt. Entfernt erst den alten Eintrag (auch den aus Tagwerk):
+    /// `claude mcp add` scheitert, wenn es „mothership“ schon gibt.
     public static func befehl(port: Int, schluessel: String) -> String {
         // --scope user: in jedem Ordner, in dem Claude Code startet, nicht nur im aktuellen.
-        #"claude mcp remove --scope user tagwerk 2>/dev/null; claude mcp add --scope user --transport http mothership http://127.0.0.1:\#(port)\#(pfad) --header "Authorization: Bearer \#(schluessel)""#
+        #"claude mcp remove --scope user tagwerk 2>/dev/null; claude mcp remove --scope user mothership 2>/dev/null; claude mcp add --scope user --transport http mothership \#(adresse(port: port)) --header "Authorization: Bearer \#(schluessel)""#
+    }
+
+    /// Die Adresse des Anschlusses für Claude Code.
+    public static func adresse(port: Int) -> String { "http://127.0.0.1:\(port)\(pfad)" }
+
+    /// Feintuning 23: dasselbe wie `befehl`, als Argumente für Claude Code, Schritt für Schritt (ohne Shell). Die ersten
+    /// beiden dürfen scheitern (es gibt den Eintrag nicht), der letzte nicht.
+    public static func eintragen(port: Int, schluessel: String) -> [[String]] {
+        [["mcp", "remove", "--scope", "user", "tagwerk"],
+         ["mcp", "remove", "--scope", "user", "mothership"],
+         ["mcp", "add", "--scope", "user", "--transport", "http", "mothership", adresse(port: port),
+          "--header", "Authorization: Bearer \(schluessel)"]]
     }
 
     /// 32 zufällige Bytes als Hex: nicht zu erraten.

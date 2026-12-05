@@ -589,6 +589,13 @@ enum Snapshot {
                         let settings = main
                         capture(to: "\(dir)/settings-\(tab.rawValue)-\(mode).png", window: settings)
                     }
+                    // Feintuning 23: Claude Code meldet sich mit einem alten Schlüssel.
+                    model.settingsTab = .claudeCode
+                    model.connector.an = true
+                    model.connector.alterSchluesselZeigen()
+                    try? await Task.sleep(for: .seconds(0.8))
+                    capture(to: "\(dir)/settings-claudeCode-alter-schluessel-\(mode).png", window: main)
+                    model.connector.an = false
                     // S-023: die KI ausgeschaltet.
                     model.settingsTab = .ki
                     model.ki.einstellungen.an = false

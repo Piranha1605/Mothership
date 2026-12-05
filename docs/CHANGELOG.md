@@ -1,5 +1,15 @@
 # Was ist neu in Mothership (bis 1.5: Tagwerk)
 
+## 1.19.3, 5. Dezember 2026
+
+**Neu**
+- Einstellungen > Claude Code: „In Claude Code eintragen“ trägt Mothership mit dem aktuellen Schlüssel selbst in Claude Code ein. Du musst nichts ins Terminal tippen; danach Claude Code neu starten.
+- Meldet sich Claude Code mit einem alten Schlüssel, sagt die Seite das und zeigt auf den Knopf. Nach „Neuer Schlüssel“ erinnert sie daran, ihn einzutragen.
+
+**Behoben**
+- Claude Code verband sich nicht mehr mit Mothership („HTTP 401“): Es hatte einen Schlüssel, der nicht mehr zu dem in Mothership passte.
+- Der kopierte Befehl scheiterte, wenn Claude Code schon einen Eintrag „mothership“ hatte. Jetzt entfernt er den alten Eintrag vorher.
+
 ## 1.19.2, 4. Dezember 2026
 
 **Behoben**

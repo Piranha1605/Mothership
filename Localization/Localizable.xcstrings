@@ -4777,6 +4777,26 @@
         }
       }
     },
+    "Claude Code hat den Eintrag nicht angenommen. Versuch es noch einmal oder kopier den Befehl." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code didn’t accept the entry. Try again or copy the command."
+          }
+        }
+      }
+    },
+    "Claude Code hat sich mit einem alten Schlüssel gemeldet. Klick auf „In Claude Code eintragen“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code connected with an old key. Click “Add to Claude Code”."
+          }
+        }
+      }
+    },
     "Claude Code hat sich verbunden" : {
       "localizations" : {
         "en" : {
@@ -4793,6 +4813,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude Code isn't installed on this Mac. Install it from claude.com/code and sign in with your subscription. Everything else works without Claude."
+          }
+        }
+      }
+    },
+    "Claude Code ist auf diesem Mac nicht installiert. Installiere es von claude.com/code." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code isn’t installed on this Mac. Install it from claude.com/code."
           }
         }
       }
@@ -4864,6 +4894,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude Code isn't signed in with a Claude subscription. Mothership only uses the subscription, never an API key."
+          }
+        }
+      }
+    },
+    "Claude Code kennt den neuen Schlüssel noch nicht. Klick auf „In Claude Code eintragen“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code doesn’t know the new key yet. Click “Add to Claude Code”."
           }
         }
       }
@@ -10309,6 +10349,7 @@
       }
     },
     "Gib den Befehl einmal im Terminal ein. Danach kann Claude Code Mothership in jedem Ordner nutzen, solange Mothership geöffnet und der Schalter oben an ist. Was Claude anlegt, löschst du bei Bedarf wie jeden anderen Eintrag." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -10996,6 +11037,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Always, on-device AI only"
+          }
+        }
+      }
+    },
+    "In Claude Code eingetragen. Starte Claude Code neu, dann arbeitet es mit Mothership." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added to Claude Code. Restart Claude Code and it works with Mothership."
+          }
+        }
+      }
+    },
+    "In Claude Code eintragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to Claude Code"
           }
         }
       }
@@ -12339,6 +12400,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clear"
+          }
+        }
+      }
+    },
+    "Klick einmal auf „In Claude Code eintragen“ (oder gib den kopierten Befehl im Terminal ein). Danach kann Claude Code Mothership in jedem Ordner nutzen, solange Mothership geöffnet und der Schalter oben an ist. Was Claude anlegt, löschst du bei Bedarf wie jeden anderen Eintrag." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click “Add to Claude Code” once (or enter the copied command in Terminal). After that, Claude Code can use Mothership in any folder while Mothership is open and the switch above is on. Delete what Claude creates like any other item if needed."
           }
         }
       }
@@ -18499,6 +18570,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disconnect"
+          }
+        }
+      }
+    },
+    "Trägt Mothership mit dem aktuellen Schlüssel in Claude Code ein; du musst nichts eintippen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds Mothership to Claude Code with the current key; you don’t need to type anything"
           }
         }
       }

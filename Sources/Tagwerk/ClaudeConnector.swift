@@ -19,6 +19,15 @@ final class ConnectorModell {
     /// Der Anschluss, an dem Mothership gerade antwortet; nil, solange er zu ist.
     private(set) var port: Int?
     private(set) var fehler: String?
+    /// Feintuning 23: Mothership hat Claude Code wegen eines falschen Schlüssels abgewiesen (meist ein alter); bis die
+    /// nächste Anfrage mit dem richtigen kommt.
+    private(set) var alterSchluessel = false
+    /// Wie „In Claude Code eintragen“ ausging: nil, solange nichts versucht ist.
+    private(set) var eingetragen: Bool?
+    /// Der Satz dazu (eingetragen, Claude Code fehlt, ging nicht).
+    private(set) var eintragHinweis: String?
+    /// Läuft gerade.
+    private(set) var eintraegt = false
 
     @ObservationIgnored private var server: ConnectorServer?
 
@@ -90,6 +99,12 @@ final class ConnectorModell {
         guard let app else { return ConnectorAntwort(status: 403) }
         let antwort = await Connector.beantworten(anfrage, an: an, schluessel: schluessel, rechte: rechte, quelle: app,
                                                   jetzt: .now, kalender: app.kalender)
+        // Kam ein Schlüssel mit, war er falsch: meist hat Claude Code noch einen alten.
+        if antwort.status == 401, !(anfrage.kopf["authorization"] ?? "").isEmpty {
+            if !alterSchluessel { alterSchluessel = true }
+        } else if antwort.status != 403, alterSchluessel {
+            alterSchluessel = false
+        }
         if let was = antwort.was {
             app.internet.pforte.eingang(.claudeCode, von: "Claude Code", adresse: "127.0.0.1:\(port ?? 0)\(Connector.pfad)", was: was)
         }
@@ -114,6 +129,43 @@ final class ConnectorModell {
             return
         }
         schluessel = neu
+        eingetragen = nil
+        eintragHinweis = String(localized: "Claude Code kennt den neuen Schlüssel noch nicht. Klick auf „In Claude Code eintragen“.")
+    }
+
+    /// Nur für Bilder im Prüfmodus: so, als hätte sich Claude Code gerade mit einem alten Schlüssel gemeldet.
+    func alterSchluesselZeigen() {
+        guard Store.isOverridden else { return }
+        alterSchluessel = true
+    }
+
+    /// Feintuning 23: trägt Mothership mit dem aktuellen Schlüssel selbst in Claude Code ein (`claude mcp`, Schritte aus
+    /// `Connector.eintragen`), damit niemand einen Befehl ins Terminal tippen muss. Der Schlüssel steht dabei kurz auf
+    /// der Befehlszeile von Claude Code, wie beim kopierten Befehl auch.
+    func inClaudeCodeEintragen() async {
+        guard let app, !eintraegt else { return }
+        eintraegt = true
+        defer { eintraegt = false }
+        eintragHinweis = nil
+        if app.claude.ort == nil { await app.claude.pruefen() }
+        guard let ort = app.claude.ort else {
+            eingetragen = false
+            eintragHinweis = String(localized: "Claude Code ist auf diesem Mac nicht installiert. Installiere es von claude.com/code.")
+            return
+        }
+        guard schluesselBereit() else { eingetragen = false; return }
+        let schritte = Connector.eintragen(port: port ?? Connector.standardPort, schluessel: schluessel)
+        var ok = false
+        for (nummer, argumente) in schritte.enumerated() {
+            let ausgabe = await ClaudeLauf.ausgabe(ort: ort, argumente: argumente, zeit: .seconds(30))
+            // Entfernen darf scheitern (den Eintrag gab es nicht); das Anlegen nicht.
+            if nummer == schritte.count - 1 { ok = ausgabe != nil }
+        }
+        eingetragen = ok
+        if ok { alterSchluessel = false }
+        eintragHinweis = ok
+            ? String(localized: "In Claude Code eingetragen. Starte Claude Code neu, dann arbeitet es mit Mothership.")
+            : String(localized: "Claude Code hat den Eintrag nicht angenommen. Versuch es noch einmal oder kopier den Befehl.")
     }
 }
 
@@ -306,6 +358,10 @@ struct ClaudeCodeSettings: View {
                     .textSelection(.disabled)
             }
             HStack {
+                Button("In Claude Code eintragen") { Task { await connector.inClaudeCodeEintragen() } }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(connector.eintraegt)
+                    .help("Trägt Mothership mit dem aktuellen Schlüssel in Claude Code ein; du musst nichts eintippen")
                 Button("Befehl kopieren") { connector.befehlKopieren() }
                     .help("Mit dem geheimen Schlüssel in die Zwischenablage")
                 Button("Neuer Schlüssel") { connector.neuerSchluessel() }
@@ -313,15 +369,29 @@ struct ClaudeCodeSettings: View {
                 Spacer()
                 if let fehler = connector.fehler {
                     Label(fehler, systemImage: "exclamationmark.triangle").foregroundStyle(.red).font(.callout)
+                } else if connector.eintraegt {
+                    ProgressView().controlSize(.small)
                 } else if let port = connector.port {
                     Label("Bereit auf diesem Mac (Anschluss \(String(port)))", systemImage: "checkmark.circle")
                         .foregroundStyle(.secondary).font(.callout)
                 }
             }
+            if connector.alterSchluessel || connector.eintragHinweis != nil {
+                Label {
+                    Text(connector.alterSchluessel && connector.eingetragen != true
+                         ? String(localized: "Claude Code hat sich mit einem alten Schlüssel gemeldet. Klick auf „In Claude Code eintragen“.")
+                         : connector.eintragHinweis ?? "")
+                        .fixedSize(horizontal: false, vertical: true)
+                } icon: {
+                    Image(systemName: connector.eingetragen == true && !connector.alterSchluessel ? "checkmark.circle.fill" : "exclamationmark.triangle")
+                        .foregroundStyle(connector.eingetragen == true && !connector.alterSchluessel ? AnyShapeStyle(.green) : AnyShapeStyle(.orange))
+                }
+                .font(.callout)
+            }
         } header: {
             Text("Einrichten")
         } footer: {
-            Text("Gib den Befehl einmal im Terminal ein. Danach kann Claude Code Mothership in jedem Ordner nutzen, solange Mothership geöffnet und der Schalter oben an ist. Was Claude anlegt, löschst du bei Bedarf wie jeden anderen Eintrag.")
+            Text("Klick einmal auf „In Claude Code eintragen“ (oder gib den kopierten Befehl im Terminal ein). Danach kann Claude Code Mothership in jedem Ordner nutzen, solange Mothership geöffnet und der Schalter oben an ist. Was Claude anlegt, löschst du bei Bedarf wie jeden anderen Eintrag.")
                 .foregroundStyle(.secondary)
         }
         .disabled(!connector.an)

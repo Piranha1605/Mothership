@@ -13,6 +13,8 @@ import Foundation
 /// nach stderr (in der Sperre darf es nirgends schreiben; der Selbsttest leitet stderr über `ClaudeLauf.fehlerProtokoll`
 /// nach `quellen-fragen.txt`). FREI oder GESPERRT im Zusatz: ob es neben sich schreiben konnte, also außerhalb der Sperre
 /// lief; MODELL=<name> mit `--model`. Liegt `quellen-<art>.fehler` daneben, endet es mit Fehler.
+/// `claude mcp …` schreibt seine Argumente (mit Tab getrennt) als Zeile nach `mcp-aufrufe.txt`; `mcp remove` endet
+/// mit Fehler wie bei einem Eintrag, den es nicht gibt.
 extension TestDaten {
     static let scheinClaudeAntwort = "Hallo aus dem Abo."
 
@@ -31,6 +33,11 @@ extension TestDaten {
         let skript = """
         #!/bin/sh
         if [ "$1" = "auth" ]; then echo '\(status)'; exit 0; fi
+        if [ "$1" = "mcp" ]; then
+          { printf '%s\\t' "$@"; echo; } >> "$(dirname "$0")/mcp-aufrufe.txt"
+          [ "$2" = "remove" ] && exit 1
+          exit 0
+        fi
         FRAGE=$(cat)
         ZUSATZ=""
         [ -n "$ANTHROPIC_API_KEY" ] && ZUSATZ="$ZUSATZ SCHLUESSEL"
